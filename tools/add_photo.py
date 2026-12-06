@@ -6,7 +6,7 @@ import sys, os, json, secrets
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GAL = os.path.join(ROOT, "gallery")
+GAL = os.path.join(ROOT, "public", "gallery")
 MAN = os.path.join(GAL, "manifest.json")
 MAX = 1800
 

@@ -2,10 +2,10 @@
   'use strict';
 
   var GAUGES = [
-    { id: '12484500', name: 'Umtanum', note: 'The canyon', egg: true, ll: [46.8626, -120.4801] },
-    { id: '12500450', name: 'Union Gap', note: 'Above Ahtanum Creek', ll: [46.5343, -120.4673] },
-    { id: '12508990', name: 'Mabton', note: 'Lower valley', ll: [46.2312, -119.9995] },
-    { id: '12510500', name: 'Kiona', note: 'Lower river', ll: [46.2535, -119.4781] }
+    { id: '12484500', name: 'Umtanum', note: 'The canyon', egg: true, ll: [46.8626, -120.4801], side: 'r' },
+    { id: '12500450', name: 'Union Gap', note: 'Above Ahtanum Creek', ll: [46.5343, -120.4673], side: 'l' },
+    { id: '12508990', name: 'Mabton', note: 'Lower valley', ll: [46.2312, -119.9995], side: 'l' },
+    { id: '12510500', name: 'Kiona', note: 'Lower river', ll: [46.2535, -119.4781], side: 'r' }
   ];
   var WX_URL = 'https://api.weather.gov/gridpoints/PDT/88,166/forecast';
 
@@ -140,13 +140,13 @@
 
   function initMap() {
     if (!window.L || !$('map')) return;
-    var map = L.map('map', { scrollWheelZoom: false });
+    var map = L.map('map', { scrollWheelZoom: false, zoomSnap: 0.25 });
     var base = 'https://basemap.nationalmap.gov/arcgis/rest/services/';
     var topo = L.tileLayer(base + 'USGSTopo/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'USGS The National Map' });
     var sat = L.tileLayer(base + 'USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'USGS The National Map' });
     topo.addTo(map);
     L.control.layers({ 'Topo': topo, 'Satellite': sat }, null, { position: 'topright' }).addTo(map);
-    map.fitBounds([[46.19, -121.39], [47.47, -119.25]], { padding: [12, 12] });
+    map.fitBounds([[46.2, -121.3], [47.42, -119.4]], { padding: [4, 4], maxZoom: 10 });
     fetch('data/river.geojson').then(function (r) { return r.json(); }).then(function (gj) {
       L.geoJSON(gj, { style: { color: '#ffffff', weight: 7, opacity: 0.85 }, interactive: false }).addTo(map);
       L.geoJSON(gj, { style: { color: '#1d7fd6', weight: 4, opacity: 0.95 }, interactive: false }).addTo(map);
@@ -157,7 +157,7 @@
       var u = el('span', null, 'cfs');
       d.appendChild(b); d.appendChild(u);
       g.pinEl = d; g.pinVal = b; g.pinUnit = u;
-      var icon = L.divIcon({ className: 'flow-pin', html: d, iconSize: null });
+      var icon = L.divIcon({ className: 'flow-pin side-' + (g.side || 'up'), html: d, iconSize: null });
       g.marker = L.marker(g.ll, { icon: icon, title: g.name, riseOnHover: true }).addTo(map);
       g.marker.bindPopup(function () { return popupFor(g); });
       if (g.egg) wireEgg(d);

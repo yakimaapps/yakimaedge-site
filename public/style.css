@@ -68,3 +68,5 @@ footer p{margin:2px 0}
 .pop-name{font-weight:700;color:var(--ink);font-size:15px}
 .pop-note,.pop-sub{font-size:12px;color:var(--muted)}
 .pop-val{font-size:22px;font-weight:800;color:var(--ink);margin:4px 0 2px}
+.flow-pin.side-r .pin{transform:translate(12px,-50%)}
+.flow-pin.side-l .pin{transform:translate(calc(-100% - 12px),-50%)}

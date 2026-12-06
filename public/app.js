@@ -146,11 +146,14 @@
     var sat = L.tileLayer(base + 'USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'USGS The National Map' });
     topo.addTo(map);
     L.control.layers({ 'Topo': topo, 'Satellite': sat }, null, { position: 'topright' }).addTo(map);
-    map.fitBounds([[46.12, -121.3], [47.42, -119.4]], { paddingTopLeft: [10, 30], paddingBottomRight: [10, 40], maxZoom: 10 });
+    var FLOAT_BOUNDS = [[46.76, -121.12], [47.23, -120.43]];
+    var RIVER_BOUNDS = [[46.12, -121.3], [47.42, -119.4]];
+    map.fitBounds(FLOAT_BOUNDS, { padding: [12, 12] });
     fetch('data/river.geojson').then(function (r) { return r.json(); }).then(function (gj) {
       L.geoJSON(gj, { style: { color: '#ffffff', weight: 7, opacity: 0.85 }, interactive: false }).addTo(map);
       L.geoJSON(gj, { style: { color: '#1d7fd6', weight: 4, opacity: 0.95 }, interactive: false }).addTo(map);
-    }).catch(function () {});
+      return fetch('data/sections.json').then(function (r) { return r.json(); });
+    }).then(function (secs) { if (secs) drawSections(map, secs, FLOAT_BOUNDS, RIVER_BOUNDS); }).catch(function () {});
     GAUGES.forEach(function (g) {
       var d = el('div', 'pin');
       var b = el('b', null, '\u2026');
@@ -162,6 +165,68 @@
       g.marker.bindPopup(function () { return popupFor(g); });
       if (g.egg) wireEgg(d);
     });
+  }
+
+  function dirLink(p) {
+    var a = el('a', 'dir', 'directions');
+    a.href = 'https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lon;
+    a.target = '_blank'; a.rel = 'noopener';
+    return a;
+  }
+  function secPopup(s) {
+    var w = el('div', 'sec-pop');
+    var h = el('div', 'sec-name', s.name); h.style.borderLeftColor = s.color; w.appendChild(h);
+    w.appendChild(el('div', 'sec-meta', s.miles + ' mi \u00b7 ' + s.time));
+    var ul = el('ul', 'sec-notes');
+    s.notes.forEach(function (n) { ul.appendChild(el('li', null, n)); });
+    w.appendChild(ul);
+    [['Put in', s.putIn, 'in'], ['Take out', s.takeOut, 'out']].forEach(function (x) {
+      var r = el('div', 'sec-pt ' + x[2]);
+      r.appendChild(el('b', null, x[0] + ': ')); r.appendChild(document.createTextNode(x[1].name + ' '));
+      r.appendChild(dirLink(x[1])); w.appendChild(r);
+    });
+    return w;
+  }
+  function drawSections(map, secs, floatB, riverB) {
+    var chips = $('secChips');
+    var pts = {};
+    secs.forEach(function (s) {
+      L.polyline(s.line, { color: '#ffffff', weight: 10, opacity: 0.9, interactive: false }).addTo(map);
+      s.layer = L.polyline(s.line, { color: s.color, weight: 6, opacity: 1 }).addTo(map);
+      s.layer.bindPopup(function () { return secPopup(s); });
+      [[s.putIn, 'in'], [s.takeOut, 'out']].forEach(function (x) {
+        var k = x[0].name;
+        if (!pts[k]) pts[k] = { p: x[0], roles: [] };
+        pts[k].roles.push((x[1] === 'in' ? 'Put in for ' : 'Take out for ') + s.name);
+      });
+      if (chips) {
+        var c = el('button', 'chip', s.name);
+        c.style.setProperty('--c', s.color);
+        c.addEventListener('click', function () { map.fitBounds(s.layer.getBounds(), { padding: [30, 30] }); s.layer.openPopup(s.line[Math.floor(s.line.length / 2)]); });
+        chips.appendChild(c);
+      }
+    });
+    Object.keys(pts).forEach(function (k) {
+      var o = pts[k];
+      var put = o.roles.some(function (r) { return r.indexOf('Put in') === 0; });
+      var take = o.roles.some(function (r) { return r.indexOf('Take out') === 0; });
+      var col = put && take ? '#f5f5f5' : put ? '#2fb344' : '#e03131';
+      var m = L.circleMarker([o.p.lat, o.p.lon], { radius: 7, color: '#1b1f1d', weight: 2, fillColor: col, fillOpacity: 1 }).addTo(map);
+      m.bindPopup(function () {
+        var w = el('div', 'sec-pop');
+        w.appendChild(el('div', 'sec-name', o.p.name));
+        o.roles.forEach(function (r) { w.appendChild(el('div', 'sec-meta', r)); });
+        w.appendChild(dirLink(o.p));
+        return w;
+      });
+    });
+    if (chips) {
+      var all = el('button', 'chip ghost', 'All floats');
+      all.addEventListener('click', function () { map.closePopup(); map.fitBounds(floatB, { padding: [12, 12] }); });
+      var riv = el('button', 'chip ghost', 'Whole river');
+      riv.addEventListener('click', function () { map.closePopup(); map.fitBounds(riverB, { paddingTopLeft: [10, 30], paddingBottomRight: [10, 40], maxZoom: 10 }); });
+      chips.insertBefore(all, chips.firstChild); chips.appendChild(riv);
+    }
   }
 
   /* ---------- weather (NWS) ---------- */

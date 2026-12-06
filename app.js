@@ -4,7 +4,7 @@
   var GAUGES = [
     { id: '12479500', name: 'Cle Elum', note: 'Upper river' },
     { id: '12484500', name: 'Umtanum', note: 'The canyon', egg: true },
-    { id: '12500450', name: 'Parker', note: 'Below Union Gap' },
+    { id: '12500450', name: 'Union Gap', note: 'Above Ahtanum Creek' },
     { id: '12510500', name: 'Kiona', note: 'Lower river' }
   ];
   var WX_URL = 'https://api.weather.gov/gridpoints/PDT/88,166/forecast';

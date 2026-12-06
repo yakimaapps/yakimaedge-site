@@ -50,7 +50,7 @@
 
   function renderGauge(card, g, vals) {
     var v = card.querySelector('.gval');
-    if (!vals.length) { v.textContent = '—'; return; }
+    if (!vals.length) { latestFallback(card, g); return; }
     var now = vals[vals.length - 1], then = vals[0];
     v.textContent = fmt(now);
     v.appendChild(el('span', 'unit', ' cfs'));
@@ -60,6 +60,30 @@
     card.appendChild(el('div', 'trend ' + dir, arrow + ' ' + dir + (dir === 'steady' ? '' : ' ' + Math.abs(pct).toFixed(0) + '%')));
     card.appendChild(spark(vals));
     if (g.egg) wireEgg(v);
+  }
+
+
+  function ago(ms) {
+    var h = ms / 3600000;
+    if (h < 48) return Math.round(h) + 'h ago';
+    return Math.round(h / 24) + ' days ago';
+  }
+
+  function latestFallback(card, g) {
+    var v = card.querySelector('.gval');
+    var url = 'https://waterservices.usgs.gov/nwis/iv/?format=json&parameterCd=00060&siteStatus=all&sites=' + g.id;
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      var ts = (d.value && d.value.timeSeries) || [];
+      var pts = ts.length ? ts[0].values[0].value : [];
+      var last = pts.length ? pts[pts.length - 1] : null;
+      var num = last ? parseFloat(last.value) : NaN;
+      if (!last || !isFinite(num) || num < 0) { v.textContent = '—'; card.appendChild(el('div', 'trend steady', 'gauge offline')); return; }
+      v.textContent = fmt(num);
+      v.appendChild(el('span', 'unit', ' cfs'));
+      var age = Date.now() - new Date(last.dateTime).getTime();
+      card.appendChild(el('div', 'trend steady', 'last reading ' + ago(age) + ' · gauge not reporting'));
+      if (g.egg) wireEgg(v);
+    }).catch(function () { v.textContent = '—'; });
   }
 
   function spark(vals) {

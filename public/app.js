@@ -2,9 +2,10 @@
   'use strict';
 
   var GAUGES = [
-    { id: '12484500', name: 'Umtanum', note: 'The canyon', egg: true },
-    { id: '12500450', name: 'Union Gap', note: 'Above Ahtanum Creek' },
-    { id: '12510500', name: 'Kiona', note: 'Lower river' }
+    { id: '12484500', name: 'Umtanum', note: 'The canyon', egg: true, ll: [46.8626, -120.4801] },
+    { id: '12500450', name: 'Union Gap', note: 'Above Ahtanum Creek', ll: [46.5343, -120.4673] },
+    { id: '12508990', name: 'Mabton', note: 'Lower valley', ll: [46.2312, -119.9995] },
+    { id: '12510500', name: 'Kiona', note: 'Lower river', ll: [46.2535, -119.4781] }
   ];
   var WX_URL = 'https://api.weather.gov/gridpoints/PDT/88,166/forecast';
 
@@ -46,6 +47,8 @@
     v.appendChild(el('span', 'unit', ' cfs'));
     card.querySelector('.gsub').textContent = (cached ? 'last known, ' : 'updated ') + ago(Date.now() - whenMs);
     if (g.egg && !v.getAttribute('data-egg')) { v.setAttribute('data-egg', '1'); wireEgg(v); }
+    g.cur = { num: num, when: whenMs, cached: cached };
+    if (g.pinVal) g.pinVal.textContent = fmt(num);
   }
 
   function setMsg(card, txt) {
@@ -77,11 +80,12 @@
       if (!f) throw new Error('no data');
       var num = parseFloat(f.properties.value), t = new Date(f.properties.time).getTime();
       if (!isFinite(num) || num < 0) throw new Error('bad value');
-      if (Date.now() - t > STALE_MS) { setMsg(card, 'gauge offline'); return; }
+      if (Date.now() - t > STALE_MS) { setMsg(card, 'gauge offline'); if (g.pinVal) g.pinVal.textContent = 'off'; return; }
       setVal(card, g, num, t, false);
       try { localStorage.setItem(key, JSON.stringify({ v: num, t: t })); } catch (e) {}
     }).catch(function () {
       if (!cached) setMsg(card, 'USGS not responding, try again later');
+      if (!cached && g.pinVal) g.pinVal.textContent = '\u2014';
     });
     fetchT(IV + g.id, 12000).then(function (d) {
       var ts = (d.value && d.value.timeSeries) || [];
@@ -94,6 +98,8 @@
       var arrow = dir === 'steady' ? '\u2192' : (dir === 'rising' ? '\u2191' : '\u2193');
       card.appendChild(el('div', 'trend ' + dir, arrow + ' ' + dir + (dir === 'steady' ? '' : ' ' + Math.abs(pct).toFixed(0) + '%') + ' in 24h'));
       card.appendChild(spark(vals));
+      g.trend = { dir: dir, text: arrow + ' ' + dir + (dir === 'steady' ? '' : ' ' + Math.abs(pct).toFixed(0) + '%') + ' in 24h', vals: vals };
+      if (g.pinEl) { g.pinEl.className = 'pin ' + dir; g.pinUnit.textContent = 'cfs ' + arrow; }
     }).catch(function () {});
   }
 
@@ -117,6 +123,45 @@
     pl.setAttribute('vector-effect', 'non-scaling-stroke');
     svg.appendChild(pl);
     return svg;
+  }
+
+  /* ---------- map ---------- */
+  function popupFor(g) {
+    var w = el('div', 'pop');
+    w.appendChild(el('div', 'pop-name', g.name));
+    w.appendChild(el('div', 'pop-note', g.note));
+    if (g.cur) {
+      w.appendChild(el('div', 'pop-val', fmt(g.cur.num) + ' cfs'));
+      w.appendChild(el('div', 'pop-sub', (g.cur.cached ? 'last known, ' : 'updated ') + ago(Date.now() - g.cur.when)));
+    } else { w.appendChild(el('div', 'pop-sub', 'loading')); }
+    if (g.trend) { w.appendChild(el('div', 'trend ' + g.trend.dir, g.trend.text)); w.appendChild(spark(g.trend.vals)); }
+    return w;
+  }
+
+  function initMap() {
+    if (!window.L || !$('map')) return;
+    var map = L.map('map', { scrollWheelZoom: false });
+    var base = 'https://basemap.nationalmap.gov/arcgis/rest/services/';
+    var topo = L.tileLayer(base + 'USGSTopo/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'USGS The National Map' });
+    var sat = L.tileLayer(base + 'USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'USGS The National Map' });
+    topo.addTo(map);
+    L.control.layers({ 'Topo': topo, 'Satellite': sat }, null, { position: 'topright' }).addTo(map);
+    map.fitBounds([[46.19, -121.39], [47.47, -119.25]], { padding: [12, 12] });
+    fetch('data/river.geojson').then(function (r) { return r.json(); }).then(function (gj) {
+      L.geoJSON(gj, { style: { color: '#ffffff', weight: 7, opacity: 0.85 }, interactive: false }).addTo(map);
+      L.geoJSON(gj, { style: { color: '#1d7fd6', weight: 4, opacity: 0.95 }, interactive: false }).addTo(map);
+    }).catch(function () {});
+    GAUGES.forEach(function (g) {
+      var d = el('div', 'pin');
+      var b = el('b', null, '\u2026');
+      var u = el('span', null, 'cfs');
+      d.appendChild(b); d.appendChild(u);
+      g.pinEl = d; g.pinVal = b; g.pinUnit = u;
+      var icon = L.divIcon({ className: 'flow-pin', html: d, iconSize: null });
+      g.marker = L.marker(g.ll, { icon: icon, title: g.name, riseOnHover: true }).addTo(map);
+      g.marker.bindPopup(function () { return popupFor(g); });
+      if (g.egg) wireEgg(d);
+    });
   }
 
   /* ---------- weather (NWS) ---------- */
@@ -231,6 +276,7 @@
   $('eddyClose').addEventListener('click', closeEddy);
   $('lightbox').addEventListener('click', closeLB);
 
+  try { initMap(); } catch (e) {}
   loadFlows();
   loadWx();
   loadGallery();

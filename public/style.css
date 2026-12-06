@@ -54,3 +54,17 @@ footer p{margin:2px 0}
 .res.w{color:#8fd1b4}.res.l{color:#e08a7a}
 .fine{margin-top:22px;font-size:.75rem;color:#6f857b}
 .gsub{font-size:.8rem;color:var(--muted);margin-bottom:2px}
+#mapwrap{max-width:960px;margin:8px auto 0;padding:0 20px}
+#map{height:62vh;min-height:360px;max-height:640px;border-radius:14px;border:1px solid var(--line);overflow:hidden;background:#dfe8e3}
+.mapnote{margin:6px 0 0;color:var(--muted);font-size:.8rem}
+.leaflet-container{font:inherit}
+.flow-pin{background:none;border:0}
+.flow-pin::before{content:'';position:absolute;width:12px;height:12px;left:-6px;top:-6px;border-radius:50%;background:#1d7fd6;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.flow-pin .pin{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 10px));background:#fff;color:var(--ink);border:2px solid #6b756f;border-radius:10px;padding:3px 9px;white-space:nowrap;font-weight:800;font-size:15px;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.28);cursor:pointer;user-select:none;-webkit-user-select:none}
+.flow-pin .pin span{font-size:11px;font-weight:700;color:var(--muted);margin-left:4px}
+.flow-pin .pin.rising{border-color:var(--rise)}.flow-pin .pin.rising span{color:var(--rise)}
+.flow-pin .pin.dropping{border-color:var(--drop)}.flow-pin .pin.dropping span{color:var(--drop)}
+.pop{min-width:170px;color:var(--river)}
+.pop-name{font-weight:700;color:var(--ink);font-size:15px}
+.pop-note,.pop-sub{font-size:12px;color:var(--muted)}
+.pop-val{font-size:22px;font-weight:800;color:var(--ink);margin:4px 0 2px}

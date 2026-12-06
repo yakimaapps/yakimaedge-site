@@ -7,6 +7,7 @@
 <meta name="description" content="Live Yakima River flows and canyon weather.">
 <meta name="theme-color" content="#2f6f73">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,6 +18,10 @@
     <p class="sub">Yakima River conditions, live</p>
   </div>
 </header>
+<section id="mapwrap">
+  <div id="map" role="region" aria-label="Map of the Yakima River with live flows"></div>
+  <p class="mapnote">Live USGS flows on the Yakima · tap a bubble for details · Topo / Satellite toggle top right</p>
+</section>
 <main>
   <section id="flows">
     <h2>River flows</h2>
@@ -45,6 +50,7 @@
   </div>
 </div>
 <div id="lightbox" class="lightbox" hidden><img alt="Rainbow trout"></div>
+<script src="vendor/leaflet/leaflet.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

@@ -146,7 +146,7 @@
     var sat = L.tileLayer(base + 'USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'USGS The National Map' });
     topo.addTo(map);
     L.control.layers({ 'Topo': topo, 'Satellite': sat }, null, { position: 'topright' }).addTo(map);
-    map.fitBounds([[46.2, -121.3], [47.42, -119.4]], { padding: [4, 4], maxZoom: 10 });
+    map.fitBounds([[46.12, -121.3], [47.42, -119.4]], { paddingTopLeft: [10, 30], paddingBottomRight: [10, 40], maxZoom: 10 });
     fetch('data/river.geojson').then(function (r) { return r.json(); }).then(function (gj) {
       L.geoJSON(gj, { style: { color: '#ffffff', weight: 7, opacity: 0.85 }, interactive: false }).addTo(map);
       L.geoJSON(gj, { style: { color: '#1d7fd6', weight: 4, opacity: 0.95 }, interactive: false }).addTo(map);

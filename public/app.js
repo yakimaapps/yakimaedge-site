@@ -2,7 +2,6 @@
   'use strict';
 
   var GAUGES = [
-    { id: '12479500', name: 'Cle Elum', note: 'Upper river' },
     { id: '12484500', name: 'Umtanum', note: 'The canyon', egg: true },
     { id: '12500450', name: 'Union Gap', note: 'Above Ahtanum Creek' },
     { id: '12510500', name: 'Kiona', note: 'Lower river' }
@@ -19,71 +18,83 @@
   function $(id) { return document.getElementById(id); }
 
   /* ---------- river flows (USGS) ---------- */
+  var OGC = 'https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?f=json&parameter_code=00060&monitoring_location_id=USGS-';
+  var IV = 'https://waterservices.usgs.gov/nwis/iv/?format=json&parameterCd=00060&period=P1D&sites=';
+  var STALE_MS = 3 * 86400000;
+
+  function fetchT(url, ms) {
+    var c = new AbortController();
+    var t = setTimeout(function () { c.abort(); }, ms);
+    return fetch(url, { signal: c.signal }).then(function (r) {
+      clearTimeout(t);
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }, function (e) { clearTimeout(t); throw e; });
+  }
+
+  function ago(ms) {
+    var m = Math.max(0, Math.round(ms / 60000));
+    if (m < 60) return m + ' min ago';
+    var h = Math.round(m / 60);
+    if (h < 48) return h + 'h ago';
+    return Math.round(h / 24) + ' days ago';
+  }
+
+  function setVal(card, g, num, whenMs, cached) {
+    var v = card.querySelector('.gval');
+    v.textContent = fmt(num);
+    v.appendChild(el('span', 'unit', ' cfs'));
+    card.querySelector('.gsub').textContent = (cached ? 'last known, ' : 'updated ') + ago(Date.now() - whenMs);
+    if (g.egg && !v.getAttribute('data-egg')) { v.setAttribute('data-egg', '1'); wireEgg(v); }
+  }
+
+  function setMsg(card, txt) {
+    var v = card.querySelector('.gval');
+    if (v.textContent === '\u2026') v.textContent = '\u2014';
+    card.querySelector('.gsub').textContent = txt;
+  }
+
   function loadFlows() {
     var box = $('flowCards');
     GAUGES.forEach(function (g) {
       var c = el('div', 'card');
-      c.id = 'g' + g.id;
       c.appendChild(el('div', 'gname', g.name));
       c.appendChild(el('div', 'gnote', g.note));
-      c.appendChild(el('div', 'gval', '…'));
+      c.appendChild(el('div', 'gval', '\u2026'));
+      c.appendChild(el('div', 'gsub', 'loading'));
       box.appendChild(c);
+      loadGauge(c, g);
     });
-    var url = 'https://waterservices.usgs.gov/nwis/iv/?format=json&parameterCd=00060&period=P1D&siteStatus=all&sites=' +
-      GAUGES.map(function (g) { return g.id; }).join(',');
-    fetch(url).then(function (r) {
-      if (!r.ok) throw new Error('usgs ' + r.status);
-      return r.json();
-    }).then(function (d) {
-      var ts = (d.value && d.value.timeSeries) || [];
-      GAUGES.forEach(function (g) {
-        var t = ts.filter(function (x) { return x.sourceInfo.siteCode[0].value === g.id; })[0];
-        var vals = t ? t.values[0].value.map(function (p) { return parseFloat(p.value); })
-          .filter(function (x) { return isFinite(x) && x >= 0; }) : [];
-        renderGauge($('g' + g.id), g, vals);
-      });
-      stamp();
+    stamp();
+  }
+
+  function loadGauge(card, g) {
+    var key = 'ye_flow_' + g.id, cached = null;
+    try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+    if (cached && isFinite(cached.v)) setVal(card, g, cached.v, cached.t, true);
+    fetchT(OGC + g.id, 8000).then(function (d) {
+      var f = d.features && d.features[0];
+      if (!f) throw new Error('no data');
+      var num = parseFloat(f.properties.value), t = new Date(f.properties.time).getTime();
+      if (!isFinite(num) || num < 0) throw new Error('bad value');
+      if (Date.now() - t > STALE_MS) { setMsg(card, 'gauge offline'); return; }
+      setVal(card, g, num, t, false);
+      try { localStorage.setItem(key, JSON.stringify({ v: num, t: t })); } catch (e) {}
     }).catch(function () {
-      GAUGES.forEach(function (g) { $('g' + g.id).querySelector('.gval').textContent = '—'; });
+      if (!cached) setMsg(card, 'USGS not responding, try again later');
     });
-  }
-
-  function renderGauge(card, g, vals) {
-    var v = card.querySelector('.gval');
-    if (!vals.length) { latestFallback(card, g); return; }
-    var now = vals[vals.length - 1], then = vals[0];
-    v.textContent = fmt(now);
-    v.appendChild(el('span', 'unit', ' cfs'));
-    var pct = then > 0 ? (now - then) / then * 100 : 0;
-    var dir = Math.abs(pct) < 3 ? 'steady' : (pct > 0 ? 'rising' : 'dropping');
-    var arrow = dir === 'steady' ? '→' : (dir === 'rising' ? '↑' : '↓');
-    card.appendChild(el('div', 'trend ' + dir, arrow + ' ' + dir + (dir === 'steady' ? '' : ' ' + Math.abs(pct).toFixed(0) + '%')));
-    card.appendChild(spark(vals));
-    if (g.egg) wireEgg(v);
-  }
-
-
-  function ago(ms) {
-    var h = ms / 3600000;
-    if (h < 48) return Math.round(h) + 'h ago';
-    return Math.round(h / 24) + ' days ago';
-  }
-
-  function latestFallback(card, g) {
-    var v = card.querySelector('.gval');
-    var url = 'https://waterservices.usgs.gov/nwis/iv/?format=json&parameterCd=00060&siteStatus=all&sites=' + g.id;
-    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+    fetchT(IV + g.id, 12000).then(function (d) {
       var ts = (d.value && d.value.timeSeries) || [];
-      var pts = ts.length ? ts[0].values[0].value : [];
-      var last = pts.length ? pts[pts.length - 1] : null;
-      var num = last ? parseFloat(last.value) : NaN;
-      if (!last || !isFinite(num) || num < 0) { v.textContent = '—'; card.appendChild(el('div', 'trend steady', 'gauge offline')); return; }
-      v.textContent = fmt(num);
-      v.appendChild(el('span', 'unit', ' cfs'));
-      var age = Date.now() - new Date(last.dateTime).getTime();
-      card.appendChild(el('div', 'trend steady', 'last reading ' + ago(age) + ' · gauge not reporting'));
-      if (g.egg) wireEgg(v);
-    }).catch(function () { v.textContent = '—'; });
+      var vals = ts.length ? ts[0].values[0].value.map(function (p) { return parseFloat(p.value); })
+        .filter(function (x) { return isFinite(x) && x >= 0; }) : [];
+      if (vals.length < 4) return;
+      var now = vals[vals.length - 1], then = vals[0];
+      var pct = then > 0 ? (now - then) / then * 100 : 0;
+      var dir = Math.abs(pct) < 3 ? 'steady' : (pct > 0 ? 'rising' : 'dropping');
+      var arrow = dir === 'steady' ? '\u2192' : (dir === 'rising' ? '\u2191' : '\u2193');
+      card.appendChild(el('div', 'trend ' + dir, arrow + ' ' + dir + (dir === 'steady' ? '' : ' ' + Math.abs(pct).toFixed(0) + '%') + ' in 24h'));
+      card.appendChild(spark(vals));
+    }).catch(function () {});
   }
 
   function spark(vals) {
@@ -111,10 +122,7 @@
   /* ---------- weather (NWS) ---------- */
   function loadWx() {
     var box = $('wx');
-    fetch(WX_URL).then(function (r) {
-      if (!r.ok) throw new Error('nws ' + r.status);
-      return r.json();
-    }).then(function (d) {
+    fetchT(WX_URL, 10000).then(function (d) {
       box.textContent = '';
       (d.properties.periods || []).slice(0, 6).forEach(function (p) {
         var c = el('div', 'wxc');

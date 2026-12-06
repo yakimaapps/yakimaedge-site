@@ -1,0 +1,41 @@
+{
+  "updated": "2026-12-05T16:40:00-08:00",
+  "model": "robinhood v3",
+  "flag_threshold": 7,
+  "record": {
+    "w": 0,
+    "l": 0,
+    "graded": 0,
+    "since": "Dec 5, 2026"
+  },
+  "slates": [
+    {
+      "sport": "NBA",
+      "date": "Dec 5",
+      "games": [
+        {
+          "away": "Grizzlies",
+          "home": "Trail Blazers",
+          "home_short": "POR",
+          "model_home": 0.54,
+          "market_home": 0.605,
+          "edge_pts": 7,
+          "side": "MEM",
+          "flag": true,
+          "result": null
+        },
+        {
+          "away": "Celtics",
+          "home": "Pistons",
+          "home_short": "DET",
+          "model_home": 0.44,
+          "market_home": 0.395,
+          "edge_pts": 5,
+          "side": "DET",
+          "flag": false,
+          "result": null
+        }
+      ]
+    }
+  ]
+}

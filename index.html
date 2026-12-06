@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yakima Edge · Yakima River conditions</title>
+<meta name="description" content="Live Yakima River flows and canyon weather.">
+<meta name="theme-color" content="#2f6f73">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="favicon.svg" alt="">
+  <div>
+    <h1>Yakima Edge</h1>
+    <p class="sub">Yakima River conditions, live</p>
+  </div>
+</header>
+<main>
+  <section id="flows">
+    <h2>River flows</h2>
+    <p class="note">Cubic feet per second · trend over the last 24 hours</p>
+    <div class="cards" id="flowCards"></div>
+  </section>
+  <section id="weather">
+    <h2>Canyon weather</h2>
+    <div class="wx" id="wx"><p class="empty">Loading forecast…</p></div>
+  </section>
+  <section id="pen">
+    <h2>The Pig Pen</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+</main>
+<footer>
+  <p>Flow data: USGS · Forecast: National Weather Service</p>
+  <p class="tiny" id="updated"></p>
+</footer>
+<div id="eddy" class="eddy" hidden role="dialog" aria-label="The Back Eddy">
+  <div class="eddy-in">
+    <button class="x" id="eddyClose" aria-label="Close">×</button>
+    <h2>The Back Eddy</h2>
+    <p class="sub">robinhood · model vs. market</p>
+    <div id="eddyBody"></div>
+  </div>
+</div>
+<div id="lightbox" class="lightbox" hidden><img alt="Rainbow trout"></div>
+<script src="app.js" defer></script>
+</body>
+</html>

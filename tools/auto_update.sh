@@ -20,7 +20,7 @@ for i in 0 1; do
   timeout 300 python3 -u robinhood_nba.py "$D" > "/tmp/auto_nba_$YMD.txt" 2>&1
   grep -q ' @ ' "/tmp/auto_nba_$YMD.txt" && ARGS+=("NBA:$(date -d "$D" '+%a %b %-d'):$D:/tmp/auto_nba_$YMD.txt")
 done
-for i in 0 1 2 3 4 5 6; do
+for i in 0 1 2 3 4 5 6 7; do
   D=$(date -d "+$i day" +%F); YMD=$(date -d "$D" +%Y%m%d)
   [ "$(has_games football/nfl $YMD)" -gt 0 ] || continue
   timeout 600 python3 -u robinhood.py "$D" > "/tmp/auto_nfl_$YMD.txt" 2>&1

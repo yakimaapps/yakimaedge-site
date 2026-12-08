@@ -1,41 +1,58 @@
 {
-  "updated": "2026-12-05T16:40:00-08:00",
-  "model": "robinhood v3",
-  "flag_threshold": 7,
-  "record": {
-    "w": 0,
-    "l": 0,
-    "graded": 0,
-    "since": "Dec 5, 2026"
-  },
-  "slates": [
+ "updated": "2026-12-07T18:32:45-08:00",
+ "model": "robinhood v3",
+ "flag_threshold": 7,
+ "record": {
+  "w": 0,
+  "l": 0,
+  "graded": 0,
+  "since": "Dec 5, 2026"
+ },
+ "slates": [
+  {
+   "sport": "NBA",
+   "date": "Tue Dec 8",
+   "games": [
     {
-      "sport": "NBA",
-      "date": "Dec 5",
-      "games": [
-        {
-          "away": "Grizzlies",
-          "home": "Trail Blazers",
-          "home_short": "POR",
-          "model_home": 0.54,
-          "market_home": 0.605,
-          "edge_pts": 7,
-          "side": "MEM",
-          "flag": true,
-          "result": null
-        },
-        {
-          "away": "Celtics",
-          "home": "Pistons",
-          "home_short": "DET",
-          "model_home": 0.44,
-          "market_home": 0.395,
-          "edge_pts": 5,
-          "side": "DET",
-          "flag": false,
-          "result": null
-        }
-      ]
+     "away": "San Antonio Spurs",
+     "home": "Memphis Grizzlies",
+     "away_full": "San Antonio Spurs",
+     "home_full": "Memphis Grizzlies",
+     "flag": true,
+     "result": null,
+     "notes": [
+      "SA rested (4.0d)",
+      "MEM injuries -10.0: Cedric Coward 16ppg/29m (day-to-day, -1.2)\u2026",
+      "SA injuries -3.2: Tobias Harris 13ppg/28m (out, -3.2)"
+     ],
+     "model_home": 0.35,
+     "market_home": 0.24,
+     "edge_pts": 10,
+     "side_full": "Memphis Grizzlies",
+     "home_short": "MEM",
+     "away_short": "SA",
+     "side": "MEM"
+    },
+    {
+     "away": "Boston Celtics",
+     "home": "Atlanta Hawks",
+     "away_full": "Boston Celtics",
+     "home_full": "Atlanta Hawks",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "ATL rested (4.0d)",
+      "ATL injuries -6.7: Luguentz Dort 10ppg/24m (out, -2.5); CJ McCollum 14ppg/26m (out, -3.2)\u2026"
+     ],
+     "model_home": 0.37,
+     "market_home": 0.36,
+     "edge_pts": 1,
+     "side_full": "Atlanta Hawks",
+     "home_short": "ATL",
+     "away_short": "BOS",
+     "side": "ATL"
     }
-  ]
+   ]
+  }
+ ]
 }

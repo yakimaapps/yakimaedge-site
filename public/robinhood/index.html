@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robinhood · Yakima Edge</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e3a2b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/robinhood/robinhood.css">
+</head>
+<body>
+<header class="rh-top">
+  <a class="back" href="/">← Yakima Edge</a>
+  <div class="rh-title">
+    <svg class="bow" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6c22 6 34 22 34 42" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M14 6 48 48" stroke="currentColor" stroke-width="1.5"/><path d="M8 56 52 12" stroke="#e8c15a" stroke-width="3.5" stroke-linecap="round"/><path d="M52 12l-10 2 8 8z" fill="#e8c15a"/><path d="M8 56l3-9 6 6z" fill="#c9d6c4"/></svg>
+    <div>
+      <h1>Robinhood</h1>
+      <p class="tag">Stealing value from the sportsbooks. Our model vs. the market.</p>
+    </div>
+  </div>
+</header>
+<main class="rh">
+  <section class="score" id="score"></section>
+  <section>
+    <h2>⚑ Flagged edges</h2>
+    <p class="hint">Games where the model and the market disagree by <b id="thr">7</b>+ points.</p>
+    <div id="flagged" class="flagged"><p class="empty">Loading…</p></div>
+  </section>
+  <section>
+    <h2>Full board</h2>
+    <div id="board"></div>
+  </section>
+  <section class="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><b>1. Build the line</b><span>Each team gets a rating from season margin, adjusted for schedule strength, recent form, offense vs defense matchup, rest, travel, altitude and injuries weighted by minutes.</span></div>
+      <div><b>2. Compare to the market</b><span>That rating becomes a win %, which we put side by side with the live Polymarket price (the crowd's win %).</span></div>
+      <div><b>3. Flag the gap</b><span>A big gap means one of us is wrong. Sometimes that's value. Sometimes it's a late scratch the model never saw.</span></div>
+    </div>
+  </section>
+  <p class="fine" id="fine">A model, not a crystal ball. For fun only.</p>
+</main>
+<script src="/robinhood/robinhood.js" defer></script>
+</body>
+</html>

@@ -20,7 +20,7 @@
     "SA injuries -3.2: Tobias Harris 13ppg/28m (out, -3.2)"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T18:49:57-08:00",
+   "logged_at": "2026-12-07T19:09:25-08:00",
    "result": null,
    "final": null
   },
@@ -44,7 +44,7 @@
     "NO injuries -3.0: Barion Brown WR, Quincy Riley CB, Martin Emerson Jr. CB, Mason Tipton WR ..."
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T18:54:01-08:00",
+   "logged_at": "2026-12-07T19:09:25-08:00",
    "result": null,
    "final": null
   },
@@ -68,7 +68,7 @@
     "ATL injuries -2.6: Jahan Dotson WR, Billy Bowman Jr. CB, Anterio Thompson DT, Storm Norton O\u2026"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T18:54:01-08:00",
+   "logged_at": "2026-12-07T19:09:25-08:00",
    "result": null,
    "final": null
   },
@@ -92,7 +92,7 @@
     "BAL injuries -1.2: Nnamdi Madubuike DT, Olaivavega Ioane G, Jaylinn Hawkins S"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T18:54:01-08:00",
+   "logged_at": "2026-12-07T19:09:25-08:00",
    "result": null,
    "final": null
   },
@@ -116,7 +116,7 @@
     "weather: Sunny 51F"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T18:54:01-08:00",
+   "logged_at": "2026-12-07T19:09:25-08:00",
    "result": null,
    "final": null
   },
@@ -139,7 +139,7 @@
     "TEN injuries -2.5: Chandler Zavala G, Alontae Taylor CB, Dan Moore Jr. OT, John Franklin-Mye\u2026"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T18:54:01-08:00",
+   "logged_at": "2026-12-07T19:09:25-08:00",
    "result": null,
    "final": null
   },
@@ -163,7 +163,7 @@
     "LAC injuries -2.9: Logan Taylor G, Kimani Vidal RB, Derius Davis WR, Bud Dupree LB ..."
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T18:54:01-08:00",
+   "logged_at": "2026-12-07T19:09:25-08:00",
    "result": null,
    "final": null
   },
@@ -187,7 +187,7 @@
     "weather: Cloudy 43F"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T18:54:01-08:00",
+   "logged_at": "2026-12-07T19:09:25-08:00",
    "result": null,
    "final": null
   }
@@ -200,5 +200,5 @@
   "pending": 8,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-08T03:03:29+00:00"
+ "updated": "2026-12-08T03:09:30+00:00"
 }

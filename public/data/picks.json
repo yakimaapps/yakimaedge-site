@@ -1,17 +1,20 @@
 {
- "updated": "2026-12-07T18:33:56-08:00",
+ "updated": "2026-12-07T18:49:57-08:00",
  "model": "robinhood v3",
  "flag_threshold": 7,
  "record": {
-  "w": 0,
-  "l": 0,
-  "graded": 0,
+  "w": 4,
+  "l": 4,
+  "graded": 8,
+  "units": -0.55,
+  "pending": 8,
   "since": "Dec 5, 2026"
  },
  "slates": [
   {
    "sport": "NBA",
    "date": "Tue Dec 8",
+   "ymd": "20261208",
    "games": [
     {
      "away": "San Antonio Spurs",
@@ -31,7 +34,9 @@
      "side_full": "Memphis Grizzlies",
      "home_short": "MEM",
      "away_short": "SA",
-     "side": "MEM"
+     "side": "MEM",
+     "espn_id": "401937080",
+     "kickoff": "2026-12-09T02:30Z"
     },
     {
      "away": "Boston Celtics",
@@ -50,13 +55,16 @@
      "side_full": "Atlanta Hawks",
      "home_short": "ATL",
      "away_short": "BOS",
-     "side": "ATL"
+     "side": "ATL",
+     "espn_id": "401937079",
+     "kickoff": "2026-12-09T00:00Z"
     }
    ]
   },
   {
    "sport": "NFL",
    "date": "Sun Dec 13",
+   "ymd": "20261213",
    "games": [
     {
      "away": "New Orleans Saints",
@@ -77,7 +85,9 @@
      "side_full": "Carolina Panthers",
      "home_short": "CAR",
      "away_short": "NO",
-     "side": "CAR"
+     "side": "CAR",
+     "espn_id": "401873115",
+     "kickoff": "2026-12-13T18:00Z"
     },
     {
      "away": "Atlanta Falcons",
@@ -98,7 +108,9 @@
      "side_full": "Cleveland Browns",
      "home_short": "CLE",
      "away_short": "ATL",
-     "side": "CLE"
+     "side": "CLE",
+     "espn_id": "401873110",
+     "kickoff": "2026-12-13T18:00Z"
     },
     {
      "away": "Los Angeles Chargers",
@@ -118,7 +130,9 @@
      "side_full": "Las Vegas Raiders",
      "home_short": "LV",
      "away_short": "LAC",
-     "side": "LV"
+     "side": "LV",
+     "espn_id": "401873118",
+     "kickoff": "2026-12-13T21:05Z"
     },
     {
      "away": "Tampa Bay Buccaneers",
@@ -139,7 +153,9 @@
      "side_full": "Tampa Bay Buccaneers",
      "home_short": "BAL",
      "away_short": "TB",
-     "side": "TB"
+     "side": "TB",
+     "espn_id": "401873116",
+     "kickoff": "2026-12-13T18:00Z"
     },
     {
      "away": "New York Giants",
@@ -162,7 +178,9 @@
      "side_full": "New York Giants",
      "home_short": "SEA",
      "away_short": "NYG",
-     "side": "NYG"
+     "side": "NYG",
+     "espn_id": "401873121",
+     "kickoff": "2026-12-13T21:25Z"
     },
     {
      "away": "Denver Broncos",
@@ -184,7 +202,9 @@
      "side_full": "Denver Broncos",
      "home_short": "NYJ",
      "away_short": "DEN",
-     "side": "DEN"
+     "side": "DEN",
+     "espn_id": "401873112",
+     "kickoff": "2026-12-13T18:00Z"
     },
     {
      "away": "Tennessee Titans",
@@ -203,7 +223,9 @@
      "side_full": "Detroit Lions",
      "home_short": "DET",
      "away_short": "TEN",
-     "side": "DET"
+     "side": "DET",
+     "espn_id": "401873117",
+     "kickoff": "2026-12-13T18:00Z"
     },
     {
      "away": "Buffalo Bills",
@@ -223,7 +245,9 @@
      "side_full": "Buffalo Bills",
      "home_short": "GB",
      "away_short": "BUF",
-     "side": "BUF"
+     "side": "BUF",
+     "espn_id": "401873122",
+     "kickoff": "2026-12-14T01:20Z"
     },
     {
      "away": "Los Angeles Rams",
@@ -243,7 +267,9 @@
      "side_full": "Los Angeles Rams",
      "home_short": "SF",
      "away_short": "LAR",
-     "side": "LAR"
+     "side": "LAR",
+     "espn_id": "401873120",
+     "kickoff": "2026-12-13T21:25Z"
     },
     {
      "away": "Indianapolis Colts",
@@ -264,7 +290,9 @@
      "side_full": "Philadelphia Eagles",
      "home_short": "PHI",
      "away_short": "IND",
-     "side": "PHI"
+     "side": "PHI",
+     "espn_id": "401873114",
+     "kickoff": "2026-12-13T18:00Z"
     },
     {
      "away": "Kansas City Chiefs",
@@ -284,7 +312,9 @@
      "side_full": "Cincinnati Bengals",
      "home_short": "CIN",
      "away_short": "KC",
-     "side": "CIN"
+     "side": "CIN",
+     "espn_id": "401873119",
+     "kickoff": "2026-12-13T18:00Z"
     },
     {
      "away": "Houston Texans",
@@ -304,7 +334,9 @@
      "side_full": "Washington Commanders",
      "home_short": "WSH",
      "away_short": "HOU",
-     "side": "WSH"
+     "side": "WSH",
+     "espn_id": "401873113",
+     "kickoff": "2026-12-13T18:00Z"
     },
     {
      "away": "Chicago Bears",
@@ -324,7 +356,9 @@
      "side_full": "Miami Dolphins",
      "home_short": "MIA",
      "away_short": "CHI",
-     "side": "MIA"
+     "side": "MIA",
+     "espn_id": "401873111",
+     "kickoff": "2026-12-13T18:00Z"
     }
    ]
   }

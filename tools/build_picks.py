@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Parse robinhood scan text output(s) into public/data/picks.json.
-usage: build_picks.py SPORT:DATE_LABEL:file.txt [...]   (keeps existing record)"""
+usage: build_picks.py SPORT:LABEL:YYYY-MM-DD:file.txt [...]  then run ledger.py ingest   (keeps existing record)"""
 import json, re, sys, datetime, os
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'data', 'picks.json')
 old = {}
@@ -9,7 +9,7 @@ except Exception: pass
 slates = []
 thr = 7
 for arg in sys.argv[1:]:
-    sport, label, path = arg.split(':', 2)
+    sport, label, ymd, path = arg.split(':', 3)
     txt = open(path).read()
     m = re.search(r'flagging edges >= (\d+)', txt)
     if m: thr = int(m.group(1))
@@ -49,7 +49,7 @@ for arg in sys.argv[1:]:
         # short display names
         g['away'], g['home'] = away, home
         games.append(g)
-    slates.append({'sport': sport, 'date': label, 'games': games})
+    slates.append({'sport': sport, 'date': label, 'ymd': ymd.replace('-', ''), 'games': games})
 out = {'updated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
        'model': 'robinhood v3', 'flag_threshold': thr,
        'record': old.get('record', {'w': 0, 'l': 0, 'graded': 0, 'since': 'Dec 5, 2026'}),

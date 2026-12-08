@@ -3,6 +3,14 @@
   function $(id) { return document.getElementById(id); }
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
   function pct(x) { return Math.round(x * 100) + '%'; }
+  function ko(g) {
+    if (!g.kickoff) return '';
+    var d = new Date(g.kickoff), now = Date.now();
+    var t = d.toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    if (g.result) return t + ' · Final';
+    if (d.getTime() <= now) return t + ' · Locked, in progress';
+    return t;
+  }
 
   function bar(label, v, cls) {
     var b = el('div', 'bar');
@@ -21,7 +29,8 @@
     var c = el('div', 'pcard' + (g.flag ? ' flag' : ''));
     if (g.result) c.appendChild(el('span', 'res ' + g.result.toLowerCase(), g.result === 'W' ? 'HIT' : 'MISS'));
     var e = el('div', 'edge', '+' + g.edge_pts); e.appendChild(el('small', null, 'PTS EDGE')); c.appendChild(e);
-    c.appendChild(el('div', 'sport', sport + (g.time ? ' · ' + g.time : '')));
+    c.appendChild(el('div', 'sport', sport));
+    if (g.kickoff) c.appendChild(el('div', 'ko', '🕒 ' + ko(g)));
     c.appendChild(el('div', 'match', g.away + ' @ ' + g.home));
     var s = sideProbs(g);
     c.appendChild(el('span', 'call', 'Value side: ' + s.name));
@@ -44,7 +53,7 @@
     (p.slates || []).forEach(function (s) { (s.games || []).forEach(function (g) { games.push({ g: g, s: s }); }); });
     var flagged = games.filter(function (x) { return x.g.flag; });
     var score = $('score'); score.textContent = '';
-    [[w + '-' + l, 'Flagged W-L'], [tot ? pct(w / tot) : '—', 'Hit rate'], [String(flagged.length), 'Live flags'], [String(games.length), 'Games scanned']].forEach(function (x) {
+    [[w + '-' + l, 'Flagged W-L'], [tot ? pct(w / tot) : '—', 'Hit rate'], [(rec.units >= 0 ? '+' : '') + (rec.units || 0).toFixed(2) + 'u', 'Units'], [String(flagged.length), 'Live flags']].forEach(function (x) {
       var d = el('div'); d.appendChild(el('b', null, x[0])); d.appendChild(el('span', null, x[1])); score.appendChild(d);
     });
     $('thr').textContent = p.flag_threshold || 7;
@@ -59,11 +68,12 @@
       var sec = el('div', 'slate');
       sec.appendChild(el('h3', null, s.sport + ' · ' + s.date));
       var rows = el('div', 'rows');
-      (s.games || []).slice().sort(function (a, b) { return b.edge_pts - a.edge_pts; }).forEach(function (g) {
+      (s.games || []).slice().sort(function (a, b) { return (a.kickoff || '').localeCompare(b.kickoff || '') || b.edge_pts - a.edge_pts; }).forEach(function (g) {
         var r = el('div', 'row' + (g.flag ? ' flag' : ''));
         var m = el('div', 'm', g.away + ' @ ' + g.home + ' ');
         if (g.result) m.appendChild(el('span', g.result === 'W' ? 'tagw' : 'tagl', g.result === 'W' ? '✓' : '✗'));
         r.appendChild(m);
+        if (g.kickoff) r.appendChild(el('div', 'd ko', '🕒 ' + ko(g)));
         r.appendChild(el('div', 'd', 'Model ' + g.home_short + ' ' + pct(g.model_home) + ' · Market ' + (g.market_home != null ? pct(g.market_home) : 'n/a')));
         r.appendChild(el('div', 'e', (g.flag ? '⚑ ' : '') + g.edge_pts + ' on ' + g.side));
         rows.appendChild(r);

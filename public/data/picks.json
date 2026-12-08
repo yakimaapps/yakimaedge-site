@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T19:09:25-08:00",
+ "updated": "2026-12-07T19:29:02-08:00",
  "model": "robinhood v3",
  "flag_threshold": 7,
  "record": {
@@ -30,7 +30,7 @@
      ],
      "model_home": 0.35,
      "market_home": 0.24,
-     "edge_pts": 10,
+     "edge_pts": 11,
      "side_full": "Memphis Grizzlies",
      "home_short": "MEM",
      "away_short": "SA",
@@ -392,6 +392,35 @@
      "side": "MIA",
      "espn_id": "401873111",
      "kickoff": "2026-12-13T18:00Z"
+    }
+   ]
+  },
+  {
+   "sport": "NFL",
+   "date": "Mon Dec 14",
+   "ymd": "20261214",
+   "games": [
+    {
+     "away": "Pittsburgh Steelers",
+     "home": "Jacksonville Jaguars",
+     "away_full": "Pittsburgh Steelers",
+     "home_full": "Jacksonville Jaguars",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "weather: Cloudy 67F",
+      "JAX injuries -2.4: Brenton Strange TE, Bhayshul Tuten RB, Parker Washington WR, Wyatt Milum \u2026",
+      "PIT injuries -1.5: Jack Sawyer LB, Brandin Echols CB, Donte Kent CB"
+     ],
+     "model_home": 0.67,
+     "market_home": 0.72,
+     "edge_pts": 5,
+     "side_full": "Pittsburgh Steelers",
+     "home_short": "JAX",
+     "away_short": "PIT",
+     "side": "PIT",
+     "espn_id": "401873123",
+     "kickoff": "2026-12-15T01:15Z"
     }
    ]
   }

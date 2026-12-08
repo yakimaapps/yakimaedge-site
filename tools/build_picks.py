@@ -35,7 +35,7 @@ for arg in sys.argv[1:]:
             mm = re.match(r'model: (.+?) (\d+)% / ', s)
             if mm and 'model_home' not in g:
                 g['model_home'] = int(mm.group(2)) / 100 if mm.group(1) == home else 1 - int(mm.group(2)) / 100
-            mm = re.match(r'proj: (\w+) \d+ - (\w+) \d+', s)
+            mm = re.match(r'proj(?: score)?: (\w+) \d+ - (\w+) \d+', s)
             if mm: g['home_short'], g['away_short'] = mm.group(1), mm.group(2)
             if s.startswith('note:'):
                 n = s[5:].strip()

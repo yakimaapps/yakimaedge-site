@@ -193,106 +193,6 @@
    "graded_at": "2026-12-08T02:50:06+00:00"
   },
   {
-   "id": "nba-401937103",
-   "espn_id": "401937103",
-   "sport": "NBA",
-   "kickoff": "2026-12-08T00:00Z",
-   "away": "Miami Heat",
-   "home": "Indiana Pacers",
-   "away_short": "MIA",
-   "home_short": "IND",
-   "side": "MIA",
-   "side_name": "Miami Heat",
-   "model_side": 0.5,
-   "market_side": 0.0,
-   "edge_pts": 50,
-   "notes": [
-    "GAME ALREADY STARTED: PM price is live/in-game, edge is meaningless",
-    "IND back-to-back (0.0d)",
-    "MIA back-to-back (0.0d)"
-   ],
-   "model": "robinhood v3",
-   "logged_at": "2026-12-07T18:54:01-08:00",
-   "result": "L",
-   "final": {
-    "away": 110,
-    "home": 138
-   },
-   "graded_at": "2026-12-08T02:54:05+00:00"
-  },
-  {
-   "id": "nba-401937104",
-   "espn_id": "401937104",
-   "sport": "NBA",
-   "kickoff": "2026-12-08T00:30Z",
-   "away": "Charlotte Hornets",
-   "home": "Toronto Raptors",
-   "away_short": "CHA",
-   "home_short": "TOR",
-   "side": "CHA",
-   "side_name": "Charlotte Hornets",
-   "model_side": 0.38,
-   "market_side": 0.3,
-   "edge_pts": 8,
-   "notes": [
-    "GAME ALREADY STARTED: PM price is live/in-game, edge is meaningless",
-    "TOR rested (5.0d)",
-    "CHA rested (5.0d)"
-   ],
-   "model": "robinhood v3",
-   "logged_at": "2026-12-07T18:54:01-08:00",
-   "result": null,
-   "final": null
-  },
-  {
-   "id": "nba-401937105",
-   "espn_id": "401937105",
-   "sport": "NBA",
-   "kickoff": "2026-12-08T01:00Z",
-   "away": "Brooklyn Nets",
-   "home": "Chicago Bulls",
-   "away_short": "BKN",
-   "home_short": "CHI",
-   "side": "CHI",
-   "side_name": "Chicago Bulls",
-   "model_side": 0.54,
-   "market_side": 0.0,
-   "edge_pts": 54,
-   "notes": [
-    "GAME ALREADY STARTED: PM price is live/in-game, edge is meaningless",
-    "CHI rested (4.0d)",
-    "BKN rested (5.0d)"
-   ],
-   "model": "robinhood v3",
-   "logged_at": "2026-12-07T18:54:01-08:00",
-   "result": null,
-   "final": null
-  },
-  {
-   "id": "nba-401937106",
-   "espn_id": "401937106",
-   "sport": "NBA",
-   "kickoff": "2026-12-08T01:00Z",
-   "away": "Golden State Warriors",
-   "home": "New Orleans Pelicans",
-   "away_short": "GS",
-   "home_short": "NO",
-   "side": "NO",
-   "side_name": "New Orleans Pelicans",
-   "model_side": 0.65,
-   "market_side": 0.36,
-   "edge_pts": 30,
-   "notes": [
-    "GAME ALREADY STARTED: PM price is live/in-game, edge is meaningless",
-    "NO rested (5.0d)",
-    "GS rested (5.9d)"
-   ],
-   "model": "robinhood v3",
-   "logged_at": "2026-12-07T18:54:01-08:00",
-   "result": null,
-   "final": null
-  },
-  {
    "id": "nba-401937080",
    "espn_id": "401937080",
    "sport": "NBA",
@@ -486,11 +386,11 @@
  ],
  "record": {
   "w": 4,
-  "l": 5,
-  "graded": 9,
+  "l": 4,
+  "graded": 8,
   "units": -0.55,
-  "pending": 11,
+  "pending": 8,
   "since": "Dec 5, 2026"
  },
- "updated": "2026-12-08T02:54:05+00:00"
+ "updated": "2026-12-08T02:55:12+00:00"
 }

@@ -66,6 +66,8 @@ def ingest():
                      'logged_at': picks.get('updated'), 'result': None, 'final': None}
             old = byid.get(eid)
             if old is None:
+                # only log flags made BEFORE kickoff (no post-game backfill)
+                if not g.get('kickoff') or iso(g['kickoff']) <= now: continue
                 led['entries'].append(entry); byid[eid] = entry; added += 1
             elif old['result'] is None and g.get('kickoff') and iso(g['kickoff']) > now:
                 old.update({k: v for k, v in entry.items() if k not in ('result', 'final')}); updated += 1

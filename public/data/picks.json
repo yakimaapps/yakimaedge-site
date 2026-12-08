@@ -4,10 +4,10 @@
  "flag_threshold": 7,
  "record": {
   "w": 4,
-  "l": 5,
-  "graded": 9,
+  "l": 4,
+  "graded": 8,
   "units": -0.55,
-  "pending": 11,
+  "pending": 8,
   "since": "Dec 5, 2026"
  },
  "slates": [

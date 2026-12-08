@@ -3,12 +3,12 @@
  "model": "robinhood v3",
  "flag_threshold": 7,
  "record": {
-  "w": 4,
-  "l": 4,
-  "graded": 8,
-  "units": -0.55,
+  "w": 0,
+  "l": 0,
+  "graded": 0,
+  "units": 0.0,
   "pending": 8,
-  "since": "Dec 5, 2026"
+  "since": "Dec 7, 2026"
  },
  "slates": [
   {

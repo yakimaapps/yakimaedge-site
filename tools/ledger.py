@@ -104,7 +104,7 @@ def finish(led, picks):
         if not p: continue
         units += (1 / p - 1) if e['result'] == 'W' else -1
     rec = {'w': w, 'l': l, 'graded': len(g), 'units': round(units, 2), 'pending': sum(e['result'] is None for e in led['entries']),
-           'since': 'Dec 5, 2026'}
+           'since': 'Dec 7, 2026'}
     led['record'] = rec; led['updated'] = now.isoformat(timespec='seconds')
     save(LEDGER, led)
     if picks:

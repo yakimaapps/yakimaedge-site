@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T19:29:02-08:00",
+ "updated": "2026-12-08T12:53:27-08:00",
  "model": "robinhood v3",
  "flag_threshold": 7,
  "record": {
@@ -7,7 +7,7 @@
   "l": 0,
   "graded": 0,
   "units": 0.0,
-  "pending": 8,
+  "pending": 9,
   "since": "Dec 7, 2026"
  },
  "slates": [
@@ -25,12 +25,12 @@
      "result": null,
      "notes": [
       "SA rested (4.0d)",
-      "MEM injuries -10.0: Cedric Coward 16ppg/29m (day-to-day, -1.2)\u2026",
-      "SA injuries -3.2: Tobias Harris 13ppg/28m (out, -3.2)"
+      "MEM injuries -10.0: Ty Jerome 22ppg/29m (out, -4.2)\u2026",
+      "SA injuries -4.1: Luke Kornet 4ppg/15m (out, -0.9); Tobias Harris 13ppg/28m (out, -3.2)"
      ],
-     "model_home": 0.35,
-     "market_home": 0.24,
-     "edge_pts": 11,
+     "model_home": 0.37,
+     "market_home": 0.22,
+     "edge_pts": 15,
      "side_full": "Memphis Grizzlies",
      "home_short": "MEM",
      "away_short": "SA",
@@ -50,8 +50,8 @@
       "ATL injuries -6.7: Luguentz Dort 10ppg/24m (out, -2.5); CJ McCollum 14ppg/26m (out, -3.2)\u2026"
      ],
      "model_home": 0.37,
-     "market_home": 0.34,
-     "edge_pts": 2,
+     "market_home": 0.36,
+     "edge_pts": 0,
      "side_full": "Atlanta Hawks",
      "home_short": "ATL",
      "away_short": "BOS",
@@ -76,15 +76,15 @@
      "notes": [
       "NE short week (4d)",
       "MIN short week (4d)",
-      "weather: Intermittent clouds 37F",
+      "weather: Intermittent clouds 34F",
       "MIN dome team in the cold (-1)",
-      "NE injuries -1.4: Carlton Davis III CB, Christian Barmore DT, Harold Landry III LB",
-      "MIN injuries -1.6: Blake Cashman LB, Myles Price WR, Isaiah Rodgers CB",
+      "NE injuries -0.3: Harold Landry III LB",
+      "MIN injuries -0.3: Andrew Van Ginkel LB",
       "NE QB: Drake Maye (out)"
      ],
      "model_home": 0.35,
      "market_home": 0.3,
-     "edge_pts": 5,
+     "edge_pts": 4,
      "side_full": "New England Patriots",
      "home_short": "NE",
      "away_short": "MIN",
@@ -100,27 +100,25 @@
    "ymd": "20261213",
    "games": [
     {
-     "away": "New Orleans Saints",
-     "home": "Carolina Panthers",
-     "away_full": "New Orleans Saints",
-     "home_full": "Carolina Panthers",
+     "away": "Los Angeles Chargers",
+     "home": "Las Vegas Raiders",
+     "away_full": "Los Angeles Chargers",
+     "home_full": "Las Vegas Raiders",
      "flag": true,
      "result": null,
      "notes": [
-      "weather: Cloudy 57F",
-      "CAR injuries -0.6: Ikem Ekwonu OT",
-      "NO injuries -3.0: Barion Brown WR, Quincy Riley CB, Martin Emerson Jr. CB, Mason Tipton WR ...",
-      "NO QB: Tyler Shough (out)"
+      "LV extra rest (14d)",
+      "LAC injuries -1.0: Kimani Vidal RB, Isaiah World OT"
      ],
-     "model_home": 0.88,
-     "market_home": 0.7,
-     "edge_pts": 19,
-     "side_full": "Carolina Panthers",
-     "home_short": "CAR",
-     "away_short": "NO",
-     "side": "CAR",
-     "espn_id": "401873115",
-     "kickoff": "2026-12-13T18:00Z"
+     "model_home": 0.79,
+     "market_home": 0.6,
+     "edge_pts": 20,
+     "side_full": "Las Vegas Raiders",
+     "home_short": "LV",
+     "away_short": "LAC",
+     "side": "LV",
+     "espn_id": "401873118",
+     "kickoff": "2026-12-13T21:05Z"
     },
     {
      "away": "Atlanta Falcons",
@@ -130,13 +128,13 @@
      "flag": true,
      "result": null,
      "notes": [
-      "weather: Cloudy 49F",
-      "CLE injuries -2.3: Malachi Corley WR, Derek Barnett DE, Carson Schwesinger LB, Jeremiah Owus\u2026",
-      "ATL injuries -2.6: Jahan Dotson WR, Billy Bowman Jr. CB, Anterio Thompson DT, Storm Norton O\u2026",
+      "weather: Cloudy 50F",
+      "CLE injuries -0.8: Jeremiah Owusu-Koramoah LB, Joe Royer TE",
+      "ATL injuries -1.4: Anterio Thompson DT, Storm Norton OT, DeAngelo Malone LB",
       "ATL QB: Michael Penix Jr. (out)"
      ],
      "model_home": 0.84,
-     "market_home": 0.66,
+     "market_home": 0.68,
      "edge_pts": 17,
      "side_full": "Cleveland Browns",
      "home_short": "CLE",
@@ -146,26 +144,27 @@
      "kickoff": "2026-12-13T18:00Z"
     },
     {
-     "away": "Los Angeles Chargers",
-     "home": "Las Vegas Raiders",
-     "away_full": "Los Angeles Chargers",
-     "home_full": "Las Vegas Raiders",
+     "away": "New Orleans Saints",
+     "home": "Carolina Panthers",
+     "away_full": "New Orleans Saints",
+     "home_full": "Carolina Panthers",
      "flag": true,
      "result": null,
      "notes": [
-      "LV extra rest (14d)",
-      "LV injuries -2.2: Darrell Luter Jr. CB, JJ Pegues DT, Tonka Hemingway DT, Adam Butler DT ...",
-      "LAC injuries -2.9: Logan Taylor G, Kimani Vidal RB, Derius Davis WR, Bud Dupree LB ..."
+      "weather: Intermittent clouds 58F",
+      "CAR injuries -0.6: Ikem Ekwonu OT",
+      "NO injuries -1.8: Barion Brown WR, Mason Tipton WR, Nick Saldiveri OT",
+      "NO QB: Tyler Shough (out)"
      ],
-     "model_home": 0.78,
-     "market_home": 0.62,
-     "edge_pts": 16,
-     "side_full": "Las Vegas Raiders",
-     "home_short": "LV",
-     "away_short": "LAC",
-     "side": "LV",
-     "espn_id": "401873118",
-     "kickoff": "2026-12-13T21:05Z"
+     "model_home": 0.85,
+     "market_home": 0.7,
+     "edge_pts": 15,
+     "side_full": "Carolina Panthers",
+     "home_short": "CAR",
+     "away_short": "NO",
+     "side": "CAR",
+     "espn_id": "401873115",
+     "kickoff": "2026-12-13T18:00Z"
     },
     {
      "away": "Tampa Bay Buccaneers",
@@ -176,44 +175,17 @@
      "result": null,
      "notes": [
       "BAL extra rest (14d)",
-      "weather: Partly sunny 56F",
-      "BAL injuries -1.2: Nnamdi Madubuike DT, Olaivavega Ioane G, Jaylinn Hawkins S",
-      "TB injuries -0.4: Antoine Winfield Jr. S"
+      "weather: Intermittent clouds 56F"
      ],
-     "model_home": 0.39,
+     "model_home": 0.42,
      "market_home": 0.56,
-     "edge_pts": 16,
+     "edge_pts": 14,
      "side_full": "Tampa Bay Buccaneers",
      "home_short": "BAL",
      "away_short": "TB",
      "side": "TB",
      "espn_id": "401873116",
      "kickoff": "2026-12-13T18:00Z"
-    },
-    {
-     "away": "New York Giants",
-     "home": "Seattle Seahawks",
-     "away_full": "New York Giants",
-     "home_full": "Seattle Seahawks",
-     "flag": true,
-     "result": null,
-     "notes": [
-      "SEA extra rest (14d)",
-      "travel NYG: 3 time zones (-0.5)",
-      "weather: Cloudy 43F",
-      "SEA injuries -3.1: Abraham Lucas OT, Chase Lundt OT, Jadarian Price RB, Jarran Reed DT ...",
-      "NYG injuries -1.9: Cam Skattebo RB, Tavierre Thomas S, Francis Mauigoa OT, Abdul Carter LB",
-      "SEA QB: Nick Mullens (out)"
-     ],
-     "model_home": 0.56,
-     "market_home": 0.72,
-     "edge_pts": 16,
-     "side_full": "New York Giants",
-     "home_short": "SEA",
-     "away_short": "NYG",
-     "side": "NYG",
-     "espn_id": "401873121",
-     "kickoff": "2026-12-13T21:25Z"
     },
     {
      "away": "Denver Broncos",
@@ -225,13 +197,13 @@
      "notes": [
       "NYJ extra rest (14d)",
       "travel DEN: 2 time zones, west team, early ET kick (-1.5)",
-      "weather: Sunny 51F",
-      "NYJ injuries -1.2: Omar Cooper Jr. WR, Tyler Baron DE",
+      "weather: Partly sunny 52F",
+      "NYJ injuries -0.5: Tyler Baron DE",
       "DEN injuries -0.4: Nick Gargiulo G"
      ],
-     "model_home": 0.31,
-     "market_home": 0.4,
-     "edge_pts": 10,
+     "model_home": 0.32,
+     "market_home": 0.42,
+     "edge_pts": 9,
      "side_full": "Denver Broncos",
      "home_short": "NYJ",
      "away_short": "DEN",
@@ -247,11 +219,10 @@
      "flag": true,
      "result": null,
      "notes": [
-      "DET injuries -2.3: Penei Sewell OT, Derrick Moore DE, Ennis Rakestraw Jr. CB, Giovanni Manu OT",
-      "TEN injuries -2.5: Chandler Zavala G, Alontae Taylor CB, Dan Moore Jr. OT, John Franklin-Mye\u2026"
+      "DET injuries -1.2: Penei Sewell OT, Giovanni Manu OT"
      ],
-     "model_home": 0.89,
-     "market_home": 0.82,
+     "model_home": 0.88,
+     "market_home": 0.8,
      "edge_pts": 8,
      "side_full": "Detroit Lions",
      "home_short": "DET",
@@ -265,14 +236,14 @@
      "home": "Green Bay Packers",
      "away_full": "Buffalo Bills",
      "home_full": "Green Bay Packers",
-     "flag": false,
+     "flag": true,
      "result": null,
      "notes": [
-      "weather: Mostly clear 29F (29F)",
-      "GB injuries -0.8: Kevin Zeitler G, Luke Musgrave TE",
-      "BUF injuries -1.0: T.J. Sanders DT, Dorian Strong CB"
+      "weather: Mostly cloudy 30F (30F)",
+      "GB injuries -0.4: Luke Musgrave TE",
+      "BUF injuries -0.6: Dorian Strong CB"
      ],
-     "model_home": 0.36,
+     "model_home": 0.35,
      "market_home": 0.42,
      "edge_pts": 7,
      "side_full": "Buffalo Bills",
@@ -291,63 +262,18 @@
      "result": null,
      "notes": [
       "weather: Intermittent clouds 58F",
-      "SF injuries -2.4: C.J. West DT, Malik Mustapha S, Deebo Samuel Sr. WR, Dominick Puni G ...",
-      "LAR injuries -0.8: Omar Speights LB, Coleman Shelton C, Ethan Evans P"
+      "SF injuries -1.3: C.J. West DT, Malik Mustapha S, Isaac Guerendo RB",
+      "LAR injuries -0.3: Omar Speights LB"
      ],
-     "model_home": 0.66,
+     "model_home": 0.68,
      "market_home": 0.7,
-     "edge_pts": 4,
+     "edge_pts": 2,
      "side_full": "Los Angeles Rams",
      "home_short": "SF",
      "away_short": "LAR",
      "side": "LAR",
      "espn_id": "401873120",
      "kickoff": "2026-12-13T21:25Z"
-    },
-    {
-     "away": "Indianapolis Colts",
-     "home": "Philadelphia Eagles",
-     "away_full": "Indianapolis Colts",
-     "home_full": "Philadelphia Eagles",
-     "flag": false,
-     "result": null,
-     "notes": [
-      "IND extra rest (14d)",
-      "weather: Sunny 54F",
-      "PHI injuries -1.8: Marcus Epps S, Dallas Goedert TE, Jonathan Jones CB, Tucker Large S",
-      "IND injuries -2.5: Jerry Tillery DT, Jalen Travis OT, Charvarius Ward CB, Will Mallory TE ..."
-     ],
-     "model_home": 0.64,
-     "market_home": 0.6,
-     "edge_pts": 4,
-     "side_full": "Philadelphia Eagles",
-     "home_short": "PHI",
-     "away_short": "IND",
-     "side": "PHI",
-     "espn_id": "401873114",
-     "kickoff": "2026-12-13T18:00Z"
-    },
-    {
-     "away": "Kansas City Chiefs",
-     "home": "Cincinnati Bengals",
-     "away_full": "Kansas City Chiefs",
-     "home_full": "Cincinnati Bengals",
-     "flag": false,
-     "result": null,
-     "notes": [
-      "weather: Cloudy 48F",
-      "CIN injuries -1.0: Tee Higgins WR, Demetrius Knight Jr. LB",
-      "KC injuries -2.2: Peter Woods DT, Trey Smith G, Jaylon Moore OT, Omarr Norman-Lott DT ..."
-     ],
-     "model_home": 0.46,
-     "market_home": 0.42,
-     "edge_pts": 4,
-     "side_full": "Cincinnati Bengals",
-     "home_short": "CIN",
-     "away_short": "KC",
-     "side": "CIN",
-     "espn_id": "401873119",
-     "kickoff": "2026-12-13T18:00Z"
     },
     {
      "away": "Houston Texans",
@@ -357,17 +283,17 @@
      "flag": false,
      "result": null,
      "notes": [
-      "weather: Mostly cloudy 57F",
-      "WSH injuries -2.0: Antonio Williams WR, Luke McCaffrey WR, Amik Robertson CB",
-      "HOU injuries -2.6: Nikko Remigio WR, Jake Hansen LB, Danielle Hunter DE, Kayshon Boutte WR ..."
+      "weather: Intermittent clouds 57F",
+      "WSH injuries -0.7: Antonio Williams WR",
+      "HOU injuries -0.3: E.J. Speed LB"
      ],
-     "model_home": 0.44,
+     "model_home": 0.41,
      "market_home": 0.42,
      "edge_pts": 2,
-     "side_full": "Washington Commanders",
+     "side_full": "Houston Texans",
      "home_short": "WSH",
      "away_short": "HOU",
-     "side": "WSH",
+     "side": "HOU",
      "espn_id": "401873113",
      "kickoff": "2026-12-13T18:00Z"
     },
@@ -379,19 +305,83 @@
      "flag": false,
      "result": null,
      "notes": [
-      "weather: Thunderstorms 79F (rain)",
-      "MIA injuries -3.3: Rodney McGraw DE, Seydou Traore TE, Jared Wayne WR, Bradley Pinion P ...",
-      "CHI injuries -1.0: Colston Loveland TE, Kyler Gordon CB"
+      "weather: Intermittent clouds 77F",
+      "MIA injuries -0.9: Rodney McGraw DE, Seydou Traore TE",
+      "CHI injuries -0.4: Colston Loveland TE"
      ],
      "model_home": 0.09,
      "market_home": 0.08,
-     "edge_pts": 1,
+     "edge_pts": 2,
      "side_full": "Miami Dolphins",
      "home_short": "MIA",
      "away_short": "CHI",
      "side": "MIA",
      "espn_id": "401873111",
      "kickoff": "2026-12-13T18:00Z"
+    },
+    {
+     "away": "Kansas City Chiefs",
+     "home": "Cincinnati Bengals",
+     "away_full": "Kansas City Chiefs",
+     "home_full": "Cincinnati Bengals",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "weather: Rain 48F (rain)"
+     ],
+     "model_home": 0.43,
+     "market_home": 0.42,
+     "edge_pts": 1,
+     "side_full": "Cincinnati Bengals",
+     "home_short": "CIN",
+     "away_short": "KC",
+     "side": "CIN",
+     "espn_id": "401873119",
+     "kickoff": "2026-12-13T18:00Z"
+    },
+    {
+     "away": "Indianapolis Colts",
+     "home": "Philadelphia Eagles",
+     "away_full": "Indianapolis Colts",
+     "home_full": "Philadelphia Eagles",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "IND extra rest (14d)",
+      "weather: Mostly sunny 54F",
+      "PHI injuries -0.4: Tucker Large S"
+     ],
+     "model_home": 0.6,
+     "market_home": 0.6,
+     "edge_pts": 1,
+     "side_full": "Philadelphia Eagles",
+     "home_short": "PHI",
+     "away_short": "IND",
+     "side": "PHI",
+     "espn_id": "401873114",
+     "kickoff": "2026-12-13T18:00Z"
+    },
+    {
+     "away": "New York Giants",
+     "home": "Seattle Seahawks",
+     "away_full": "New York Giants",
+     "home_full": "Seattle Seahawks",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "travel NYG: 3 time zones (-0.5)",
+      "weather: Intermittent clouds 48F",
+      "SEA injuries -1.5: Jadarian Price RB, Anthony Bradford G, Terrion Arnold CB"
+     ],
+     "model_home": 0.75,
+     "market_home": 0.74,
+     "edge_pts": 0,
+     "side_full": "Seattle Seahawks",
+     "home_short": "SEA",
+     "away_short": "NYG",
+     "side": "SEA",
+     "espn_id": "401873121",
+     "kickoff": "2026-12-13T21:25Z"
     }
    ]
   },
@@ -409,12 +399,11 @@
      "result": null,
      "notes": [
       "weather: Cloudy 67F",
-      "JAX injuries -2.4: Brenton Strange TE, Bhayshul Tuten RB, Parker Washington WR, Wyatt Milum \u2026",
-      "PIT injuries -1.5: Jack Sawyer LB, Brandin Echols CB, Donte Kent CB"
+      "PIT injuries -0.6: Donte Kent CB"
      ],
-     "model_home": 0.67,
+     "model_home": 0.71,
      "market_home": 0.72,
-     "edge_pts": 5,
+     "edge_pts": 1,
      "side_full": "Pittsburgh Steelers",
      "home_short": "JAX",
      "away_short": "PIT",

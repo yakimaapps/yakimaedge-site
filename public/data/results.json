@@ -11,16 +11,16 @@
    "home_short": "MEM",
    "side": "MEM",
    "side_name": "Memphis Grizzlies",
-   "model_side": 0.35,
-   "market_side": 0.24,
-   "edge_pts": 11,
+   "model_side": 0.37,
+   "market_side": 0.22,
+   "edge_pts": 15,
    "notes": [
     "SA rested (4.0d)",
-    "MEM injuries -10.0: Cedric Coward 16ppg/29m (day-to-day, -1.2)\u2026",
-    "SA injuries -3.2: Tobias Harris 13ppg/28m (out, -3.2)"
+    "MEM injuries -10.0: Ty Jerome 22ppg/29m (out, -4.2)\u2026",
+    "SA injuries -4.1: Luke Kornet 4ppg/15m (out, -0.9); Tobias Harris 13ppg/28m (out, -3.2)"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T19:29:02-08:00",
+   "logged_at": "2026-12-08T12:53:27-08:00",
    "result": null,
    "final": null
   },
@@ -35,16 +35,16 @@
    "home_short": "CAR",
    "side": "CAR",
    "side_name": "Carolina Panthers",
-   "model_side": 0.88,
+   "model_side": 0.85,
    "market_side": 0.7,
-   "edge_pts": 19,
+   "edge_pts": 15,
    "notes": [
-    "weather: Cloudy 57F",
+    "weather: Intermittent clouds 58F",
     "CAR injuries -0.6: Ikem Ekwonu OT",
-    "NO injuries -3.0: Barion Brown WR, Quincy Riley CB, Martin Emerson Jr. CB, Mason Tipton WR ..."
+    "NO injuries -1.8: Barion Brown WR, Mason Tipton WR, Nick Saldiveri OT"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T19:29:02-08:00",
+   "logged_at": "2026-12-08T12:53:27-08:00",
    "result": null,
    "final": null
   },
@@ -60,15 +60,15 @@
    "side": "CLE",
    "side_name": "Cleveland Browns",
    "model_side": 0.84,
-   "market_side": 0.66,
+   "market_side": 0.68,
    "edge_pts": 17,
    "notes": [
-    "weather: Cloudy 49F",
-    "CLE injuries -2.3: Malachi Corley WR, Derek Barnett DE, Carson Schwesinger LB, Jeremiah Owus\u2026",
-    "ATL injuries -2.6: Jahan Dotson WR, Billy Bowman Jr. CB, Anterio Thompson DT, Storm Norton O\u2026"
+    "weather: Cloudy 50F",
+    "CLE injuries -0.8: Jeremiah Owusu-Koramoah LB, Joe Royer TE",
+    "ATL injuries -1.4: Anterio Thompson DT, Storm Norton OT, DeAngelo Malone LB"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T19:29:02-08:00",
+   "logged_at": "2026-12-08T12:53:27-08:00",
    "result": null,
    "final": null
   },
@@ -83,16 +83,15 @@
    "home_short": "BAL",
    "side": "TB",
    "side_name": "Tampa Bay Buccaneers",
-   "model_side": 0.61,
+   "model_side": 0.58,
    "market_side": 0.44,
-   "edge_pts": 16,
+   "edge_pts": 14,
    "notes": [
     "BAL extra rest (14d)",
-    "weather: Partly sunny 56F",
-    "BAL injuries -1.2: Nnamdi Madubuike DT, Olaivavega Ioane G, Jaylinn Hawkins S"
+    "weather: Intermittent clouds 56F"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T19:29:02-08:00",
+   "logged_at": "2026-12-08T12:53:27-08:00",
    "result": null,
    "final": null
   },
@@ -107,16 +106,16 @@
    "home_short": "NYJ",
    "side": "DEN",
    "side_name": "Denver Broncos",
-   "model_side": 0.69,
-   "market_side": 0.6,
-   "edge_pts": 10,
+   "model_side": 0.68,
+   "market_side": 0.58,
+   "edge_pts": 9,
    "notes": [
     "NYJ extra rest (14d)",
     "travel DEN: 2 time zones, west team, early ET kick (-1.5)",
-    "weather: Sunny 51F"
+    "weather: Partly sunny 52F"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T19:29:02-08:00",
+   "logged_at": "2026-12-08T12:53:27-08:00",
    "result": null,
    "final": null
   },
@@ -131,15 +130,14 @@
    "home_short": "DET",
    "side": "DET",
    "side_name": "Detroit Lions",
-   "model_side": 0.89,
-   "market_side": 0.82,
+   "model_side": 0.88,
+   "market_side": 0.8,
    "edge_pts": 8,
    "notes": [
-    "DET injuries -2.3: Penei Sewell OT, Derrick Moore DE, Ennis Rakestraw Jr. CB, Giovanni Manu OT",
-    "TEN injuries -2.5: Chandler Zavala G, Alontae Taylor CB, Dan Moore Jr. OT, John Franklin-Mye\u2026"
+    "DET injuries -1.2: Penei Sewell OT, Giovanni Manu OT"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T19:29:02-08:00",
+   "logged_at": "2026-12-08T12:53:27-08:00",
    "result": null,
    "final": null
   },
@@ -154,16 +152,15 @@
    "home_short": "LV",
    "side": "LV",
    "side_name": "Las Vegas Raiders",
-   "model_side": 0.78,
-   "market_side": 0.62,
-   "edge_pts": 16,
+   "model_side": 0.79,
+   "market_side": 0.6,
+   "edge_pts": 20,
    "notes": [
     "LV extra rest (14d)",
-    "LV injuries -2.2: Darrell Luter Jr. CB, JJ Pegues DT, Tonka Hemingway DT, Adam Butler DT ...",
-    "LAC injuries -2.9: Logan Taylor G, Kimani Vidal RB, Derius Davis WR, Bud Dupree LB ..."
+    "LAC injuries -1.0: Kimani Vidal RB, Isaiah World OT"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-07T19:29:02-08:00",
+   "logged_at": "2026-12-08T12:53:27-08:00",
    "result": null,
    "final": null
   },
@@ -190,6 +187,30 @@
    "logged_at": "2026-12-07T19:29:02-08:00",
    "result": null,
    "final": null
+  },
+  {
+   "id": "nfl-401873122",
+   "espn_id": "401873122",
+   "sport": "NFL",
+   "kickoff": "2026-12-14T01:20Z",
+   "away": "Buffalo Bills",
+   "home": "Green Bay Packers",
+   "away_short": "BUF",
+   "home_short": "GB",
+   "side": "BUF",
+   "side_name": "Buffalo Bills",
+   "model_side": 0.65,
+   "market_side": 0.58,
+   "edge_pts": 7,
+   "notes": [
+    "weather: Mostly cloudy 30F (30F)",
+    "GB injuries -0.4: Luke Musgrave TE",
+    "BUF injuries -0.6: Dorian Strong CB"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-08T12:53:27-08:00",
+   "result": null,
+   "final": null
   }
  ],
  "record": {
@@ -197,8 +218,8 @@
   "l": 0,
   "graded": 0,
   "units": 0.0,
-  "pending": 8,
+  "pending": 9,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-08T03:29:09+00:00"
+ "updated": "2026-12-08T20:53:34+00:00"
 }

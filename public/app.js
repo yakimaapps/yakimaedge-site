@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  var g_fitLabels = function () {};
 
   var GAUGES = [
     { id: '12484500', name: 'Umtanum', note: 'The canyon', egg: true, ll: [46.8626, -120.4801], side: 'r' },
@@ -48,7 +49,7 @@
     card.querySelector('.gsub').textContent = (cached ? 'last known, ' : 'updated ') + ago(Date.now() - whenMs);
     if (g.egg && !v.getAttribute('data-egg')) { v.setAttribute('data-egg', '1'); wireEgg(v); }
     g.cur = { num: num, when: whenMs, cached: cached };
-    if (g.pinVal) g.pinVal.textContent = fmt(num);
+    if (g.pinVal) g.pinVal.textContent = fmt(num); g_fitLabels();
   }
 
   function setMsg(card, txt) {
@@ -80,12 +81,12 @@
       if (!f) throw new Error('no data');
       var num = parseFloat(f.properties.value), t = new Date(f.properties.time).getTime();
       if (!isFinite(num) || num < 0) throw new Error('bad value');
-      if (Date.now() - t > STALE_MS) { setMsg(card, 'gauge offline'); if (g.pinVal) g.pinVal.textContent = 'off'; return; }
+      if (Date.now() - t > STALE_MS) { setMsg(card, 'gauge offline'); if (g.pinVal) g.pinVal.textContent = 'off'; g_fitLabels(); return; }
       setVal(card, g, num, t, false);
       try { localStorage.setItem(key, JSON.stringify({ v: num, t: t })); } catch (e) {}
     }).catch(function () {
       if (!cached) setMsg(card, 'USGS not responding, try again later');
-      if (!cached && g.pinVal) g.pinVal.textContent = '\u2014';
+      if (!cached && g.pinVal) g.pinVal.textContent = '\u2014'; g_fitLabels();
     });
     fetchT(IV + g.id, 12000).then(function (d) {
       var ts = (d.value && d.value.timeSeries) || [];
@@ -165,6 +166,23 @@
       g.marker.bindPopup(function () { return popupFor(g); });
       if (g.egg) wireEgg(d);
     });
+    // keep flow labels on-screen: flip a label to the other side when its pin is near an edge
+    function fitLabels() {
+      var w = map.getSize().x;
+      GAUGES.forEach(function (g) {
+        var e = g.marker && g.marker.getElement(); if (!e) return;
+        var x = map.latLngToContainerPoint(g.ll).x;
+        var lw = (g.pinEl && g.pinEl.offsetWidth || 90) + 18;
+        var side = g.side || 'r';
+        if (side === 'r' && x + lw > w) side = 'l';
+        else if (side === 'l' && x - lw < 0) side = 'r';
+        e.classList.remove('side-r', 'side-l', 'side-up');
+        e.classList.add('side-' + side);
+      });
+    }
+    map.on('moveend zoomend resize', fitLabels);
+    setTimeout(fitLabels, 0);
+    g_fitLabels = fitLabels;
   }
 
   function dirLink(p) {

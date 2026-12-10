@@ -39,16 +39,16 @@
    "home_short": "PHI",
    "side": "DET",
    "side_name": "Detroit Pistons",
-   "model_side": 0.53,
-   "market_side": 0.38,
-   "edge_pts": 14,
+   "model_side": 0.47,
+   "market_side": 0.36,
+   "edge_pts": 11,
    "notes": [
     "PHI rested (6.0d)",
     "DET rested (5.0d)",
     "PHI injuries -6.8: Dean Wade 5ppg/27m (out, -2.2); Jaylen Brown 21ppg/33m (out, -4.6)"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-09T09:06:44-08:00",
+   "logged_at": "2026-12-10T09:13:23-08:00",
    "result": null,
    "final": null
   },
@@ -72,7 +72,7 @@
     "WSH injuries -3.1: Tristan Vukcevic 9ppg/14m (out, -1.3); Jamir Watkins 7ppg/21m (out, -1.9)"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-09T09:06:44-08:00",
+   "logged_at": "2026-12-10T09:13:23-08:00",
    "result": null,
    "final": null
   },
@@ -111,15 +111,15 @@
    "side": "MIA",
    "side_name": "Miami Heat",
    "model_side": 0.68,
-   "market_side": 0.58,
-   "edge_pts": 9,
+   "market_side": 0.52,
+   "edge_pts": 15,
    "notes": [
     "MIA rested (3.0d)",
     "CLE rested (4.1d)",
-    "MIA injuries -2.9: Giannis Antetokounmpo 28ppg/32m (day-to-day, -1.8)\u2026"
+    "MIA injuries -2.9: Klay Thompson 14ppg/25m (day-to-day, -1.0)\u2026"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-09T09:06:44-08:00",
+   "logged_at": "2026-12-10T09:13:23-08:00",
    "result": null,
    "final": null
   },
@@ -135,15 +135,15 @@
    "side": "MIL",
    "side_name": "Milwaukee Bucks",
    "model_side": 0.45,
-   "market_side": 0.29,
-   "edge_pts": 16,
+   "market_side": 0.3,
+   "edge_pts": 15,
    "notes": [
     "MIL rested (4.1d)",
     "TOR rested (3.0d)",
     "MIL injuries -2.5: Myles Turner 8ppg/26m (out, -2.5)"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-09T09:06:44-08:00",
+   "logged_at": "2026-12-10T09:13:23-08:00",
    "result": null,
    "final": null
   },
@@ -158,16 +158,16 @@
    "home_short": "DAL",
    "side": "DAL",
    "side_name": "Dallas Mavericks",
-   "model_side": 0.59,
-   "market_side": 0.46,
-   "edge_pts": 13,
+   "model_side": 0.61,
+   "market_side": 0.52,
+   "edge_pts": 9,
    "notes": [
     "DAL rested (5.9d)",
     "POR rested (4.9d)",
     "travel POR: 2 time zones (-0.5)"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-09T09:06:44-08:00",
+   "logged_at": "2026-12-10T09:13:23-08:00",
    "result": null,
    "final": null
   },
@@ -182,16 +182,16 @@
    "home_short": "LAL",
    "side": "UTAH",
    "side_name": "Utah Jazz",
-   "model_side": 0.34,
-   "market_side": 0.2,
-   "edge_pts": 14,
+   "model_side": 0.39,
+   "market_side": 0.32,
+   "edge_pts": 7,
    "notes": [
     "LAL rested (4.1d)",
     "UTAH rested (4.2d)",
-    "LAL injuries -3.9: Luka Doncic 36ppg/36m (day-to-day, -2.1)\u2026"
+    "LAL injuries -6.0: Luka Doncic 36ppg/36m (out, -6.0)"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-09T09:06:44-08:00",
+   "logged_at": "2026-12-10T09:13:23-08:00",
    "result": null,
    "final": null
   },
@@ -206,16 +206,39 @@
    "home_short": "GS",
    "side": "DEN",
    "side_name": "Denver Nuggets",
-   "model_side": 0.63,
-   "market_side": 0.51,
-   "edge_pts": 12,
+   "model_side": 0.67,
+   "market_side": 0.52,
+   "edge_pts": 15,
    "notes": [
     "GS rested (3.1d)",
     "DEN rested (4.0d)",
     "GS injuries -10.0: Gary Payton II 5ppg/14m (day-to-day, -0.3)\u2026"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-09T09:06:44-08:00",
+   "logged_at": "2026-12-10T09:13:23-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nba-401909456",
+   "espn_id": "401909456",
+   "sport": "NBA",
+   "kickoff": "2026-12-12T01:00Z",
+   "away": "San Antonio Spurs",
+   "home": "Boston Celtics",
+   "away_short": "SA",
+   "home_short": "BOS",
+   "side": "BOS",
+   "side_name": "Boston Celtics",
+   "model_side": 0.65,
+   "market_side": 0.4,
+   "edge_pts": 24,
+   "notes": [
+    "BOS rested (3.0d)",
+    "SA injuries -7.1: Keldon Johnson 8ppg/23m (out, -2.2)\u2026"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-10T09:13:23-08:00",
    "result": null,
    "final": null
   },
@@ -413,8 +436,8 @@
   "l": 1,
   "graded": 1,
   "units": -1.0,
-  "pending": 16,
+  "pending": 17,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-09T17:06:52+00:00"
+ "updated": "2026-12-10T17:13:54+00:00"
 }

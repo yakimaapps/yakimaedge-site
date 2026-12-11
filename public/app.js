@@ -3,11 +3,14 @@
   var g_fitLabels = function () {};
 
   var GAUGES = [
-    { id: '12484500', name: 'Umtanum', note: 'The canyon', egg: true, ll: [46.8626, -120.4801], side: 'r' },
-    { id: '12500450', name: 'Union Gap', note: 'Above Ahtanum Creek', ll: [46.5343, -120.4673], side: 'l' },
-    { id: '12508990', name: 'Mabton', note: 'Lower valley', ll: [46.2312, -119.9995], side: 'l' },
-    { id: '12510500', name: 'Kiona', note: 'Lower river', ll: [46.2535, -119.4781], side: 'r' }
+    { id: 'KEE', src: 'usbr', name: 'Martin', note: 'Below Keechelus Dam', ll: [47.3222, -121.3389], side: 'r' },
+    { id: 'EASW', src: 'usbr', name: 'Easton', note: 'Upper Upper', ll: [47.2389, -121.1778], side: 'r' },
+    { id: 'YUMW', src: 'usbr', name: 'Cle Elum', note: 'Yakima at Cle Elum', ll: [47.1919, -120.9456], side: 'l' },
+    { id: 'ELNW', src: 'usbr', name: 'Ellensburg', note: 'Above the canyon', ll: [47.0, -120.6], side: 'r' },
+    { id: '12484500', name: 'Umtanum', note: 'The canyon', egg: true, ll: [46.8626, -120.4801], side: 'r' }
   ];
+  // Reclamation Hydromet, proxied same-origin by Netlify (see netlify.toml) because usbr.gov sends no CORS headers
+  var USBR = '/api/usbr?pcode=Q&back=24&format=csv&station=';
   var WX_URL = 'https://api.weather.gov/gridpoints/PDT/88,166/forecast';
 
   function el(tag, cls, txt) {
@@ -72,10 +75,58 @@
     stamp();
   }
 
+  // Hydromet timestamps are Pacific local time ('YYYY-MM-DD HH:MM')
+  function pacificMs(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(s); if (!m) return NaN;
+    var utc = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+    var la = new Date(new Date(utc).toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
+    var asUtc = new Date(new Date(utc).toLocaleString('en-US', { timeZone: 'UTC' }));
+    return utc + (asUtc - la);
+  }
+
+  function fetchText(url, ms) {
+    var c = new AbortController();
+    var t = setTimeout(function () { c.abort(); }, ms);
+    return fetch(url, { signal: c.signal }).then(function (r) {
+      clearTimeout(t);
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.text();
+    }, function (e) { clearTimeout(t); throw e; });
+  }
+
+  function loadUsbr(card, g, key, cached) {
+    fetchText(USBR + g.id, 12000).then(function (txt) {
+      var rows = txt.replace(/<[^>]*>/g, '').split(/\r?\n/).map(function (l) { return l.split(','); })
+        .filter(function (r) { return r.length >= 2 && /^\d{4}-/.test(r[0].trim()); })
+        .map(function (r) { return { t: pacificMs(r[0].trim()), v: parseFloat(r[1]) }; })
+        .filter(function (p) { return isFinite(p.t) && isFinite(p.v) && p.v >= 0; });
+      if (!rows.length) throw new Error('no data');
+      var last = rows[rows.length - 1];
+      if (Date.now() - last.t > STALE_MS) { setMsg(card, 'gauge offline'); if (g.pinVal) g.pinVal.textContent = 'off'; g_fitLabels(); return; }
+      setVal(card, g, last.v, last.t, false);
+      try { localStorage.setItem(key, JSON.stringify({ v: last.v, t: last.t })); } catch (e) {}
+      var vals = rows.map(function (p) { return p.v; });
+      if (vals.length < 4) return;
+      var now = vals[vals.length - 1], then = vals[0];
+      var pct = then > 0 ? (now - then) / then * 100 : 0;
+      var dir = Math.abs(pct) < 3 ? 'steady' : (pct > 0 ? 'rising' : 'dropping');
+      var arrow = dir === 'steady' ? '\u2192' : (dir === 'rising' ? '\u2191' : '\u2193');
+      var text = arrow + ' ' + dir + (dir === 'steady' ? '' : ' ' + Math.abs(pct).toFixed(0) + '%') + ' in 24h';
+      card.appendChild(el('div', 'trend ' + dir, text));
+      card.appendChild(spark(vals));
+      g.trend = { dir: dir, text: text, vals: vals };
+      if (g.pinEl) { g.pinEl.className = 'pin ' + dir; g.pinUnit.textContent = 'cfs ' + arrow; }
+    }).catch(function () {
+      if (!cached) setMsg(card, 'Hydromet not responding, try again later');
+      if (!cached && g.pinVal) g.pinVal.textContent = '\u2014'; g_fitLabels();
+    });
+  }
+
   function loadGauge(card, g) {
     var key = 'ye_flow_' + g.id, cached = null;
     try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
     if (cached && isFinite(cached.v)) setVal(card, g, cached.v, cached.t, true);
+    if (g.src === 'usbr') return loadUsbr(card, g, key, cached);
     fetchT(OGC + g.id, 8000).then(function (d) {
       var f = d.features && d.features[0];
       if (!f) throw new Error('no data');
@@ -147,7 +198,7 @@
     var sat = L.tileLayer(base + 'USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'USGS The National Map' });
     topo.addTo(map);
     L.control.layers({ 'Topo': topo, 'Satellite': sat }, null, { position: 'topright' }).addTo(map);
-    var FLOAT_BOUNDS = [[46.76, -121.12], [47.23, -120.43]];
+    var FLOAT_BOUNDS = [[46.80, -121.38], [47.36, -120.42]];
     var RIVER_BOUNDS = [[46.12, -121.3], [47.42, -119.4]];
     map.fitBounds(FLOAT_BOUNDS, { padding: [12, 12] });
     fetch('data/river.geojson').then(function (r) { return r.json(); }).then(function (gj) {

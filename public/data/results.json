@@ -49,8 +49,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-10T09:13:23-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 110,
+    "home": 93
+   },
+   "graded_at": "2026-12-11T17:03:41+00:00"
   },
   {
    "id": "nba-401937109",
@@ -73,8 +77,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-10T09:13:23-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 105,
+    "home": 106
+   },
+   "graded_at": "2026-12-11T17:03:41+00:00"
   },
   {
    "id": "nba-401937107",
@@ -96,8 +104,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-09T09:06:44-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 114,
+    "home": 103
+   },
+   "graded_at": "2026-12-11T17:03:41+00:00"
   },
   {
    "id": "nba-401937111",
@@ -120,8 +132,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-10T09:13:23-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 89,
+    "home": 139
+   },
+   "graded_at": "2026-12-11T17:03:41+00:00"
   },
   {
    "id": "nba-401937112",
@@ -144,8 +160,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-10T09:13:23-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 130,
+    "home": 119
+   },
+   "graded_at": "2026-12-11T17:03:41+00:00"
   },
   {
    "id": "nba-401938765",
@@ -168,8 +188,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-10T09:13:23-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 95,
+    "home": 129
+   },
+   "graded_at": "2026-12-11T17:03:41+00:00"
   },
   {
    "id": "nba-401937115",
@@ -192,8 +216,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-10T09:13:23-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 120,
+    "home": 119
+   },
+   "graded_at": "2026-12-11T17:03:41+00:00"
   },
   {
    "id": "nba-401937114",
@@ -216,8 +244,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-10T09:13:23-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 117,
+    "home": 142
+   },
+   "graded_at": "2026-12-11T17:03:41+00:00"
   },
   {
    "id": "nba-401909456",
@@ -230,15 +262,110 @@
    "home_short": "BOS",
    "side": "BOS",
    "side_name": "Boston Celtics",
-   "model_side": 0.65,
-   "market_side": 0.4,
-   "edge_pts": 24,
+   "model_side": 0.7,
+   "market_side": 0.46,
+   "edge_pts": 23,
    "notes": [
     "BOS rested (3.0d)",
-    "SA injuries -7.1: Keldon Johnson 8ppg/23m (out, -2.2)\u2026"
+    "SA injuries -9.6: Luke Kornet 4ppg/15m (out, -0.9); Tobias Harris 13ppg/28m (out, -3.2)\u2026"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-10T09:13:23-08:00",
+   "logged_at": "2026-12-11T09:03:31-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nba-401910090",
+   "espn_id": "401910090",
+   "sport": "NBA",
+   "kickoff": "2026-12-12T22:00Z",
+   "away": "Milwaukee Bucks",
+   "home": "Memphis Grizzlies",
+   "away_short": "MIL",
+   "home_short": "MEM",
+   "side": "MIL",
+   "side_name": "Milwaukee Bucks",
+   "model_side": 0.35,
+   "market_side": 0.22,
+   "edge_pts": 13,
+   "notes": [
+    "MEM rested (3.8d)",
+    "MEM injuries -10.0: Ty Jerome 22ppg/29m (out, -4.2); Jerami Grant 11ppg/22m (out, -2.4)\u2026",
+    "MIL injuries -2.5: Myles Turner 8ppg/26m (out, -2.5)"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-11T09:03:31-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nba-401910092",
+   "espn_id": "401910092",
+   "sport": "NBA",
+   "kickoff": "2026-12-13T00:30Z",
+   "away": "Orlando Magic",
+   "home": "Philadelphia 76ers",
+   "away_short": "ORL",
+   "home_short": "PHI",
+   "side": "ORL",
+   "side_name": "Orlando Magic",
+   "model_side": 0.53,
+   "market_side": 0.41,
+   "edge_pts": 12,
+   "notes": [
+    "PHI injuries -6.8: Dean Wade 5ppg/27m (out, -2.2); Jaylen Brown 21ppg/33m (out, -4.6)",
+    "ORL injuries -0.7: Noah Penda 4ppg/13m (out, -0.7)"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-11T09:03:31-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nba-401910093",
+   "espn_id": "401910093",
+   "sport": "NBA",
+   "kickoff": "2026-12-13T01:00Z",
+   "away": "Golden State Warriors",
+   "home": "Cleveland Cavaliers",
+   "away_short": "GS",
+   "home_short": "CLE",
+   "side": "CLE",
+   "side_name": "Cleveland Cavaliers",
+   "model_side": 0.65,
+   "market_side": 0.5,
+   "edge_pts": 15,
+   "notes": [
+    "travel GS: 3 time zones (-0.5)",
+    "CLE injuries -2.1: Meleek Thomas 12ppg/23m (day-to-day, -0.9)\u2026",
+    "GS injuries -10.0: De'Anthony Melton 10ppg/23m (day-to-day, -0.8)\u2026"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-11T09:03:31-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nba-401910096",
+   "espn_id": "401910096",
+   "sport": "NBA",
+   "kickoff": "2026-12-13T02:30Z",
+   "away": "Denver Nuggets",
+   "home": "Utah Jazz",
+   "away_short": "DEN",
+   "home_short": "UTAH",
+   "side": "UTAH",
+   "side_name": "Utah Jazz",
+   "model_side": 0.53,
+   "market_side": 0.34,
+   "edge_pts": 18,
+   "notes": [
+    "altitude UTAH (+1)",
+    "UTAH injuries -3.3: Svi Mykhailiuk 7ppg/20m (out, -1.8); Josh Green 4ppg/20m (out, -1.5)",
+    "DEN injuries -1.2: Spencer Jones 4ppg/18m (out, -1.2)"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-11T09:03:31-08:00",
    "result": null,
    "final": null
   },
@@ -255,14 +382,14 @@
    "side_name": "Carolina Panthers",
    "model_side": 0.85,
    "market_side": 0.7,
-   "edge_pts": 15,
+   "edge_pts": 16,
    "notes": [
-    "weather: Intermittent clouds 58F",
+    "weather: Cloudy 55F",
     "CAR injuries -0.6: Ikem Ekwonu OT",
-    "NO injuries -1.8: Barion Brown WR, Mason Tipton WR, Nick Saldiveri OT"
+    "NO injuries -2.0: Barion Brown WR, Mason Tipton WR, Nick Saldiveri OT"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-08T12:53:27-08:00",
+   "logged_at": "2026-12-11T09:03:31-08:00",
    "result": null,
    "final": null
   },
@@ -277,16 +404,16 @@
    "home_short": "CLE",
    "side": "CLE",
    "side_name": "Cleveland Browns",
-   "model_side": 0.84,
-   "market_side": 0.68,
-   "edge_pts": 17,
+   "model_side": 0.72,
+   "market_side": 0.62,
+   "edge_pts": 11,
    "notes": [
-    "weather: Cloudy 50F",
+    "weather: Cloudy 51F",
     "CLE injuries -0.8: Jeremiah Owusu-Koramoah LB, Joe Royer TE",
     "ATL injuries -1.4: Anterio Thompson DT, Storm Norton OT, DeAngelo Malone LB"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-08T12:53:27-08:00",
+   "logged_at": "2026-12-11T09:03:31-08:00",
    "result": null,
    "final": null
   },
@@ -303,13 +430,13 @@
    "side_name": "Tampa Bay Buccaneers",
    "model_side": 0.58,
    "market_side": 0.44,
-   "edge_pts": 14,
+   "edge_pts": 15,
    "notes": [
     "BAL extra rest (14d)",
-    "weather: Intermittent clouds 56F"
+    "weather: Mostly sunny 53F"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-08T12:53:27-08:00",
+   "logged_at": "2026-12-11T09:03:31-08:00",
    "result": null,
    "final": null
   },
@@ -325,15 +452,15 @@
    "side": "DEN",
    "side_name": "Denver Broncos",
    "model_side": 0.68,
-   "market_side": 0.58,
-   "edge_pts": 9,
+   "market_side": 0.6,
+   "edge_pts": 8,
    "notes": [
     "NYJ extra rest (14d)",
     "travel DEN: 2 time zones, west team, early ET kick (-1.5)",
-    "weather: Partly sunny 52F"
+    "weather: Sunny 54F"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-08T12:53:27-08:00",
+   "logged_at": "2026-12-11T09:03:31-08:00",
    "result": null,
    "final": null
   },
@@ -348,14 +475,15 @@
    "home_short": "DET",
    "side": "DET",
    "side_name": "Detroit Lions",
-   "model_side": 0.88,
-   "market_side": 0.8,
+   "model_side": 0.89,
+   "market_side": 0.82,
    "edge_pts": 8,
    "notes": [
-    "DET injuries -1.2: Penei Sewell OT, Giovanni Manu OT"
+    "DET injuries -1.2: Penei Sewell OT, Giovanni Manu OT",
+    "TEN injuries -1.1: Truman Jones DE, Dan Moore Jr. OT"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-08T12:53:27-08:00",
+   "logged_at": "2026-12-11T09:03:31-08:00",
    "result": null,
    "final": null
   },
@@ -378,7 +506,7 @@
     "LAC injuries -1.0: Kimani Vidal RB, Isaiah World OT"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-08T12:53:27-08:00",
+   "logged_at": "2026-12-11T09:03:31-08:00",
    "result": null,
    "final": null
   },
@@ -421,23 +549,23 @@
    "market_side": 0.58,
    "edge_pts": 7,
    "notes": [
-    "weather: Mostly cloudy 30F (30F)",
+    "weather: Partly cloudy 30F (30F)",
     "GB injuries -0.4: Luke Musgrave TE",
     "BUF injuries -0.6: Dorian Strong CB"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-08T12:53:27-08:00",
+   "logged_at": "2026-12-11T09:03:31-08:00",
    "result": null,
    "final": null
   }
  ],
  "record": {
-  "w": 0,
-  "l": 1,
-  "graded": 1,
-  "units": -1.0,
-  "pending": 17,
+  "w": 5,
+  "l": 4,
+  "graded": 9,
+  "units": 3.53,
+  "pending": 13,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-10T17:13:54+00:00"
+ "updated": "2026-12-11T17:03:41+00:00"
 }

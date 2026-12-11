@@ -1,6 +1,6 @@
 # yakimaedge.com
 
-Static site, no server. The host (Netlify) deploys this repo on every push. Only the public/ folder is served; README and tools/ are never published.
+Static site, no server. The host (Cloudflare Workers, static assets + src/worker.js for /api/usbr) deploys this repo on every push to main. Only the public/ folder is served; README and tools/ are never published.
 
 - public/index.html, style.css, app.js - the whole site
 - River flows load live from USGS (waterservices.usgs.gov), forecast from NWS (api.weather.gov), in the visitor's browser

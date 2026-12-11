@@ -3,11 +3,10 @@
   var g_fitLabels = function () {};
 
   var GAUGES = [
-    // Reclamation Hydromet gauges: disabled until /api/usbr proxy is live on the host (re-enable by uncommenting)
-    // { id: 'KEE', src: 'usbr', name: 'Martin', note: 'Below Keechelus Dam', ll: [47.3222, -121.3389], side: 'r' },
-    // { id: 'EASW', src: 'usbr', name: 'Easton', note: 'Upper Upper', ll: [47.2389, -121.1778], side: 'r' },
-    // { id: 'YUMW', src: 'usbr', name: 'Cle Elum', note: 'Yakima at Cle Elum', ll: [47.1919, -120.9456], side: 'l' },
-    // { id: 'ELNW', src: 'usbr', name: 'Ellensburg', note: 'Above the canyon', ll: [47.0, -120.6], side: 'r' },
+    { id: 'KEE', src: 'usbr', name: 'Martin', note: 'Below Keechelus Dam', ll: [47.3222, -121.3389], side: 'r' },
+    { id: 'EASW', src: 'usbr', name: 'Easton', note: 'Upper Upper', ll: [47.2389, -121.1778], side: 'r' },
+    { id: 'YUMW', src: 'usbr', name: 'Cle Elum', note: 'Yakima at Cle Elum', ll: [47.1919, -120.9456], side: 'l' },
+    { id: 'ELNW', src: 'usbr', name: 'Ellensburg', note: 'Above the canyon', ll: [47.0, -120.6], side: 'r' },
     { id: '12484500', name: 'Umtanum', note: 'The canyon', egg: true, ll: [46.8626, -120.4801], side: 'r' }
   ];
   // Reclamation Hydromet, proxied same-origin by Netlify (see netlify.toml) because usbr.gov sends no CORS headers

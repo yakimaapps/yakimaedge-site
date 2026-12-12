@@ -31,11 +31,19 @@
     return s === 'NBA' ? '🏀' : s === 'NFL' ? '🏈' : '🕒';
   }
 
+  // BC pick: edge of 20+ pts AND market (Robinhood/Polymarket) already favors the value side (>50%)
+  function isBcPick(g) {
+    var s = sideProbs(g);
+    return g.edge_pts >= 20 && s.mkt != null && isFinite(s.mkt) && s.mkt > 0.5;
+  }
+
   function card(g, sport) {
     var c = el('div', 'pcard' + (g.flag ? ' flag' : ''));
     if (g.result) c.appendChild(el('span', 'res ' + g.result.toLowerCase(), g.result === 'W' ? 'HIT' : 'MISS'));
     var e = el('div', 'edge', '+' + g.edge_pts); e.appendChild(el('small', null, 'PTS EDGE')); c.appendChild(e);
-    c.appendChild(el('div', 'sport', sport));
+    var sp = el('div', 'sport', sport);
+    if (isBcPick(g)) sp.appendChild(el('span', 'bcpick', 'BC pick'));
+    c.appendChild(sp);
     if (g.kickoff) c.appendChild(el('div', 'ko', sportIcon(sport) + ' ' + ko(g)));
     c.appendChild(el('div', 'match', g.away + ' @ ' + g.home));
     var s = sideProbs(g);
@@ -78,6 +86,7 @@
         var r = el('div', 'row' + (g.flag ? ' flag' : ''));
         var m = el('div', 'm', g.away + ' @ ' + g.home + ' ');
         if (g.result) m.appendChild(el('span', g.result === 'W' ? 'tagw' : 'tagl', g.result === 'W' ? '✓' : '✗'));
+        if (g.market_home != null && isBcPick(g)) m.appendChild(el('span', 'bcpick', 'BC pick'));
         r.appendChild(m);
         if (g.kickoff) r.appendChild(el('div', 'd ko', sportIcon(s.sport) + ' ' + ko(g)));
         r.appendChild(el('div', 'd', 'Model ' + g.home_short + ' ' + pct(g.model_home) + ' · Market ' + (g.market_home != null ? pct(g.market_home) : 'n/a')));

@@ -73,3 +73,5 @@ h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gol
 .u.pos{color:var(--win)}.u.neg{color:var(--loss)}
 .method{font-size:.82rem;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .method b{color:var(--ink)}
+/* BC pick: quiet marker, 20+ pt edge with market already >50% on the value side */
+.bcpick{display:inline-block;margin-left:8px;padding:0 6px;border:1px solid var(--gold);border-radius:4px;color:var(--gold);font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:none;vertical-align:middle;line-height:1.5}

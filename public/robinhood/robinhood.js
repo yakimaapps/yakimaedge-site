@@ -25,12 +25,18 @@
     return { name: onHome ? g.home : g.away, model: onHome ? g.model_home : 1 - g.model_home, mkt: onHome ? g.market_home : 1 - g.market_home };
   }
 
+  // sport icon next to start times (falls back to a clock for other sports)
+  function sportIcon(sport) {
+    var s = String(sport || '').toUpperCase();
+    return s === 'NBA' ? '🏀' : s === 'NFL' ? '🏈' : '🕒';
+  }
+
   function card(g, sport) {
     var c = el('div', 'pcard' + (g.flag ? ' flag' : ''));
     if (g.result) c.appendChild(el('span', 'res ' + g.result.toLowerCase(), g.result === 'W' ? 'HIT' : 'MISS'));
     var e = el('div', 'edge', '+' + g.edge_pts); e.appendChild(el('small', null, 'PTS EDGE')); c.appendChild(e);
     c.appendChild(el('div', 'sport', sport));
-    if (g.kickoff) c.appendChild(el('div', 'ko', '🕒 ' + ko(g)));
+    if (g.kickoff) c.appendChild(el('div', 'ko', sportIcon(sport) + ' ' + ko(g)));
     c.appendChild(el('div', 'match', g.away + ' @ ' + g.home));
     var s = sideProbs(g);
     c.appendChild(el('span', 'call', 'Value side: ' + s.name));
@@ -73,7 +79,7 @@
         var m = el('div', 'm', g.away + ' @ ' + g.home + ' ');
         if (g.result) m.appendChild(el('span', g.result === 'W' ? 'tagw' : 'tagl', g.result === 'W' ? '✓' : '✗'));
         r.appendChild(m);
-        if (g.kickoff) r.appendChild(el('div', 'd ko', '🕒 ' + ko(g)));
+        if (g.kickoff) r.appendChild(el('div', 'd ko', sportIcon(s.sport) + ' ' + ko(g)));
         r.appendChild(el('div', 'd', 'Model ' + g.home_short + ' ' + pct(g.model_home) + ' · Market ' + (g.market_home != null ? pct(g.market_home) : 'n/a')));
         r.appendChild(el('div', 'e', (g.flag ? '⚑ ' : '') + g.edge_pts + ' on ' + g.side));
         rows.appendChild(r);

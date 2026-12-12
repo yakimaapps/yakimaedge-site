@@ -318,19 +318,48 @@
   }
 
   /* ---------- gallery ---------- */
+  // Pig Pen: random-order slideshow with a slow pan/tilt zoom (Ken Burns) and crossfade
   function loadGallery() {
     var box = $('gallery');
+    var SLIDE_MS = 6500;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     fetch('gallery/manifest.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (list) {
       if (!list || !list.length) { box.appendChild(el('p', 'empty', 'Pigs incoming.')); return; }
-      list.forEach(function (f) {
-        var img = el('img');
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        img.src = 'gallery/' + f;
-        img.alt = 'Rainbow trout';
-        img.addEventListener('click', function () { openLB(img.src); });
-        box.appendChild(img);
-      });
+      var srcs = list.map(function (f) { return 'gallery/' + f; });
+      var a = el('img'), b = el('img');
+      [a, b].forEach(function (im) { im.alt = 'Rainbow trout'; im.decoding = 'async'; im.addEventListener('click', function () { openLB(im.src); }); box.appendChild(im); });
+      var bag = [], last = null, front = a, back = b;
+      function nextSrc() {
+        if (!bag.length) {
+          bag = srcs.slice();
+          for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = bag[i]; bag[i] = bag[j]; bag[j] = t; }
+          if (bag.length > 1 && bag[bag.length - 1] === last) bag.unshift(bag.pop());
+        }
+        last = bag.pop(); return last;
+      }
+      function kb(im) {
+        if (still) { im.style.transform = 'none'; return; }
+        var s0 = 1.04 + Math.random() * 0.08, s1 = 1.16 + Math.random() * 0.12;
+        var ang = Math.random() * Math.PI * 2, d = 4 + Math.random() * 4;
+        var dx = (Math.cos(ang) * d).toFixed(2), dy = (Math.sin(ang) * d).toFixed(2);
+        im.style.transition = 'none';
+        im.style.transform = 'scale(' + s0 + ') translate(' + (-dx / 2) + '%,' + (-dy / 2) + '%)';
+        void im.offsetWidth;
+        im.style.transition = 'opacity 1.2s ease, transform ' + (SLIDE_MS + 1500) + 'ms linear';
+        im.style.transform = 'scale(' + s1 + ') translate(' + dx + '%,' + dy + '%)';
+      }
+      function show() {
+        var src = nextSrc(), pre = new Image();
+        pre.onload = pre.onerror = function () {
+          back.src = src; kb(back);
+          back.classList.add('on'); front.classList.remove('on');
+          var t = front; front = back; back = t;
+          setTimeout(tick, SLIDE_MS);
+        };
+        pre.src = src;
+      }
+      function tick() { if (document.hidden) { setTimeout(tick, 1000); return; } show(); }
+      show();
     }).catch(function () { box.appendChild(el('p', 'empty', 'Pigs incoming.')); });
   }
   function openLB(src) { var lb = $('lightbox'); lb.querySelector('img').src = src; lb.hidden = false; document.body.classList.add('noscroll'); }

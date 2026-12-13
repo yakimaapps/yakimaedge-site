@@ -108,3 +108,50 @@ a.dir{font-size:.8rem;font-weight:700}
 .res b{display:block;font-size:.85rem}
 .res .pct{font-size:1.25rem;font-weight:800;color:#1f4fd1;line-height:1.3}
 .res small{display:block;color:var(--muted);font-size:.72rem}
+/* ---- Upper basin: hand-drawn cartographer map (overrides earlier schematic styles) ---- */
+#basin{margin-top:6px}
+.basin svg{max-width:760px;margin:0 auto;background:none;border:0;border-radius:0;overflow:hidden}
+.basin text{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;font-weight:400;fill:#2a2620}
+.basin .halo{paint-order:stroke;stroke:#f1ead9;stroke-width:4px;stroke-linejoin:round}
+.basin .grat path{stroke:#2a2620;stroke-opacity:.13;stroke-width:.7;stroke-dasharray:2 5;fill:none}
+.basin .t-grat{font-size:10px;font-style:italic;fill:#6b756f}
+.basin .w-main{fill:none;stroke:#2f6f73;stroke-opacity:.22;stroke-width:9;stroke-linecap:round}
+.basin .w-trib{fill:none;stroke:#2f6f73;stroke-opacity:.16;stroke-width:5;stroke-linecap:round}
+.basin .r-main{fill:none;stroke:#24575a;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.basin .r-trib{fill:none;stroke:#24575a;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.basin .l-wash{fill:#2f6f73;fill-opacity:.22}
+.basin .hatch{stroke:#24575a;stroke-width:.6;stroke-opacity:.5;fill:none}
+.basin .l-ink{fill:none;stroke:#24575a;stroke-width:1.3}
+.basin .t-lake{font-size:14px;font-style:italic;fill:#24575a;letter-spacing:.06em}
+.basin .t-river{font-size:13px;font-style:italic;fill:#24575a;letter-spacing:.14em}
+.basin .town{fill:#2a2620}
+.basin .t-town{font-size:14px;letter-spacing:.04em}
+.basin .t-city{font-size:15px;letter-spacing:.16em;text-transform:uppercase}
+.basin .leader{stroke:#2a2620;stroke-width:.8;stroke-dasharray:1.5 3;fill:none;stroke-opacity:.7}
+.basin .dam{stroke:#2a2620;stroke-width:2.4;stroke-linecap:round}
+.basin .cup-bg{fill:#fbf8f0}
+.basin .cup-w{fill:#2f6f73;fill-opacity:.85}
+.basin .cup-ink{fill:none;stroke:#2a2620;stroke-width:1.6;stroke-linejoin:round}
+.basin .t-cuppct{font-size:16px;font-weight:700;fill:#24575a}
+.basin .t-cupaf{font-size:11.5px;fill:#2a2620}
+.basin .t-cupout{font-size:11.5px;font-style:italic;fill:#b5532f}
+.basin .g-ring{fill:#fbf8f0;stroke:#2a2620;stroke-width:1.3}
+.basin .g-dot{fill:#b5532f}
+.basin .t-gname{font-size:14px;font-style:italic}
+.basin .t-gval{font-size:15px;font-weight:700;fill:#b5532f}
+.basin .rose-ring{fill:none;stroke:#2a2620;stroke-width:.8;stroke-dasharray:1 2.5}
+.basin .rose-a,.basin .rose-b{fill:#fbf8f0;stroke:#2a2620;stroke-width:1}
+.basin .rose-dark{fill:#2a2620}
+.basin .t-rose{font-size:15px;font-weight:700;letter-spacing:.05em}
+.basin .sb-d{fill:#2a2620}
+.basin .sb-l{fill:#fbf8f0;stroke:#2a2620;stroke-width:.8}
+.basin .t-small{font-size:10.5px;font-style:italic;fill:#4a4f4b}
+.basin .ca-out{fill:#f7f1e2;fill-opacity:.9;stroke:#2a2620;stroke-width:1.4}
+.basin .ca-in{fill:none;stroke:#2a2620;stroke-width:.6}
+.basin .ca-rule{stroke:#2a2620;stroke-width:.7}
+.basin .t-title{font-size:26px;font-style:italic;letter-spacing:.02em}
+.basin .t-sub{font-size:10.5px;letter-spacing:.22em;fill:#4a4f4b}
+.basin .t-sum{font-size:12.5px;fill:#24575a;font-weight:700}
+.res-cards{max-width:760px;margin:6px auto 0}
+.res{background:#fbf8f0;border-color:#e2d8c2;font-family:Georgia,"Iowan Old Style",serif}
+.res .pct{color:#24575a}

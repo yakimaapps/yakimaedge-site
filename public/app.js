@@ -317,106 +317,246 @@
     });
   }
 
-  /* ---------- upper basin teacups (rebuild of Reclamation yaktea map, upper section) ---------- */
+  /* ---------- upper basin: hand-drawn cartographer map with live data ----------
+     Geometry: OSM lake shorelines + river courses (tools/build_basin.py -> data/basin.json).
+     Live: Reclamation Hydromet storage (AF) + flows (Q) via /api/usbr, Umtanum via USGS. */
   function loadBasin() {
     var box = $('basinMap'); if (!box) return;
     var NS = 'http://www.w3.org/2000/svg';
+    var ST = {
+      KEE: [-121.3389, 47.3222], KAC: [-121.2044, 47.2647], CLE: [-121.0733, 47.2456],
+      EASW: [-121.1778, 47.2389], YUMW: [-120.9456, 47.1919], TNAW: [-120.8611, 47.2464],
+      TEAW: [-120.8222, 47.19], YRWW: [-120.7392, 47.1242], RBDW: [-120.4667, 46.75], UMT: [-120.4801, 46.8626]
+    };
     var RES = [
-      { id: 'KEE', name: 'Keechelus', cap: 157800, c: [52, 34] },
-      { id: 'KAC', name: 'Kachess', cap: 239000, c: [165, 28] },
-      { id: 'CLE', name: 'Cle Elum', cap: 436900, c: [302, 34] }
+      { id: 'KEE', name: 'Keechelus', lake: 'Keechelus Lake', cap: 157800, cup: [44, 268] },
+      { id: 'KAC', name: 'Kachess', lake: 'Kachess Lake', cap: 239000, cup: [114, 268] },
+      { id: 'CLE', name: 'Cle Elum', lake: 'Cle Elum Lake', cap: 436900, cup: [184, 268] }
     ];
-    var PTS = [
-      { id: 'EASW', name: 'Easton', at: [105, 125], lab: [100, 141, 'end'] },
-      { id: 'YUMW', name: 'Cle Elum', at: [180, 138], lab: [180, 155, 'middle'] },
-      { id: 'TNAW', name: 'Teanaway', at: [250, 84], lab: [257, 87, 'start'] },
-      { id: 'TEAW', name: 'Lambert Rd', at: [245, 114], lab: [252, 117, 'start'] },
-      { id: 'YRWW', name: 'Horlick', at: [290, 172], lab: [286, 187, 'end'] },
-      { id: '12484500', usgs: true, name: 'Umtanum', at: [325, 200], lab: [320, 216, 'end'] },
-      { id: 'RBDW', name: 'Below Roza', at: [346, 230], lab: [339, 241, 'end'] }
+    // gauge label: [anchor, dx, dy]
+    var GA = [
+      { id: 'EASW', name: 'Easton', lab: ['end', -8, 12] },
+      { id: 'YUMW', name: 'Cle Elum', lab: ['end', -8, 18] },
+      { id: 'TNAW', name: 'Teanaway Forks', lab: ['start', 9, -3] },
+      { id: 'TEAW', name: 'Lambert Rd', lab: ['start', 9, 8] },
+      { id: 'YRWW', name: 'Horlick', lab: ['end', -8, 18] },
+      { id: 'UMT', usgs: '12484500', name: 'Umtanum', lab: ['end', -9, 4] },
+      { id: 'RBDW', name: 'Below Roza', lab: ['end', -9, 2] }
     ];
+    var TOWNS = { 'Roslyn': ['middle', 0, -9], 'Thorp': ['start', 8, 4], 'Ellensburg': ['end', -9, 16] };
     function s(tag, attrs, parent) {
       var n = document.createElementNS(NS, tag);
       for (var k in attrs) n.setAttribute(k, attrs[k]);
       if (parent) parent.appendChild(n);
       return n;
     }
+    function tx(parent, x, y, str, cls, anchor, rot) {
+      var a = { x: x.toFixed(1), y: y.toFixed(1), 'class': cls };
+      if (anchor) a['text-anchor'] = anchor;
+      if (rot) a.transform = 'rotate(' + rot.toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')';
+      var t = s('text', a, parent); t.textContent = str; return t;
+    }
     function fmtN(n) { return Math.round(n).toLocaleString('en-US'); }
-    var svg = s('svg', { viewBox: '0 0 380 245', role: 'img', 'aria-label': 'Upper Yakima basin: reservoirs and river gauges' });
-    var defs = s('defs', {}, svg);
-    s('path', { 'class': 'rv', d: 'M52 60 L70 100 L105 125 L160 135 L205 142 L245 150 L290 172 L325 200 L350 236' }, svg);
-    s('path', { 'class': 'rv trib', d: 'M165 56 L152 133' }, svg);
-    s('path', { 'class': 'rv trib', d: 'M302 60 Q272 118 205 142' }, svg);
-    s('path', { 'class': 'rv trib', d: 'M250 78 L245 112 L249 150' }, svg);
-    var cups = {};
-    RES.forEach(function (r, i) {
-      var cx = r.c[0], cy = r.c[1], tw = 28, bw = 11, hh = 13;
-      var poly = (cx - tw) + ',' + (cy - hh) + ' ' + (cx + tw) + ',' + (cy - hh) + ' ' + (cx + bw) + ',' + (cy + hh) + ' ' + (cx - bw) + ',' + (cy + hh);
-      var cp = s('clipPath', { id: 'cup' + i }, defs); s('polygon', { points: poly }, cp);
-      s('polygon', { 'class': 'cup', points: poly }, svg);
-      var water = s('rect', { 'class': 'water', x: cx - tw, y: cy + hh, width: tw * 2, height: 0, 'clip-path': 'url(#cup' + i + ')' }, svg);
-      s('polygon', { points: poly, fill: 'none', 'class': 'cupline' }, svg);
-      var t = s('text', { x: cx, y: cy + hh + 11, 'text-anchor': 'middle' }, svg);
-      t.textContent = r.name;
-      cups[r.id] = { water: water, top: cy - hh, bot: cy + hh, label: t, r: r };
-    });
-    var dots = {};
-    PTS.forEach(function (p) {
-      s('circle', { 'class': 'dot', cx: p.at[0], cy: p.at[1], r: 3.6 }, svg);
-      var t = s('text', { x: p.lab[0], y: p.lab[1], 'text-anchor': p.lab[2] }, svg);
-      t.textContent = p.name + ' ';
-      var v = s('tspan', { 'class': 'v' }, t); v.textContent = '\u2026';
-      dots[p.id] = v;
-    });
-    box.appendChild(svg);
-    var cardsBox = $('resCards'), cards = {};
-    RES.forEach(function (r) {
-      var c = el('div', 'res');
-      c.appendChild(el('b', null, r.name));
-      var pct = el('div', 'pct', '\u2026'); c.appendChild(pct);
-      var af = el('small', null, 'of ' + fmtN(r.cap) + ' AF'); c.appendChild(af);
-      var out = el('small', null, 'outflow \u2026'); c.appendChild(out);
-      cardsBox.appendChild(c);
-      cards[r.id] = { pct: pct, af: af, out: out };
-    });
-    function lastRow(txt) {
-      var rows = txt.replace(/<[^>]*>/g, '').split(/\r?\n/).map(function (l) { return l.split(','); })
-        .filter(function (r) { return r.length >= 2 && /^\d{4}-/.test(r[0].trim()); })
-        .map(function (r) { return { t: pacificMs(r[0].trim()), v: parseFloat(r[1]) }; })
-        .filter(function (p) { return isFinite(p.t) && isFinite(p.v) && p.v >= 0; });
-      if (!rows.length) throw new Error('no data');
-      var last = rows[rows.length - 1];
-      if (Date.now() - last.t > STALE_MS) throw new Error('stale');
-      return last;
+    function f1(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+    function smooth(pts, closed) {
+      var n = pts.length; if (n < 3) return 'M' + pts.map(f1).join(' L');
+      var core = closed && pts[0][0] === pts[n - 1][0] && pts[0][1] === pts[n - 1][1] ? pts.slice(0, -1) : pts;
+      var m = core.length, dd = 'M' + f1(core[0]), last = closed ? m : m - 1;
+      function at(i) { return closed ? core[(i + m) % m] : core[Math.max(0, Math.min(m - 1, i))]; }
+      for (var i = 0; i < last; i++) {
+        var p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+        var c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+        var c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        dd += ' C' + f1(c1) + ' ' + f1(c2) + ' ' + f1(p2);
+      }
+      return dd + (closed ? ' Z' : '');
     }
-    function usbr(st, pc) { return fetchText('/api/usbr?pcode=' + pc + '&back=24&format=csv&station=' + st, 12000).then(lastRow); }
-    var stor = {}, newest = 0;
-    function summary() {
-      var have = RES.filter(function (r) { return stor[r.id] != null; });
-      if (have.length !== RES.length) return;
-      var tot = 0, cap = 0; RES.forEach(function (r) { tot += stor[r.id]; cap += r.cap; });
-      $('basinSum').textContent = 'Upper three reservoirs: ' + fmtN(tot) + ' of ' + fmtN(cap) + ' acre-feet (' + Math.round(tot / cap * 100) + '% full)' + (newest ? ' \u00b7 updated ' + ago(Date.now() - newest) : '');
+    function axis(ring) { // principal-axis angle + centroid of a polygon ring
+      var cx = 0, cy = 0, n = ring.length;
+      ring.forEach(function (p) { cx += p[0]; cy += p[1]; }); cx /= n; cy /= n;
+      var sxx = 0, syy = 0, sxy = 0;
+      ring.forEach(function (p) { var dx = p[0] - cx, dy = p[1] - cy; sxx += dx * dx; syy += dy * dy; sxy += dx * dy; });
+      var ang = 0.5 * Math.atan2(2 * sxy, sxx - syy) * 180 / Math.PI;
+      if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+      return { c: [cx, cy], ang: ang };
     }
-    RES.forEach(function (r) {
-      usbr(r.id, 'AF').then(function (p) {
-        stor[r.id] = p.v; newest = Math.max(newest, p.t);
-        var f = Math.max(0, Math.min(1, p.v / r.cap)), cu = cups[r.id], hgt = (cu.bot - cu.top) * f;
-        cu.water.setAttribute('y', cu.bot - hgt); cu.water.setAttribute('height', hgt);
-        cu.label.textContent = r.name + ' ' + Math.round(f * 100) + '%';
-        cards[r.id].pct.textContent = Math.round(f * 100) + '% full';
-        cards[r.id].af.textContent = fmtN(p.v) + ' of ' + fmtN(r.cap) + ' AF';
-        summary();
-      }).catch(function () { cards[r.id].pct.textContent = '\u2014'; });
-      usbr(r.id, 'Q').then(function (p) { cards[r.id].out.textContent = 'outflow ' + fmtN(p.v) + ' cfs'; })
-        .catch(function () { cards[r.id].out.textContent = 'outflow \u2014'; });
-    });
-    PTS.forEach(function (p) {
-      var job = p.usgs
-        ? fetchT(OGC + p.id, 8000).then(function (d) { var f = d.features && d.features[0]; if (!f) throw new Error('none'); return { v: parseFloat(f.properties.value) }; })
-        : usbr(p.id, 'Q');
-      job.then(function (x) { dots[p.id].textContent = isFinite(x.v) ? fmtN(x.v) + ' cfs' : '\u2014'; })
-        .catch(function () { dots[p.id].textContent = '\u2014'; });
-    });
+    function nearAng(lines, x, y) { // angle of nearest river segment to (x,y)
+      var best = 1e9, ang = 0;
+      lines.forEach(function (l) { for (var i = 1; i < l.length; i++) {
+        var a = l[i - 1], b = l[i], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, d = (mx - x) * (mx - x) + (my - y) * (my - y);
+        if (d < best) { best = d; ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; }
+      } });
+      if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+      return ang;
+    }
+    fetch('data/basin.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (D) {
+      var Wd = D.viewBox[2], Ht = D.viewBox[3], S0 = D.bbox[0], W0 = D.bbox[1], N0 = D.bbox[2], E0 = D.bbox[3], kx = D.kx;
+      var spx = (E0 - W0) * kx, spy = N0 - S0;
+      function P(lon, lat) { return [(lon - W0) * kx / spx * Wd, (N0 - lat) / spy * Ht]; }
+      var svg = s('svg', { viewBox: '0 0 ' + Wd + ' ' + Ht, role: 'img', 'aria-label': 'Hand-drawn map of the upper Yakima River basin with live reservoir levels and river flows' });
+      var defs = s('defs', {}, svg);
+      var fi = s('filter', { id: 'yeInk', x: '-5%', y: '-5%', width: '110%', height: '110%' }, defs);
+      s('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.045', numOctaves: '2', seed: '7', result: 'n' }, fi);
+      s('feDisplacementMap', { 'in': 'SourceGraphic', in2: 'n', scale: '2.4', xChannelSelector: 'R', yChannelSelector: 'G' }, fi);
+      var fw = s('filter', { id: 'yeWash', x: '-10%', y: '-10%', width: '120%', height: '120%' }, defs);
+      s('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.025', numOctaves: '3', seed: '3', result: 'n' }, fw);
+      s('feDisplacementMap', { 'in': 'SourceGraphic', in2: 'n', scale: '7', xChannelSelector: 'R', yChannelSelector: 'G', result: 'd' }, fw);
+      s('feGaussianBlur', { 'in': 'd', stdDeviation: '1.6' }, fw);
+      var hp = s('pattern', { id: 'yeHatch', width: '7', height: '4.5', patternUnits: 'userSpaceOnUse' }, defs);
+      s('path', { d: 'M0.5 2.2 H5', 'class': 'hatch' }, hp);
+      var clipR = s('clipPath', { id: 'yeFrame' }, defs); s('rect', { x: 0, y: 0, width: Wd, height: Ht }, clipR);
+      var rg = s('radialGradient', { id: 'yePaper', cx: '52%', cy: '46%', r: '62%' }, defs);
+      s('stop', { offset: '0', 'stop-color': '#ebe0c4', 'stop-opacity': '.85' }, rg);
+      s('stop', { offset: '.62', 'stop-color': '#efe7d2', 'stop-opacity': '.5' }, rg);
+      s('stop', { offset: '1', 'stop-color': '#f4f1ea', 'stop-opacity': '0' }, rg);
+      s('rect', { x: 0, y: 0, width: Wd, height: Ht, fill: 'url(#yePaper)' }, svg);
+      // graticule (real lat/long, a quiet accuracy cue)
+      var gr = s('g', { 'class': 'grat' }, svg);
+      [47.0, 47.25].forEach(function (lat) {
+        var y = P(W0, lat)[1]; s('path', { d: 'M0 ' + y.toFixed(1) + ' H' + Wd }, gr);
+        tx(gr, 4, y - 3, lat.toFixed(2).replace('.00', '') + '\u00b0N', 't-grat');
+      });
+      [-121.25, -121.0, -120.75, -120.5].forEach(function (lon) {
+        var x = P(lon, N0)[0]; s('path', { d: 'M' + x.toFixed(1) + ' 0 V' + Ht }, gr);
+        tx(gr, x + 3, 12, Math.abs(lon).toString() + '\u00b0W', 't-grat');
+      });
+      // rivers: soft wash under a crisp ink line
+      var rivers = D.rivers || {}, rclip = s('g', { 'clip-path': 'url(#yeFrame)' }, svg), wash = s('g', { 'class': 'rwash', filter: 'url(#yeWash)' }, rclip), ink = s('g', { 'class': 'rink', filter: 'url(#yeInk)' }, rclip);
+      Object.keys(rivers).forEach(function (nm) {
+        var main = nm === 'Yakima River';
+        rivers[nm].forEach(function (l) {
+          var dd = smooth(l.map(function (p) { return [p[0], p[1]]; }), false);
+          s('path', { d: dd, 'class': main ? 'w-main' : 'w-trib' }, wash);
+          s('path', { d: dd, 'class': main ? 'r-main' : 'r-trib' }, ink);
+        });
+      });
+      // lakes: wash + engraved hatching + ink shoreline
+      var lakes = D.lakes || {}, lakeG = s('g', {}, svg);
+      Object.keys(lakes).forEach(function (nm) {
+        var L = lakes[nm], dd = L.outer.concat(L.inner || []).map(function (r) { return smooth(r, true); }).join(' ');
+        s('path', { d: dd, 'class': 'l-wash', 'fill-rule': 'evenodd', filter: 'url(#yeWash)' }, lakeG);
+        s('path', { d: dd, fill: 'url(#yeHatch)', 'fill-rule': 'evenodd' }, lakeG);
+        s('path', { d: dd, 'class': 'l-ink', 'fill-rule': 'evenodd', filter: 'url(#yeInk)' }, lakeG);
+      });
+      var labels = s('g', {}, svg);
+      // lake names along each lake's long axis
+      Object.keys(lakes).forEach(function (nm) {
+        var o = lakes[nm].outer[0]; if (!o) return;
+        var ax = axis(o), c = ax.c;
+        tx(labels, c[0] + 11, c[1], nm.replace(' Lake', ' L.'), 't-lake halo', 'middle', ax.ang);
+      });
+      // river names
+      var yak = rivers['Yakima River'] || [];
+      [['Yakima River', yak, -120.505, 46.925, 13], ['Cle Elum River', rivers['Cle Elum River'] || [], -121.085, 47.405, 10],
+       ['Teanaway R.', rivers['Teanaway River'] || [], -120.86, 47.205, -10]].forEach(function (q) {
+        if (!q[1].length) return;
+        var p = P(q[2], q[3]), ang = nearAng(q[1], p[0], p[1]), rad = (ang + 90) * Math.PI / 180;
+        tx(labels, p[0] + Math.cos(rad) * q[4], p[1] + Math.sin(rad) * q[4], q[0], 't-river halo', 'middle', ang);
+      });
+      // towns (Easton / Cle Elum are carried by their gauges)
+      (D.towns || []).forEach(function (t) {
+        var o = TOWNS[t.name]; if (!o) return;
+        s('rect', { x: t.xy[0] - 2.4, y: t.xy[1] - 2.4, width: 4.8, height: 4.8, 'class': 'town' }, labels);
+        tx(labels, t.xy[0] + o[1], t.xy[1] + o[2], t.name, t.name === 'Ellensburg' ? 't-city halo' : 't-town halo', o[0]);
+      });
+      // teacups at each reservoir, with a dotted leader to the dam
+      var cups = {}, cupG = s('g', {}, svg);
+      RES.forEach(function (r, i) {
+        var dam = P(ST[r.id][0], ST[r.id][1]), cx = r.cup[0], cy = r.cup[1], tw = 20, bw = 8, hh = 13;
+        s('path', { d: 'M' + f1(dam) + ' L' + cx.toFixed(1) + ' ' + (cy - hh).toFixed(1), 'class': 'leader' }, cupG);
+        s('path', { d: 'M' + (dam[0] - 3.5) + ' ' + dam[1] + ' h7', 'class': 'dam' }, cupG);
+        var poly = (cx - tw) + ',' + (cy - hh) + ' ' + (cx + tw) + ',' + (cy - hh) + ' ' + (cx + bw) + ',' + (cy + hh) + ' ' + (cx - bw) + ',' + (cy + hh);
+        var cp = s('clipPath', { id: 'yeCup' + i }, defs); s('polygon', { points: poly }, cp);
+        s('polygon', { points: poly, 'class': 'cup-bg' }, cupG);
+        var water = s('rect', { x: cx - tw, y: cy + hh, width: tw * 2, height: 0, 'class': 'cup-w', 'clip-path': 'url(#yeCup' + i + ')' }, cupG);
+        s('polygon', { points: poly, 'class': 'cup-ink', filter: 'url(#yeInk)' }, cupG);
+        var pct = tx(cupG, cx, cy + hh + 20, '\u2026', 't-cuppct halo', 'middle');
+        var af = tx(cupG, cx, cy + hh + 34, '', 't-cupaf halo', 'middle');
+        var out = tx(cupG, cx, cy + hh + 47, '', 't-cupout halo', 'middle');
+        cups[r.id] = { water: water, top: cy - hh, bot: cy + hh, pct: pct, af: af, out: out };
+      });
+      // gauges
+      var gaugeG = s('g', {}, svg), vals = {};
+      GA.forEach(function (g) {
+        var p = P(ST[g.id][0], ST[g.id][1]);
+        s('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 4.6, 'class': 'g-ring' }, gaugeG);
+        s('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 1.9, 'class': 'g-dot' }, gaugeG);
+        var lx = p[0] + g.lab[1], ly = p[1] + g.lab[2];
+        tx(gaugeG, lx, ly, g.name, 't-gname halo', g.lab[0]);
+        vals[g.id] = tx(gaugeG, lx, ly + 15, '\u2026', 't-gval halo', g.lab[0]);
+      });
+      // compass rose
+      var cr = s('g', { transform: 'translate(548 78)', 'class': 'rose', filter: 'url(#yeInk)' }, svg);
+      s('circle', { r: 21, 'class': 'rose-ring' }, cr);
+      s('path', { d: 'M0 -30 L5 0 L0 30 L-5 0 Z', 'class': 'rose-a' }, cr);
+      s('path', { d: 'M-30 0 L0 -5 L30 0 L0 5 Z', 'class': 'rose-b' }, cr);
+      s('path', { d: 'M0 -30 L5 0 L0 0 Z M0 30 L-5 0 L0 0 Z M-30 0 L0 5 L0 0 Z M30 0 L0 -5 L0 0 Z', 'class': 'rose-dark' }, cr);
+      tx(svg, 548, 38, 'N', 't-rose', 'middle');
+      // scale bar (true scale at this latitude)
+      var pxPerMi = Wd / (spx * 111.32) * 1.60934, sb = s('g', { transform: 'translate(30 ' + (Ht - 26) + ')' }, svg);
+      for (var k = 0; k < 4; k++) s('rect', { x: (k * 2.5 * pxPerMi).toFixed(1), y: 0, width: (2.5 * pxPerMi).toFixed(1), height: 5, 'class': k % 2 ? 'sb-l' : 'sb-d' }, sb);
+      tx(sb, 0, -5, '0', 't-small', 'middle'); tx(sb, 5 * pxPerMi, -5, '5', 't-small', 'middle'); tx(sb, 10 * pxPerMi, -5, '10 miles', 't-small', 'start');
+      // cartouche
+      var ca = s('g', { transform: 'translate(28 ' + (Ht - 170) + ')' }, svg);
+      s('rect', { x: 0, y: 0, width: 262, height: 118, rx: 3, 'class': 'ca-out', filter: 'url(#yeInk)' }, ca);
+      s('rect', { x: 5, y: 5, width: 252, height: 108, rx: 2, 'class': 'ca-in' }, ca);
+      tx(ca, 131, 38, 'The Upper Yakima', 't-title', 'middle');
+      tx(ca, 131, 57, 'RESERVOIRS \u00b7 RIVER FLOWS', 't-sub', 'middle');
+      s('path', { d: 'M40 66 H222', 'class': 'ca-rule' }, ca);
+      var sumT = tx(ca, 131, 84, 'reading the gauges\u2026', 't-sum', 'middle');
+      var updT = tx(ca, 131, 101, 'live from Reclamation Hydromet & USGS', 't-small', 'middle');
+      box.appendChild(svg);
+      // ---- live data ----
+      var cardsBox = $('resCards'), cards = {};
+      if (cardsBox) RES.forEach(function (r) {
+        var c = el('div', 'res'); c.appendChild(el('b', null, r.name));
+        var pc = el('div', 'pct', '\u2026'); c.appendChild(pc);
+        var a2 = el('small', null, 'of ' + fmtN(r.cap) + ' AF'); c.appendChild(a2);
+        var o2 = el('small', null, 'outflow \u2026'); c.appendChild(o2);
+        cardsBox.appendChild(c); cards[r.id] = { pct: pc, af: a2, out: o2 };
+      });
+      function lastRow(txt) {
+        var rows = txt.replace(/<[^>]*>/g, '').split(/\r?\n/).map(function (l) { return l.split(','); })
+          .filter(function (r) { return r.length >= 2 && /^\d{4}-/.test(r[0].trim()); })
+          .map(function (r) { return { t: pacificMs(r[0].trim()), v: parseFloat(r[1]) }; })
+          .filter(function (p) { return isFinite(p.t) && isFinite(p.v) && p.v >= 0; });
+        if (!rows.length) throw new Error('no data');
+        var last = rows[rows.length - 1];
+        if (Date.now() - last.t > STALE_MS) throw new Error('stale');
+        return last;
+      }
+      function usbr(st, pc) { return fetchText('/api/usbr?pcode=' + pc + '&back=24&format=csv&station=' + st, 20000).then(lastRow); }
+      var stor = {}, newest = 0;
+      function summary() {
+        if (RES.some(function (r) { return stor[r.id] == null; })) return;
+        var tot = 0, cap = 0; RES.forEach(function (r) { tot += stor[r.id]; cap += r.cap; });
+        sumT.textContent = 'Upper reservoirs ' + Math.round(tot / cap * 100) + '% full \u00b7 ' + fmtN(tot) + ' of ' + fmtN(cap) + ' af';
+        if (newest) updT.textContent = 'Reclamation Hydromet & USGS \u00b7 updated ' + ago(Date.now() - newest);
+      }
+      RES.forEach(function (r) {
+        var cu = cups[r.id], cd = cards[r.id];
+        usbr(r.id, 'AF').then(function (p) {
+          stor[r.id] = p.v; newest = Math.max(newest, p.t);
+          var fr = Math.max(0, Math.min(1, p.v / r.cap)), hgt = (cu.bot - cu.top) * fr;
+          cu.water.setAttribute('y', (cu.bot - hgt).toFixed(1)); cu.water.setAttribute('height', hgt.toFixed(1));
+          cu.pct.textContent = Math.round(fr * 100) + '% full';
+          cu.af.textContent = fmtN(p.v) + ' af';
+          if (cd) { cd.pct.textContent = Math.round(fr * 100) + '% full'; cd.af.textContent = fmtN(p.v) + ' of ' + fmtN(r.cap) + ' AF'; }
+          summary();
+        }).catch(function () { cu.pct.textContent = '\u2014'; if (cd) cd.pct.textContent = '\u2014'; });
+        usbr(r.id, 'Q').then(function (p) {
+          cu.out.textContent = 'out ' + fmtN(p.v) + ' cfs';
+          if (cd) cd.out.textContent = 'outflow ' + fmtN(p.v) + ' cfs';
+        }).catch(function () { if (cd) cd.out.textContent = 'outflow \u2014'; });
+      });
+      GA.forEach(function (g) {
+        var job = g.usgs
+          ? fetchT(OGC + g.usgs, 8000).then(function (d) { var f = d.features && d.features[0]; if (!f) throw new Error('none'); return { v: parseFloat(f.properties.value) }; })
+          : usbr(g.id, 'Q');
+        job.then(function (x) { vals[g.id].textContent = isFinite(x.v) ? fmtN(x.v) + ' cfs' : '\u2014'; })
+          .catch(function () { vals[g.id].textContent = '\u2014'; });
+      });
+    }).catch(function () { box.appendChild(el('p', 'empty', 'Map is taking a breather. Try again in a bit.')); });
   }
 
   /* ---------- gallery ---------- */

@@ -530,7 +530,7 @@
       function summary() {
         if (RES.some(function (r) { return stor[r.id] == null; })) return;
         var tot = 0, cap = 0; RES.forEach(function (r) { tot += stor[r.id]; cap += r.cap; });
-        sumT.textContent = 'Upper reservoirs ' + Math.round(tot / cap * 100) + '% full \u00b7 ' + fmtN(tot) + ' of ' + fmtN(cap) + ' af';
+        sumT.textContent = 'Reservoirs ' + Math.round(tot / cap * 100) + '% full \u00b7 ' + fmtN(tot) + ' af';
         if (newest) updT.textContent = 'Reclamation Hydromet & USGS \u00b7 updated ' + ago(Date.now() - newest);
       }
       RES.forEach(function (r) {

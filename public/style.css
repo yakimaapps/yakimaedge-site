@@ -171,3 +171,5 @@ a.dir{font-size:.8rem;font-weight:700}
 .cond-body p{font-family:"Lora",Georgia,serif;font-size:1rem;line-height:1.75;color:#4a443c;letter-spacing:.005em}
 .cond-body p:first-child::first-letter{color:#3f7275;font-family:"Lora",Georgia,serif}
 .cond-date,.cond-src,#conditions h2{font-family:"Lora",Georgia,serif}
+/* all section headings match the Current Conditions heading (self-hosted Lora) */
+h2,#conditions h2{font-family:"Lora",Georgia,serif;font-style:normal}

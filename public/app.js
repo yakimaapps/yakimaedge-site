@@ -317,6 +317,107 @@
     });
   }
 
+  /* ---------- upper basin teacups (rebuild of Reclamation yaktea map, upper section) ---------- */
+  function loadBasin() {
+    var box = $('basinMap'); if (!box) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var RES = [
+      { id: 'KEE', name: 'Keechelus', cap: 157800, c: [52, 34] },
+      { id: 'KAC', name: 'Kachess', cap: 239000, c: [165, 28] },
+      { id: 'CLE', name: 'Cle Elum', cap: 436900, c: [302, 34] }
+    ];
+    var PTS = [
+      { id: 'EASW', name: 'Easton', at: [105, 125], lab: [100, 141, 'end'] },
+      { id: 'YUMW', name: 'Cle Elum', at: [180, 138], lab: [180, 155, 'middle'] },
+      { id: 'TNAW', name: 'Teanaway', at: [250, 84], lab: [257, 87, 'start'] },
+      { id: 'TEAW', name: 'Lambert Rd', at: [245, 114], lab: [252, 117, 'start'] },
+      { id: 'YRWW', name: 'Horlick', at: [290, 172], lab: [286, 187, 'end'] },
+      { id: '12484500', usgs: true, name: 'Umtanum', at: [325, 200], lab: [320, 216, 'end'] }
+    ];
+    function s(tag, attrs, parent) {
+      var n = document.createElementNS(NS, tag);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+    function fmtN(n) { return Math.round(n).toLocaleString('en-US'); }
+    var svg = s('svg', { viewBox: '0 0 380 245', role: 'img', 'aria-label': 'Upper Yakima basin: reservoirs and river gauges' });
+    var defs = s('defs', {}, svg);
+    s('path', { 'class': 'rv', d: 'M52 60 L70 100 L105 125 L160 135 L205 142 L245 150 L290 172 L325 200 L350 236' }, svg);
+    s('path', { 'class': 'rv trib', d: 'M165 56 L152 133' }, svg);
+    s('path', { 'class': 'rv trib', d: 'M302 60 Q272 118 205 142' }, svg);
+    s('path', { 'class': 'rv trib', d: 'M250 78 L245 112 L249 150' }, svg);
+    var cups = {};
+    RES.forEach(function (r, i) {
+      var cx = r.c[0], cy = r.c[1], tw = 28, bw = 11, hh = 13;
+      var poly = (cx - tw) + ',' + (cy - hh) + ' ' + (cx + tw) + ',' + (cy - hh) + ' ' + (cx + bw) + ',' + (cy + hh) + ' ' + (cx - bw) + ',' + (cy + hh);
+      var cp = s('clipPath', { id: 'cup' + i }, defs); s('polygon', { points: poly }, cp);
+      s('polygon', { 'class': 'cup', points: poly }, svg);
+      var water = s('rect', { 'class': 'water', x: cx - tw, y: cy + hh, width: tw * 2, height: 0, 'clip-path': 'url(#cup' + i + ')' }, svg);
+      s('polygon', { points: poly, fill: 'none', 'class': 'cupline' }, svg);
+      var t = s('text', { x: cx, y: cy + hh + 11, 'text-anchor': 'middle' }, svg);
+      t.textContent = r.name;
+      cups[r.id] = { water: water, top: cy - hh, bot: cy + hh, label: t, r: r };
+    });
+    var dots = {};
+    PTS.forEach(function (p) {
+      s('circle', { 'class': 'dot', cx: p.at[0], cy: p.at[1], r: 3.6 }, svg);
+      var t = s('text', { x: p.lab[0], y: p.lab[1], 'text-anchor': p.lab[2] }, svg);
+      t.textContent = p.name + ' ';
+      var v = s('tspan', { 'class': 'v' }, t); v.textContent = '\u2026';
+      dots[p.id] = v;
+    });
+    box.appendChild(svg);
+    var cardsBox = $('resCards'), cards = {};
+    RES.forEach(function (r) {
+      var c = el('div', 'res');
+      c.appendChild(el('b', null, r.name));
+      var pct = el('div', 'pct', '\u2026'); c.appendChild(pct);
+      var af = el('small', null, 'of ' + fmtN(r.cap) + ' AF'); c.appendChild(af);
+      var out = el('small', null, 'outflow \u2026'); c.appendChild(out);
+      cardsBox.appendChild(c);
+      cards[r.id] = { pct: pct, af: af, out: out };
+    });
+    function lastRow(txt) {
+      var rows = txt.replace(/<[^>]*>/g, '').split(/\r?\n/).map(function (l) { return l.split(','); })
+        .filter(function (r) { return r.length >= 2 && /^\d{4}-/.test(r[0].trim()); })
+        .map(function (r) { return { t: pacificMs(r[0].trim()), v: parseFloat(r[1]) }; })
+        .filter(function (p) { return isFinite(p.t) && isFinite(p.v) && p.v >= 0; });
+      if (!rows.length) throw new Error('no data');
+      var last = rows[rows.length - 1];
+      if (Date.now() - last.t > STALE_MS) throw new Error('stale');
+      return last;
+    }
+    function usbr(st, pc) { return fetchText('/api/usbr?pcode=' + pc + '&back=24&format=csv&station=' + st, 12000).then(lastRow); }
+    var stor = {}, newest = 0;
+    function summary() {
+      var have = RES.filter(function (r) { return stor[r.id] != null; });
+      if (have.length !== RES.length) return;
+      var tot = 0, cap = 0; RES.forEach(function (r) { tot += stor[r.id]; cap += r.cap; });
+      $('basinSum').textContent = 'Upper three reservoirs: ' + fmtN(tot) + ' of ' + fmtN(cap) + ' acre-feet (' + Math.round(tot / cap * 100) + '% full)' + (newest ? ' \u00b7 updated ' + ago(Date.now() - newest) : '');
+    }
+    RES.forEach(function (r) {
+      usbr(r.id, 'AF').then(function (p) {
+        stor[r.id] = p.v; newest = Math.max(newest, p.t);
+        var f = Math.max(0, Math.min(1, p.v / r.cap)), cu = cups[r.id], hgt = (cu.bot - cu.top) * f;
+        cu.water.setAttribute('y', cu.bot - hgt); cu.water.setAttribute('height', hgt);
+        cu.label.textContent = r.name + ' ' + Math.round(f * 100) + '%';
+        cards[r.id].pct.textContent = Math.round(f * 100) + '% full';
+        cards[r.id].af.textContent = fmtN(p.v) + ' of ' + fmtN(r.cap) + ' AF';
+        summary();
+      }).catch(function () { cards[r.id].pct.textContent = '\u2014'; });
+      usbr(r.id, 'Q').then(function (p) { cards[r.id].out.textContent = 'outflow ' + fmtN(p.v) + ' cfs'; })
+        .catch(function () { cards[r.id].out.textContent = 'outflow \u2014'; });
+    });
+    PTS.forEach(function (p) {
+      var job = p.usgs
+        ? fetchT(OGC + p.id, 8000).then(function (d) { var f = d.features && d.features[0]; if (!f) throw new Error('none'); return { v: parseFloat(f.properties.value) }; })
+        : usbr(p.id, 'Q');
+      job.then(function (x) { dots[p.id].textContent = isFinite(x.v) ? fmtN(x.v) + ' cfs' : '\u2014'; })
+        .catch(function () { dots[p.id].textContent = '\u2014'; });
+    });
+  }
+
   /* ---------- gallery ---------- */
   // Pig Pen: random-order slideshow with a slow pan/tilt zoom (Ken Burns) and crossfade
   function loadGallery() {
@@ -441,6 +542,7 @@
 
   try { initMap(); } catch (e) {}
   loadFlows();
+  loadBasin();
   loadWx();
   loadGallery();
 })();

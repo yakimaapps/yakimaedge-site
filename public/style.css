@@ -162,3 +162,6 @@ a.dir{font-size:.8rem;font-weight:700}
 .cond-body p{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;font-size:1.02rem;line-height:1.62;color:#2a2620;margin:0 0 .9em}
 .cond-body p:first-child::first-letter{float:left;font-size:3.1em;line-height:.9;padding:.06em .08em 0 0;color:#24575a;font-style:italic}
 .cond-src{font-family:Georgia,serif;font-size:.74rem;font-style:italic;color:var(--muted);border-top:1px solid #e2d8c2;padding-top:6px;margin-top:4px}
+/* conditions: indented almanac paragraphs */
+.cond-body{padding:0 14px 0 18px;border-left:2px solid #e2d8c2;margin-left:4px}
+.cond-body p + p{text-indent:1.6em}

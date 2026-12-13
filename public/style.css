@@ -173,3 +173,5 @@ a.dir{font-size:.8rem;font-weight:700}
 .cond-date,.cond-src,#conditions h2{font-family:"Lora",Georgia,serif}
 /* all section headings match the Current Conditions heading (self-hosted Lora) */
 h2,#conditions h2{font-family:"Lora",Georgia,serif;font-style:normal}
+/* heading above the float-sections map */
+#mapwrap .map-h{margin:22px 0 8px}

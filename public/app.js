@@ -559,6 +559,18 @@
     }).catch(function () { box.appendChild(el('p', 'empty', 'Map is taking a breather. Try again in a bit.')); });
   }
 
+  /* ---------- current conditions (written daily by the 9:30 job into data/conditions.json) ---------- */
+  function loadConditions() {
+    var body = $('condBody'); if (!body) return;
+    fetch('data/conditions.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (c) {
+      body.innerHTML = '';
+      (c.paragraphs || []).forEach(function (p) { body.appendChild(el('p', null, p)); });
+      var when = Date.parse(c.updated);
+      $('condDate').textContent = (c.dateline || '') + (isFinite(when) ? ' \u00b7 written ' + ago(Date.now() - when) : '');
+      $('condSrc').textContent = c.sources ? 'From the ' + c.sources : '';
+    }).catch(function () { body.innerHTML = ''; body.appendChild(el('p', 'note', 'The morning report hasn\u2019t come down the trail yet.')); });
+  }
+
   /* ---------- gallery ---------- */
   // Pig Pen: random-order slideshow with a slow pan/tilt zoom (Ken Burns) and crossfade
   function loadGallery() {
@@ -684,6 +696,7 @@
   try { initMap(); } catch (e) {}
   loadFlows();
   loadBasin();
+  loadConditions();
   loadWx();
   loadGallery();
 })();

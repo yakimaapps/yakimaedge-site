@@ -155,3 +155,10 @@ a.dir{font-size:.8rem;font-weight:700}
 .res-cards{max-width:760px;margin:6px auto 0}
 .res{background:#fbf8f0;border-color:#e2d8c2;font-family:Georgia,"Iowan Old Style",serif}
 .res .pct{color:#24575a}
+/* Current conditions: old-timey almanac column */
+#conditions{max-width:760px;margin-left:auto;margin-right:auto}
+#conditions h2{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-style:italic;letter-spacing:.02em}
+.cond-date{font-family:Georgia,serif;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:-4px 0 10px}
+.cond-body p{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;font-size:1.02rem;line-height:1.62;color:#2a2620;margin:0 0 .9em}
+.cond-body p:first-child::first-letter{float:left;font-size:3.1em;line-height:.9;padding:.06em .08em 0 0;color:#24575a;font-style:italic}
+.cond-src{font-family:Georgia,serif;font-size:.74rem;font-style:italic;color:var(--muted);border-top:1px solid #e2d8c2;padding-top:6px;margin-top:4px}

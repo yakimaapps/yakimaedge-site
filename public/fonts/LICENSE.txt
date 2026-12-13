@@ -1,0 +1,2 @@
+
+fonts/lora-*.woff2: Lora by Cyreal, SIL Open Font License 1.1

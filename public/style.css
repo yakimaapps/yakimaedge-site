@@ -165,3 +165,9 @@ a.dir{font-size:.8rem;font-weight:700}
 /* conditions: indented almanac paragraphs */
 .cond-body{padding:0 14px 0 18px;border-left:2px solid #e2d8c2;margin-left:4px}
 .cond-body p + p{text-indent:1.6em}
+/* conditions: softer self-hosted Lora (OFL) instead of high-contrast system serif */
+@font-face{font-family:"Lora";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/lora-400.woff2) format("woff2")}
+@font-face{font-family:"Lora";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/lora-400-italic.woff2) format("woff2")}
+.cond-body p{font-family:"Lora",Georgia,serif;font-size:1rem;line-height:1.75;color:#4a443c;letter-spacing:.005em}
+.cond-body p:first-child::first-letter{color:#3f7275;font-family:"Lora",Georgia,serif}
+.cond-date,.cond-src,#conditions h2{font-family:"Lora",Georgia,serif}

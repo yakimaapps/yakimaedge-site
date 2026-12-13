@@ -7,7 +7,7 @@ export default {
       const st = url.searchParams.get('station') || '';
       if (!/^[A-Z]{3,5}$/.test(st)) return new Response('bad station', { status: 400 });
       const pc = url.searchParams.get('pcode') || 'Q';
-      if (pc !== 'Q' && pc !== 'AF' && pc !== 'WI') return new Response('bad pcode', { status: 400 });
+      if (pc !== 'Q' && pc !== 'AF' && pc !== 'WI' && pc !== 'WF') return new Response('bad pcode', { status: 400 });
       // WI = daily mean water temp (degF); only published in the daily archive, not instant
       const target = pc === 'WI'
         ? 'https://www.usbr.gov/pn-bin/daily.pl?station=' + st + '&pcode=WI&back=5&format=csv'

@@ -565,13 +565,17 @@
           if (cd) cd.out.textContent = 'outflow ' + fmtN(p.v) + ' cfs';
         }).catch(function () { if (cd) cd.out.textContent = 'outflow \u2014'; });
       });
-      // Ellensburg water temp: Hydromet ELNW daily mean (WI, degF); no instant feed exists
-      if (elnTemp) fetchText('/api/usbr?pcode=WI&station=ELNW', 20000).then(function (txt) {
-        var rows = txt.replace(/<[^>]*>/g, '').split(/\r?\n/).map(function (l) { return l.split(','); })
-          .filter(function (r) { return r.length >= 2 && /^\d{4}-\d\d-\d\d/.test(r[0].trim()) && isFinite(parseFloat(r[1])); });
-        if (!rows.length) throw new Error('no data');
-        var r = rows[rows.length - 1], d = r[0].trim().split('-');
-        elnTemp.textContent = 'water ' + Math.round(parseFloat(r[1])) + '\u00b0F \u00b7 ' + (+d[1]) + '/' + (+d[2]);
+      // Ellensburg water temp: Hydromet ELNW instant WF (degF, ~15 min), daily mean WI as fallback
+      if (elnTemp) usbr('ELNW', 'WF').then(function (p) {
+        elnTemp.textContent = 'water ' + p.v.toFixed(1) + '\u00b0F';
+      }).catch(function () {
+        return fetchText('/api/usbr?pcode=WI&station=ELNW', 20000).then(function (txt) {
+          var rows = txt.replace(/<[^>]*>/g, '').split(/\r?\n/).map(function (l) { return l.split(','); })
+            .filter(function (r) { return r.length >= 2 && /^\d{4}-\d\d-\d\d/.test(r[0].trim()) && isFinite(parseFloat(r[1])); });
+          if (!rows.length) throw new Error('no data');
+          var r = rows[rows.length - 1], d = r[0].trim().split('-');
+          elnTemp.textContent = 'water ' + Math.round(parseFloat(r[1])) + '\u00b0F \u00b7 ' + (+d[1]) + '/' + (+d[2]);
+        });
       }).catch(function () { elnTemp.textContent = ''; });
       GA.forEach(function (g) {
         var job = g.usgs

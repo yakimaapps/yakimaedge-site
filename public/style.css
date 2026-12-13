@@ -127,6 +127,7 @@ a.dir{font-size:.8rem;font-weight:700}
 .basin .town{fill:#2a2620}
 .basin .t-town{font-size:14px;letter-spacing:.04em}
 .basin .t-city{font-size:15px;letter-spacing:.16em;text-transform:uppercase}
+.basin .t-temp{font-size:13px;font-weight:700;font-style:italic;fill:#1f5fa8}
 .basin .leader{stroke:#2a2620;stroke-width:.8;stroke-dasharray:1.5 3;fill:none;stroke-opacity:.7}
 .basin .dam{stroke:#2a2620;stroke-width:2.4;stroke-linecap:round}
 .basin .cup-bg{fill:#fbf8f0}

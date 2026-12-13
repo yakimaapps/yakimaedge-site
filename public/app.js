@@ -468,10 +468,12 @@
         tx(labels, p[0] + Math.cos(rad) * q[4], p[1] + Math.sin(rad) * q[4], q[0], 't-river halo', 'middle', ang);
       });
       // towns (Easton / Cle Elum are carried by their gauges)
+      var elnTemp = null;
       (D.towns || []).forEach(function (t) {
         var o = TOWNS[t.name]; if (!o) return;
         s('rect', { x: t.xy[0] - 2.4, y: t.xy[1] - 2.4, width: 4.8, height: 4.8, 'class': 'town' }, labels);
         tx(labels, t.xy[0] + o[1], t.xy[1] + o[2], t.name, t.name === 'Ellensburg' ? 't-city halo' : 't-town halo', o[0]);
+        if (t.name === 'Ellensburg') elnTemp = tx(labels, t.xy[0] + o[1], t.xy[1] + o[2] + 16, '', 't-temp halo', o[0]);
       });
       // teacups at each reservoir, with a dotted leader to the dam
       var cups = {}, cupG = s('g', {}, svg);
@@ -563,6 +565,14 @@
           if (cd) cd.out.textContent = 'outflow ' + fmtN(p.v) + ' cfs';
         }).catch(function () { if (cd) cd.out.textContent = 'outflow \u2014'; });
       });
+      // Ellensburg water temp: Hydromet ELNW daily mean (WI, degF); no instant feed exists
+      if (elnTemp) fetchText('/api/usbr?pcode=WI&station=ELNW', 20000).then(function (txt) {
+        var rows = txt.replace(/<[^>]*>/g, '').split(/\r?\n/).map(function (l) { return l.split(','); })
+          .filter(function (r) { return r.length >= 2 && /^\d{4}-\d\d-\d\d/.test(r[0].trim()) && isFinite(parseFloat(r[1])); });
+        if (!rows.length) throw new Error('no data');
+        var r = rows[rows.length - 1], d = r[0].trim().split('-');
+        elnTemp.textContent = 'water ' + Math.round(parseFloat(r[1])) + '\u00b0F \u00b7 ' + (+d[1]) + '/' + (+d[2]);
+      }).catch(function () { elnTemp.textContent = ''; });
       GA.forEach(function (g) {
         var job = g.usgs
           ? fetchT(OGC + g.usgs, 8000).then(function (d) { var f = d.features && d.features[0]; if (!f) throw new Error('none'); return { v: parseFloat(f.properties.value) }; })

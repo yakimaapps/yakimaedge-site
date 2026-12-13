@@ -332,7 +332,8 @@
       { id: 'TNAW', name: 'Teanaway', at: [250, 84], lab: [257, 87, 'start'] },
       { id: 'TEAW', name: 'Lambert Rd', at: [245, 114], lab: [252, 117, 'start'] },
       { id: 'YRWW', name: 'Horlick', at: [290, 172], lab: [286, 187, 'end'] },
-      { id: '12484500', usgs: true, name: 'Umtanum', at: [325, 200], lab: [320, 216, 'end'] }
+      { id: '12484500', usgs: true, name: 'Umtanum', at: [325, 200], lab: [320, 216, 'end'] },
+      { id: 'RBDW', name: 'Below Roza', at: [346, 230], lab: [339, 241, 'end'] }
     ];
     function s(tag, attrs, parent) {
       var n = document.createElementNS(NS, tag);

@@ -193,6 +193,20 @@
   function initMap() {
     if (!window.L || !$('map')) return;
     var map = L.map('map', { scrollWheelZoom: false, zoomSnap: 0.25 });
+    // Phones: one finger scrolls the page; two fingers pan/zoom the map (Leaflet touchZoom pans while pinching)
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+      map.dragging.disable();
+      if (map.tap) map.tap.disable();
+      var mEl = map.getContainer(), hint = document.createElement('div'), hintT;
+      mEl.classList.add('one-finger-scroll');
+      hint.className = 'map-hint'; hint.textContent = 'Use two fingers to move the map';
+      mEl.appendChild(hint);
+      mEl.addEventListener('touchmove', function (ev) {
+        if (ev.touches.length !== 1) { hint.classList.remove('show'); return; }
+        hint.classList.add('show'); clearTimeout(hintT);
+        hintT = setTimeout(function () { hint.classList.remove('show'); }, 1100);
+      }, { passive: true });
+    }
     var base = 'https://basemap.nationalmap.gov/arcgis/rest/services/';
     var topo = L.tileLayer(base + 'USGSTopo/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'USGS The National Map' });
     var sat = L.tileLayer(base + 'USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'USGS The National Map' });

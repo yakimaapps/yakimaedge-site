@@ -175,3 +175,7 @@ a.dir{font-size:.8rem;font-weight:700}
 h2,#conditions h2{font-family:"Lora",Georgia,serif;font-style:normal}
 /* heading above the float-sections map */
 #mapwrap .map-h{margin:22px 0 8px}
+/* Float Sections map on phones: let one-finger swipes scroll the page */
+#map.one-finger-scroll,#map.one-finger-scroll .leaflet-pane,#map.one-finger-scroll .leaflet-tile-container{touch-action:pan-x pan-y}
+.map-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(31,42,36,.42);color:#fff;font:600 1rem "Lora",Georgia,serif;letter-spacing:.02em;opacity:0;transition:opacity .25s;pointer-events:none;z-index:1000}
+.map-hint.show{opacity:1}

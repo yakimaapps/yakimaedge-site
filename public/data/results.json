@@ -437,8 +437,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-12T09:04:29-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 35,
+    "home": 52
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nfl-401873110",
@@ -461,8 +465,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-12T09:04:29-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 13,
+    "home": 27
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nfl-401873116",
@@ -485,8 +493,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-12T09:04:29-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 33,
+    "home": 32
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nfl-401873112",
@@ -509,8 +521,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-12T09:04:29-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 24,
+    "home": 22
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nfl-401873117",
@@ -532,8 +548,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-13T09:05:14-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 24,
+    "home": 31
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nfl-401873111",
@@ -556,8 +576,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-13T09:05:14-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 29,
+    "home": 23
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nfl-401873114",
@@ -580,8 +604,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-13T09:05:14-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 27,
+    "home": 0
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nfl-401873119",
@@ -604,8 +632,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-13T09:05:14-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 20,
+    "home": 30
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nfl-401873113",
@@ -628,8 +660,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-13T09:05:14-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 19,
+    "home": 22
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nba-401910099",
@@ -650,8 +686,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-12T09:04:29-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 110,
+    "home": 116
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nfl-401873118",
@@ -674,8 +714,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-13T09:05:14-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 41,
+    "home": 18
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nfl-401873121",
@@ -698,8 +742,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-13T09:05:14-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 10,
+    "home": 38
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nba-401910101",
@@ -720,8 +768,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-13T09:05:14-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 107,
+    "home": 115
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nba-401910102",
@@ -744,8 +796,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-12T09:04:29-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 106,
+    "home": 111
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nfl-401873122",
@@ -768,8 +824,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-13T09:05:14-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 40,
+    "home": 37
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nba-401910103",
@@ -792,8 +852,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-13T09:05:14-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 122,
+    "home": 110
+   },
+   "graded_at": "2026-12-14T17:04:05+00:00"
   },
   {
    "id": "nba-401910106",
@@ -806,15 +870,15 @@
    "home_short": "ORL",
    "side": "ORL",
    "side_name": "Orlando Magic",
-   "model_side": 0.63,
-   "market_side": 0.5,
-   "edge_pts": 14,
+   "model_side": 0.56,
+   "market_side": 0.46,
+   "edge_pts": 10,
    "notes": [
-    "ORL injuries -2.5: Franz Wagner 25ppg/36m (day-to-day, -1.8); Noah Penda 4ppg/13m (out, -0.7)",
-    "PHI injuries -6.8: Dean Wade 5ppg/27m (out, -2.2); Jaylen Brown 21ppg/33m (out, -4.6)"
+    "ORL injuries -5.8: Franz Wagner 25ppg/36m (out, -5.2); Noah Penda 4ppg/13m (out, -0.7)",
+    "PHI injuries -6.8: Jaylen Brown 21ppg/33m (out, -4.6); Dean Wade 5ppg/27m (out, -2.2)"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-13T09:05:14-08:00",
+   "logged_at": "2026-12-14T09:03:52-08:00",
    "result": null,
    "final": null
   },
@@ -830,15 +894,39 @@
    "side": "MEM",
    "side_name": "Memphis Grizzlies",
    "model_side": 0.69,
-   "market_side": 0.48,
-   "edge_pts": 21,
+   "market_side": 0.5,
+   "edge_pts": 19,
    "notes": [
     "travel GS: 2 time zones (-0.5)",
     "MEM injuries -9.3: Ty Jerome 22ppg/29m (out, -4.2); Cameron Boozer 17ppg/31m (out, -3.9)\u2026",
-    "GS injuries -10.0: Draymond Green 4ppg/26m (out, -2.1); Moses Moody 12ppg/26m (out, -2.9)\u2026"
+    "GS injuries -10.0: Gary Payton II 5ppg/14m (day-to-day, -0.3)\u2026"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-13T09:05:14-08:00",
+   "logged_at": "2026-12-14T09:03:52-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nba-401910109",
+   "espn_id": "401910109",
+   "sport": "NBA",
+   "kickoff": "2026-12-15T01:00Z",
+   "away": "Milwaukee Bucks",
+   "home": "Dallas Mavericks",
+   "away_short": "MIL",
+   "home_short": "DAL",
+   "side": "DAL",
+   "side_name": "Dallas Mavericks",
+   "model_side": 0.81,
+   "market_side": 0.72,
+   "edge_pts": 9,
+   "notes": [
+    "DAL rested (4.0d)",
+    "DAL injuries -1.5: Kyrie Irving 20ppg/31m (day-to-day, -1.5)",
+    "MIL injuries -5.1: Kasparas Jakucionis 8ppg/17m (out, -1.5)\u2026"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-14T09:03:52-08:00",
    "result": null,
    "final": null
   },
@@ -853,15 +941,15 @@
    "home_short": "HOU",
    "side": "HOU",
    "side_name": "Houston Rockets",
-   "model_side": 0.77,
-   "market_side": 0.58,
-   "edge_pts": 19,
+   "model_side": 0.74,
+   "market_side": 0.6,
+   "edge_pts": 14,
    "notes": [
-    "HOU rested (3.9d)",
-    "NY injuries -2.0: Miles McBride 7ppg/18m (out, -1.5); Jordan Clarkson 5ppg/10m (out, -0.5)"
+    "HOU back-to-back (1.1d)",
+    "NY injuries -3.8: Jalen Brunson 26ppg/35m (day-to-day, -1.8)\u2026"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-13T09:05:14-08:00",
+   "logged_at": "2026-12-14T09:03:52-08:00",
    "result": null,
    "final": null
   },
@@ -876,16 +964,16 @@
    "home_short": "UTAH",
    "side": "UTAH",
    "side_name": "Utah Jazz",
-   "model_side": 0.54,
+   "model_side": 0.52,
    "market_side": 0.36,
-   "edge_pts": 18,
+   "edge_pts": 17,
    "notes": [
     "altitude UTAH (+1)",
     "UTAH injuries -1.5: Josh Green 4ppg/20m (out, -1.5)",
-    "MIN injuries -10.0: Joan Beringer 6ppg/18m (out, -1.4); Jaylen Clark 4ppg/14m (out, -0.8)\u2026"
+    "MIN injuries -9.4: LaMelo Ball 17ppg/28m (out, -3.7)\u2026"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-13T09:05:14-08:00",
+   "logged_at": "2026-12-14T09:03:52-08:00",
    "result": null,
    "final": null
   },
@@ -924,16 +1012,16 @@
    "home_short": "PIT",
    "side": "PIT",
    "side_name": "Pittsburgh Steelers",
-   "model_side": 0.84,
+   "model_side": 0.79,
    "market_side": 0.6,
-   "edge_pts": 24,
+   "edge_pts": 18,
    "notes": [
     "PIT extra rest (14d)",
-    "BAL extra rest (21d)",
-    "weather: Cloudy 37F"
+    "weather: Intermittent clouds 41F",
+    "PIT injuries -1.5: Donte Kent CB, Jack Sawyer LB, Brandin Echols CB"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-13T09:05:14-08:00",
+   "logged_at": "2026-12-14T09:03:52-08:00",
    "result": null,
    "final": null
   },
@@ -1010,6 +1098,54 @@
    "final": null
   },
   {
+   "id": "nfl-401873134",
+   "espn_id": "401873134",
+   "sport": "NFL",
+   "kickoff": "2026-12-20T18:00Z",
+   "away": "New Orleans Saints",
+   "home": "Tampa Bay Buccaneers",
+   "away_short": "NO",
+   "home_short": "TB",
+   "side": "TB",
+   "side_name": "Tampa Bay Buccaneers",
+   "model_side": 0.87,
+   "market_side": 0.73,
+   "edge_pts": 14,
+   "notes": [
+    "weather: Hazy sunshine 61F",
+    "TB injuries -1.7: Antoine Winfield Jr. S, Justin Skule OT, Chris Godwin Jr. WR",
+    "NO injuries -2.6: Barion Brown WR, Martin Emerson Jr. CB, Mason Tipton WR, Nick Saldiveri OT"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-14T09:03:52-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nfl-401873135",
+   "espn_id": "401873135",
+   "sport": "NFL",
+   "kickoff": "2026-12-20T21:05Z",
+   "away": "New York Jets",
+   "home": "Arizona Cardinals",
+   "away_short": "NYJ",
+   "home_short": "ARI",
+   "side": "NYJ",
+   "side_name": "New York Jets",
+   "model_side": 0.74,
+   "market_side": 0.62,
+   "edge_pts": 12,
+   "notes": [
+    "ARI extra rest (14d)",
+    "travel NYJ: 2 time zones (-0.5)",
+    "ARI injuries -2.6: Eku Leota LB, Max Melton CB, Cody Simon LB, Jon Gaines II G ..."
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-14T09:03:52-08:00",
+   "result": null,
+   "final": null
+  },
+  {
    "id": "nfl-401873137",
    "espn_id": "401873137",
    "sport": "NFL",
@@ -1044,16 +1180,16 @@
    "home_short": "LAR",
    "side": "LAR",
    "side_name": "Los Angeles Rams",
-   "model_side": 0.82,
-   "market_side": 0.72,
-   "edge_pts": 10,
+   "model_side": 0.76,
+   "market_side": 0.66,
+   "edge_pts": 11,
    "notes": [
-    "LAR extra rest (17d)",
     "DAL extra rest (13d)",
-    "travel DAL: 2 time zones (-0.5)"
+    "travel DAL: 2 time zones (-0.5)",
+    "weather: Mostly sunny 72F"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-13T09:05:14-08:00",
+   "logged_at": "2026-12-14T09:03:52-08:00",
    "result": null,
    "final": null
   },
@@ -1083,12 +1219,12 @@
   }
  ],
  "record": {
-  "w": 8,
-  "l": 7,
-  "graded": 15,
-  "units": 3.79,
-  "pending": 28,
+  "w": 15,
+  "l": 16,
+  "graded": 31,
+  "units": -0.01,
+  "pending": 15,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-13T17:05:34+00:00"
+ "updated": "2026-12-14T17:04:05+00:00"
 }

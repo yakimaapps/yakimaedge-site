@@ -879,8 +879,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-14T09:03:52-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 101,
+    "home": 133
+   },
+   "graded_at": "2026-12-15T17:03:50+00:00"
   },
   {
    "id": "nba-401910110",
@@ -903,8 +907,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-14T09:03:52-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 129,
+    "home": 135
+   },
+   "graded_at": "2026-12-15T17:03:50+00:00"
   },
   {
    "id": "nba-401910109",
@@ -927,8 +935,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-14T09:03:52-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 104,
+    "home": 119
+   },
+   "graded_at": "2026-12-15T17:03:50+00:00"
   },
   {
    "id": "nba-401910111",
@@ -950,8 +962,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-14T09:03:52-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 113,
+    "home": 107
+   },
+   "graded_at": "2026-12-15T17:03:50+00:00"
   },
   {
    "id": "nba-401910113",
@@ -974,6 +990,57 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-14T09:03:52-08:00",
+   "result": "L",
+   "final": {
+    "away": 119,
+    "home": 115
+   },
+   "graded_at": "2026-12-15T17:03:50+00:00"
+  },
+  {
+   "id": "nba-401910120",
+   "espn_id": "401910120",
+   "sport": "NBA",
+   "kickoff": "2026-12-17T00:00Z",
+   "away": "Golden State Warriors",
+   "home": "Indiana Pacers",
+   "away_short": "GS",
+   "home_short": "IND",
+   "side": "IND",
+   "side_name": "Indiana Pacers",
+   "model_side": 0.7,
+   "market_side": 0.52,
+   "edge_pts": 18,
+   "notes": [
+    "IND rested (3.1d)",
+    "travel GS: 3 time zones (-0.5)",
+    "IND injuries -2.1: Quenton Jackson 9ppg/21m (out, -2.1)"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-15T09:03:38-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nba-401910124",
+   "espn_id": "401910124",
+   "sport": "NBA",
+   "kickoff": "2026-12-17T01:00Z",
+   "away": "Utah Jazz",
+   "home": "Chicago Bulls",
+   "away_short": "UTAH",
+   "home_short": "CHI",
+   "side": "UTAH",
+   "side_name": "Utah Jazz",
+   "model_side": 0.54,
+   "market_side": 0.46,
+   "edge_pts": 8,
+   "notes": [
+    "CHI injuries -5.0: Leonard Miller 5ppg/14m (out, -0.9); Caleb Wilson 19ppg/31m (out, -4.1)",
+    "UTAH injuries -2.8: Darryn Peterson 16ppg/31m (day-to-day, -1.3)\u2026"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-15T09:03:38-08:00",
    "result": null,
    "final": null
   },
@@ -1012,16 +1079,15 @@
    "home_short": "PIT",
    "side": "PIT",
    "side_name": "Pittsburgh Steelers",
-   "model_side": 0.79,
-   "market_side": 0.6,
-   "edge_pts": 18,
+   "model_side": 0.74,
+   "market_side": 0.57,
+   "edge_pts": 17,
    "notes": [
-    "PIT extra rest (14d)",
-    "weather: Intermittent clouds 41F",
-    "PIT injuries -1.5: Donte Kent CB, Jack Sawyer LB, Brandin Echols CB"
+    "weather: Cloudy 43F",
+    "PIT injuries -0.6: Donte Kent CB"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-14T09:03:52-08:00",
+   "logged_at": "2026-12-15T09:03:38-08:00",
    "result": null,
    "final": null
   },
@@ -1034,18 +1100,17 @@
    "home": "New York Giants",
    "away_short": "CLE",
    "home_short": "NYG",
-   "side": "NYG",
-   "side_name": "New York Giants",
-   "model_side": 0.82,
-   "market_side": 0.59,
-   "edge_pts": 23,
+   "side": "CLE",
+   "side_name": "Cleveland Browns",
+   "model_side": 0.5,
+   "market_side": 0.41,
+   "edge_pts": 9,
    "notes": [
-    "NYG extra rest (14d)",
-    "CLE extra rest (14d)",
-    "weather: Intermittent clouds 43F"
+    "weather: Intermittent clouds 45F",
+    "CLE injuries -0.8: Jeremiah Owusu-Koramoah LB, Joe Royer TE"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-13T09:05:14-08:00",
+   "logged_at": "2026-12-15T09:03:38-08:00",
    "result": null,
    "final": null
   },
@@ -1060,16 +1125,14 @@
    "home_short": "HOU",
    "side": "JAX",
    "side_name": "Jacksonville Jaguars",
-   "model_side": 0.68,
-   "market_side": 0.52,
-   "edge_pts": 16,
+   "model_side": 0.63,
+   "market_side": 0.36,
+   "edge_pts": 26,
    "notes": [
-    "HOU extra rest (14d)",
-    "JAX extra rest (14d)",
-    "HOU injuries -4.0: Wyatt Teller G, Brevin Jordan TE, Josh Kelly WR, Aireontae Ersery OT ..."
+    "HOU injuries -0.3: E.J. Speed LB"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-13T09:05:14-08:00",
+   "logged_at": "2026-12-15T09:03:38-08:00",
    "result": null,
    "final": null
   },
@@ -1108,16 +1171,40 @@
    "home_short": "TB",
    "side": "TB",
    "side_name": "Tampa Bay Buccaneers",
-   "model_side": 0.87,
-   "market_side": 0.73,
-   "edge_pts": 14,
+   "model_side": 0.9,
+   "market_side": 0.72,
+   "edge_pts": 18,
    "notes": [
-    "weather: Hazy sunshine 61F",
-    "TB injuries -1.7: Antoine Winfield Jr. S, Justin Skule OT, Chris Godwin Jr. WR",
-    "NO injuries -2.6: Barion Brown WR, Martin Emerson Jr. CB, Mason Tipton WR, Nick Saldiveri OT"
+    "weather: Intermittent clouds 58F",
+    "NO injuries -2.0: Barion Brown WR, Mason Tipton WR, Nick Saldiveri OT",
+    "NO QB: Tyler Shough (out)"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-14T09:03:52-08:00",
+   "logged_at": "2026-12-15T09:03:38-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nfl-401873133",
+   "espn_id": "401873133",
+   "sport": "NFL",
+   "kickoff": "2026-12-20T18:00Z",
+   "away": "Miami Dolphins",
+   "home": "Green Bay Packers",
+   "away_short": "MIA",
+   "home_short": "GB",
+   "side": "MIA",
+   "side_name": "Miami Dolphins",
+   "model_side": 0.2,
+   "market_side": 0.12,
+   "edge_pts": 8,
+   "notes": [
+    "weather: Mostly cloudy 41F",
+    "GB injuries -1.5: Karl Brooks DT, Tucker Kraft TE, Brandon Cisse CB, Luke Musgrave TE",
+    "MIA injuries -0.4: Ollie Gordon II RB"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-15T09:03:38-08:00",
    "result": null,
    "final": null
   },
@@ -1180,16 +1267,16 @@
    "home_short": "LAR",
    "side": "LAR",
    "side_name": "Los Angeles Rams",
-   "model_side": 0.76,
-   "market_side": 0.66,
-   "edge_pts": 11,
+   "model_side": 0.72,
+   "market_side": 0.64,
+   "edge_pts": 8,
    "notes": [
     "DAL extra rest (13d)",
     "travel DAL: 2 time zones (-0.5)",
-    "weather: Mostly sunny 72F"
+    "weather: Sunny 73F"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-14T09:03:52-08:00",
+   "logged_at": "2026-12-15T09:03:38-08:00",
    "result": null,
    "final": null
   },
@@ -1219,12 +1306,12 @@
   }
  ],
  "record": {
-  "w": 15,
-  "l": 16,
-  "graded": 31,
-  "units": -0.01,
-  "pending": 15,
+  "w": 18,
+  "l": 18,
+  "graded": 36,
+  "units": 0.55,
+  "pending": 13,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-14T17:04:05+00:00"
+ "updated": "2026-12-15T17:03:50+00:00"
 }

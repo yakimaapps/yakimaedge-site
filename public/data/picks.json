@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T09:03:38-08:00",
+ "updated": "2026-12-16T09:03:44-08:00",
  "model": "robinhood v3",
  "flag_threshold": 7,
  "record": {
@@ -7,67 +7,36 @@
   "l": 18,
   "graded": 36,
   "units": 0.55,
-  "pending": 13,
+  "pending": 17,
   "since": "Dec 7, 2026"
  },
  "slates": [
   {
    "sport": "NBA",
-   "date": "Tue Dec 15",
-   "ymd": "20261215",
-   "games": [
-    {
-     "away": "San Antonio Spurs",
-     "home": "Cleveland Cavaliers",
-     "away_full": "San Antonio Spurs",
-     "home_full": "Cleveland Cavaliers",
-     "flag": false,
-     "result": null,
-     "notes": [
-      "CLE rested (3.0d)",
-      "CLE injuries -1.2: Nae'Qwan Tomlin 6ppg/16m (out, -1.2)",
-      "SA injuries -7.9: Dylan Harper 19ppg/30m (day-to-day, -1.4)\u2026"
-     ],
-     "model_home": 0.42,
-     "market_home": 0.36,
-     "edge_pts": 7,
-     "side_full": "Cleveland Cavaliers",
-     "home_short": "CLE",
-     "away_short": "SA",
-     "side": "CLE",
-     "espn_id": "401910115",
-     "kickoff": "2026-12-16T01:00Z"
-    },
-    {
-     "away": "Denver Nuggets",
-     "home": "Portland Trail Blazers",
-     "away_full": "Denver Nuggets",
-     "home_full": "Portland Trail Blazers",
-     "flag": false,
-     "result": null,
-     "notes": [
-      "POR rested (3.0d)",
-      "DEN rested (3.1d)",
-      "POR injuries -10.0: Jrue Holiday 14ppg/28m (out, -3.3)\u2026",
-      "DEN injuries -1.2: Spencer Jones 4ppg/18m (out, -1.2)"
-     ],
-     "model_home": 0.48,
-     "market_home": 0.46,
-     "edge_pts": 3,
-     "side_full": "Portland Trail Blazers",
-     "home_short": "POR",
-     "away_short": "DEN",
-     "side": "POR",
-     "espn_id": "401910116",
-     "kickoff": "2026-12-16T04:00Z"
-    }
-   ]
-  },
-  {
-   "sport": "NBA",
    "date": "Wed Dec 16",
    "ymd": "20261216",
    "games": [
+    {
+     "away": "New York Knicks",
+     "home": "New Orleans Pelicans",
+     "away_full": "New York Knicks",
+     "home_full": "New Orleans Pelicans",
+     "flag": true,
+     "result": null,
+     "notes": [
+      "NO injuries -2.2: Karlo Matkovic 6ppg/16m (out, -1.2); Bennedict Mathurin 5ppg/14m (out, -1.0)",
+      "NY injuries -2.4: Mohamed Diawara 3ppg/11m (out, -0.4)\u2026"
+     ],
+     "model_home": 0.41,
+     "market_home": 0.32,
+     "edge_pts": 9,
+     "side_full": "New Orleans Pelicans",
+     "home_short": "NO",
+     "away_short": "NY",
+     "side": "NO",
+     "espn_id": "401910126",
+     "kickoff": "2026-12-17T01:00Z"
+    },
     {
      "away": "Golden State Warriors",
      "home": "Indiana Pacers",
@@ -78,12 +47,12 @@
      "notes": [
       "IND rested (3.1d)",
       "travel GS: 3 time zones (-0.5)",
-      "IND injuries -2.1: Quenton Jackson 9ppg/21m (out, -2.1)",
-      "GS injuries -10.0: Moses Moody 12ppg/26m (out, -2.9)\u2026"
+      "IND injuries -3.5: Johnny Furphy 5ppg/18m (out, -1.4); Quenton Jackson 9ppg/21m (out, -2.1)",
+      "GS injuries -10.0: Stephen Curry 29ppg/27m (day-to-day, -1.7)\u2026"
      ],
-     "model_home": 0.7,
-     "market_home": 0.52,
-     "edge_pts": 18,
+     "model_home": 0.68,
+     "market_home": 0.6,
+     "edge_pts": 7,
      "side_full": "Indiana Pacers",
      "home_short": "IND",
      "away_short": "GS",
@@ -92,40 +61,19 @@
      "kickoff": "2026-12-17T00:00Z"
     },
     {
-     "away": "Utah Jazz",
-     "home": "Chicago Bulls",
-     "away_full": "Utah Jazz",
-     "home_full": "Chicago Bulls",
-     "flag": true,
-     "result": null,
-     "notes": [
-      "CHI injuries -5.0: Leonard Miller 5ppg/14m (out, -0.9); Caleb Wilson 19ppg/31m (out, -4.1)",
-      "UTAH injuries -2.8: Darryn Peterson 16ppg/31m (day-to-day, -1.3)\u2026"
-     ],
-     "model_home": 0.46,
-     "market_home": 0.54,
-     "edge_pts": 8,
-     "side_full": "Utah Jazz",
-     "home_short": "CHI",
-     "away_short": "UTAH",
-     "side": "UTAH",
-     "espn_id": "401910124",
-     "kickoff": "2026-12-17T01:00Z"
-    },
-    {
      "away": "Dallas Mavericks",
      "home": "Brooklyn Nets",
      "away_full": "Dallas Mavericks",
      "home_full": "Brooklyn Nets",
-     "flag": false,
+     "flag": true,
      "result": null,
      "notes": [
-      "BKN injuries -5.7: Trey Murphy III 17ppg/33m (day-to-day, -1.4)\u2026",
+      "BKN injuries -5.2: Day'Ron Sharpe 9ppg/25m (day-to-day, -0.9)\u2026",
       "DAL injuries -2.7: P.J. Washington 14ppg/30m (day-to-day, -1.2)\u2026"
      ],
-     "model_home": 0.32,
-     "market_home": 0.38,
-     "edge_pts": 6,
+     "model_home": 0.33,
+     "market_home": 0.4,
+     "edge_pts": 7,
      "side_full": "Dallas Mavericks",
      "home_short": "BKN",
      "away_short": "DAL",
@@ -134,25 +82,26 @@
      "kickoff": "2026-12-17T00:30Z"
     },
     {
-     "away": "New York Knicks",
-     "home": "New Orleans Pelicans",
-     "away_full": "New York Knicks",
-     "home_full": "New Orleans Pelicans",
+     "away": "LA Clippers",
+     "home": "Charlotte Hornets",
+     "away_full": "LA Clippers",
+     "home_full": "Charlotte Hornets",
      "flag": false,
      "result": null,
      "notes": [
-      "NO injuries -2.2: Bennedict Mathurin 5ppg/14m (out, -1.0); Karlo Matkovic 6ppg/16m (out, -1.2)",
-      "NY injuries -1.0: Miles McBride 7ppg/18m (day-to-day, -0.5)\u2026"
+      "LAC rested (3.0d)",
+      "travel LAC: 3 time zones (-0.5)",
+      "LAC injuries -2.3: Jordan Miller 10ppg/22m (out, -2.3)"
      ],
-     "model_home": 0.38,
-     "market_home": 0.33,
+     "model_home": 0.54,
+     "market_home": 0.6,
      "edge_pts": 5,
-     "side_full": "New Orleans Pelicans",
-     "home_short": "NO",
-     "away_short": "NY",
-     "side": "NO",
-     "espn_id": "401910126",
-     "kickoff": "2026-12-17T01:00Z"
+     "side_full": "LA Clippers",
+     "home_short": "CHA",
+     "away_short": "LAC",
+     "side": "LAC",
+     "espn_id": "401910118",
+     "kickoff": "2026-12-17T00:00Z"
     },
     {
      "away": "Sacramento Kings",
@@ -178,70 +127,68 @@
      "kickoff": "2026-12-17T01:00Z"
     },
     {
-     "away": "LA Clippers",
-     "home": "Charlotte Hornets",
-     "away_full": "LA Clippers",
-     "home_full": "Charlotte Hornets",
+     "away": "Miami Heat",
+     "home": "Memphis Grizzlies",
+     "away_full": "Miami Heat",
+     "home_full": "Memphis Grizzlies",
      "flag": false,
      "result": null,
      "notes": [
-      "LAC rested (3.0d)",
-      "travel LAC: 3 time zones (-0.5)",
-      "LAC injuries -2.3: Jordan Miller 10ppg/22m (out, -2.3)"
+      "MEM injuries -9.3: Ty Jerome 22ppg/29m (out, -4.2); Cameron Boozer 17ppg/31m (out, -3.9)\u2026",
+      "MIA injuries -0.3: Nikola Jovic 5ppg/14m (day-to-day, -0.3)"
      ],
-     "model_home": 0.54,
-     "market_home": 0.58,
+     "model_home": 0.43,
+     "market_home": 0.48,
      "edge_pts": 4,
-     "side_full": "LA Clippers",
-     "home_short": "CHA",
-     "away_short": "LAC",
-     "side": "LAC",
-     "espn_id": "401910118",
-     "kickoff": "2026-12-17T00:00Z"
+     "side_full": "Miami Heat",
+     "home_short": "MEM",
+     "away_short": "MIA",
+     "side": "MIA",
+     "espn_id": "401910125",
+     "kickoff": "2026-12-17T01:00Z"
     },
     {
-     "away": "Cleveland Cavaliers",
-     "home": "Orlando Magic",
-     "away_full": "Cleveland Cavaliers",
-     "home_full": "Orlando Magic",
+     "away": "San Antonio Spurs",
+     "home": "Toronto Raptors",
+     "away_full": "San Antonio Spurs",
+     "home_full": "Toronto Raptors",
      "flag": false,
      "result": null,
      "notes": [
-      "CLE rested (4.0d)",
-      "ORL injuries -5.8: Franz Wagner 25ppg/36m (out, -5.2); Noah Penda 4ppg/13m (out, -0.7)",
-      "CLE injuries -1.2: Nae'Qwan Tomlin 6ppg/16m (out, -1.2)"
+      "SA back-to-back (1.0d)",
+      "TOR injuries -1.2: Collin Murray-Boyles 10ppg/24m (day-to-day, -0.8)\u2026",
+      "SA injuries -7.3: Luke Kornet 4ppg/15m (day-to-day, -0.3)\u2026"
      ],
      "model_home": 0.56,
-     "market_home": 0.6,
+     "market_home": 0.52,
      "edge_pts": 3,
-     "side_full": "Cleveland Cavaliers",
-     "home_short": "ORL",
-     "away_short": "CLE",
-     "side": "CLE",
-     "espn_id": "401910121",
-     "kickoff": "2026-12-17T00:00Z"
+     "side_full": "Toronto Raptors",
+     "home_short": "TOR",
+     "away_short": "SA",
+     "side": "TOR",
+     "espn_id": "401910123",
+     "kickoff": "2026-12-17T00:30Z"
     },
     {
-     "away": "Phoenix Suns",
-     "home": "Detroit Pistons",
-     "away_full": "Phoenix Suns",
-     "home_full": "Detroit Pistons",
+     "away": "Milwaukee Bucks",
+     "home": "Houston Rockets",
+     "away_full": "Milwaukee Bucks",
+     "home_full": "Houston Rockets",
      "flag": false,
      "result": null,
      "notes": [
-      "travel PHX: 2 time zones (-0.5)",
-      "DET injuries -9.3: Javonte Green 7ppg/18m (out, -1.6); Paul Reed 11ppg/25m (out, -2.7)\u2026",
-      "PHX injuries -5.0: Luke Kennard 7ppg/17m (out, -1.5)\u2026"
+      "HOU injuries -1.6: Alperen Sengun 22ppg/33m (day-to-day, -1.6)",
+      "MIL injuries -9.1: Kasparas Jakucionis 8ppg/17m (out, -1.5)\u2026"
      ],
-     "model_home": 0.6,
-     "market_home": 0.64,
+     "model_home": 0.9,
+     "market_home": 0.88,
      "edge_pts": 3,
-     "side_full": "Phoenix Suns",
-     "home_short": "DET",
-     "away_short": "PHX",
-     "side": "PHX",
-     "espn_id": "401910119",
-     "kickoff": "2026-12-17T00:00Z"
+     "side_full": "Houston Rockets",
+     "home_short": "HOU",
+     "away_short": "MIL",
+     "side": "HOU",
+     "espn_id": "401910128",
+     "kickoff": "2026-12-17T01:30Z"
     },
     {
      "away": "Los Angeles Lakers",
@@ -266,26 +213,6 @@
      "kickoff": "2026-12-17T02:30Z"
     },
     {
-     "away": "Miami Heat",
-     "home": "Memphis Grizzlies",
-     "away_full": "Miami Heat",
-     "home_full": "Memphis Grizzlies",
-     "flag": false,
-     "result": null,
-     "notes": [
-      "MEM injuries -9.3: Ty Jerome 22ppg/29m (out, -4.2); Cameron Boozer 17ppg/31m (out, -3.9)\u2026"
-     ],
-     "model_home": 0.43,
-     "market_home": 0.44,
-     "edge_pts": 2,
-     "side_full": "Miami Heat",
-     "home_short": "MEM",
-     "away_short": "MIA",
-     "side": "MIA",
-     "espn_id": "401910125",
-     "kickoff": "2026-12-17T01:00Z"
-    },
-    {
      "away": "Washington Wizards",
      "home": "Boston Celtics",
      "away_full": "Washington Wizards",
@@ -293,61 +220,159 @@
      "flag": false,
      "result": null,
      "notes": [
-      "BOS injuries -3.5: Payton Pritchard 14ppg/28m (day-to-day, -1.2)\u2026",
-      "WSH injuries -3.1: Tristan Vukcevic 9ppg/14m (out, -1.3); Jamir Watkins 7ppg/21m (out, -1.9)"
+      "BOS injuries -2.4: Payton Pritchard 14ppg/28m (day-to-day, -1.2)\u2026",
+      "WSH injuries -4.1: Alex Sarr 10ppg/26m (day-to-day, -1.0)\u2026"
      ],
-     "model_home": 0.82,
-     "market_home": 0.84,
+     "model_home": 0.84,
+     "market_home": 0.82,
      "edge_pts": 2,
-     "side_full": "Washington Wizards",
+     "side_full": "Boston Celtics",
      "home_short": "BOS",
      "away_short": "WSH",
-     "side": "WSH",
+     "side": "BOS",
      "espn_id": "401910117",
      "kickoff": "2026-12-17T00:00Z"
     },
     {
-     "away": "Milwaukee Bucks",
-     "home": "Houston Rockets",
-     "away_full": "Milwaukee Bucks",
-     "home_full": "Houston Rockets",
+     "away": "Utah Jazz",
+     "home": "Chicago Bulls",
+     "away_full": "Utah Jazz",
+     "home_full": "Chicago Bulls",
      "flag": false,
      "result": null,
      "notes": [
-      "HOU injuries -2.8: Fred VanVleet 12ppg/30m (day-to-day, -1.2)\u2026",
-      "MIL injuries -4.8: Kyle Kuzma 13ppg/27m (day-to-day, -1.1)\u2026"
+      "CHI injuries -5.0: Leonard Miller 5ppg/14m (out, -0.9); Caleb Wilson 19ppg/31m (out, -4.1)",
+      "UTAH injuries -5.2: Darryn Peterson 16ppg/31m (out, -3.7); Josh Green 4ppg/20m (out, -1.5)"
      ],
-     "model_home": 0.85,
-     "market_home": 0.86,
-     "edge_pts": 1,
-     "side_full": "Milwaukee Bucks",
-     "home_short": "HOU",
-     "away_short": "MIL",
-     "side": "MIL",
-     "espn_id": "401910128",
-     "kickoff": "2026-12-17T01:30Z"
+     "model_home": 0.51,
+     "market_home": 0.5,
+     "edge_pts": 2,
+     "side_full": "Chicago Bulls",
+     "home_short": "CHI",
+     "away_short": "UTAH",
+     "side": "CHI",
+     "espn_id": "401910124",
+     "kickoff": "2026-12-17T01:00Z"
     },
     {
-     "away": "San Antonio Spurs",
-     "home": "Toronto Raptors",
-     "away_full": "San Antonio Spurs",
-     "home_full": "Toronto Raptors",
+     "away": "Phoenix Suns",
+     "home": "Detroit Pistons",
+     "away_full": "Phoenix Suns",
+     "home_full": "Detroit Pistons",
      "flag": false,
      "result": null,
      "notes": [
-      "SA rested (3.0d)",
-      "TOR injuries -2.7: Collin Murray-Boyles 10ppg/24m (day-to-day, -0.8)\u2026",
-      "SA injuries -7.9: Dylan Harper 19ppg/30m (day-to-day, -1.4)\u2026"
+      "travel PHX: 2 time zones (-0.5)",
+      "DET injuries -9.3: Paul Reed 11ppg/25m (out, -2.7); Javonte Green 7ppg/18m (out, -1.6)\u2026",
+      "PHX injuries -6.8: Luke Kennard 7ppg/17m (out, -1.5)\u2026"
      ],
-     "model_home": 0.47,
-     "market_home": 0.48,
+     "model_home": 0.64,
+     "market_home": 0.64,
+     "edge_pts": 1,
+     "side_full": "Phoenix Suns",
+     "home_short": "DET",
+     "away_short": "PHX",
+     "side": "PHX",
+     "espn_id": "401910119",
+     "kickoff": "2026-12-17T00:00Z"
+    },
+    {
+     "away": "Cleveland Cavaliers",
+     "home": "Orlando Magic",
+     "away_full": "Cleveland Cavaliers",
+     "home_full": "Orlando Magic",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "CLE back-to-back (1.0d)",
+      "ORL injuries -5.8: Noah Penda 4ppg/13m (out, -0.7); Franz Wagner 25ppg/36m (out, -5.2)",
+      "CLE injuries -1.2: Nae'Qwan Tomlin 6ppg/16m (out, -1.2)"
+     ],
+     "model_home": 0.61,
+     "market_home": 0.6,
      "edge_pts": 0,
-     "side_full": "San Antonio Spurs",
-     "home_short": "TOR",
-     "away_short": "SA",
-     "side": "SA",
-     "espn_id": "401910123",
-     "kickoff": "2026-12-17T00:30Z"
+     "side_full": "Orlando Magic",
+     "home_short": "ORL",
+     "away_short": "CLE",
+     "side": "ORL",
+     "espn_id": "401910121",
+     "kickoff": "2026-12-17T00:00Z"
+    }
+   ]
+  },
+  {
+   "sport": "NBA",
+   "date": "Thu Dec 17",
+   "ymd": "20261217",
+   "games": [
+    {
+     "away": "Dallas Mavericks",
+     "home": "Philadelphia 76ers",
+     "away_full": "Dallas Mavericks",
+     "home_full": "Philadelphia 76ers",
+     "flag": true,
+     "result": null,
+     "notes": [
+      "PHI rested (3.0d)",
+      "PHI injuries -6.8: Jaylen Brown 21ppg/33m (out, -4.6); Dean Wade 5ppg/27m (out, -2.2)",
+      "DAL injuries -2.7: P.J. Washington 14ppg/30m (day-to-day, -1.2)\u2026"
+     ],
+     "model_home": 0.37,
+     "market_home": 0.68,
+     "edge_pts": 31,
+     "side_full": "Dallas Mavericks",
+     "home_short": "PHI",
+     "away_short": "DAL",
+     "side": "DAL",
+     "espn_id": "401910131",
+     "kickoff": "2026-12-18T00:00Z"
+    },
+    {
+     "away": "Portland Trail Blazers",
+     "home": "Indiana Pacers",
+     "away_full": "Portland Trail Blazers",
+     "home_full": "Indiana Pacers",
+     "flag": true,
+     "result": null,
+     "notes": [
+      "IND rested (4.1d)",
+      "travel POR: 3 time zones (-0.5)",
+      "IND injuries -3.5: Johnny Furphy 5ppg/18m (out, -1.4); Quenton Jackson 9ppg/21m (out, -2.1)",
+      "POR injuries -10.0: Damian Lillard 21ppg/30m (out, -4.2)\u2026"
+     ],
+     "model_home": 0.64,
+     "market_home": 0.48,
+     "edge_pts": 16,
+     "side_full": "Indiana Pacers",
+     "home_short": "IND",
+     "away_short": "POR",
+     "side": "IND",
+     "espn_id": "401910130",
+     "kickoff": "2026-12-18T00:00Z"
+    },
+    {
+     "away": "Atlanta Hawks",
+     "home": "Denver Nuggets",
+     "away_full": "Atlanta Hawks",
+     "home_full": "Denver Nuggets",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "ATL rested (3.0d)",
+      "travel ATL: 2 time zones (-0.5)",
+      "altitude DEN (+1)",
+      "DEN injuries -1.2: Spencer Jones 4ppg/18m (out, -1.2)",
+      "ATL injuries -8.6: Mouhamed Gueye 4ppg/15m (out, -1.0); CJ McCollum 14ppg/26m (out, -3.2)\u2026"
+     ],
+     "model_home": 0.65,
+     "market_home": 0.66,
+     "edge_pts": 0,
+     "side_full": "Atlanta Hawks",
+     "home_short": "DEN",
+     "away_short": "ATL",
+     "side": "ATL",
+     "espn_id": "401910132",
+     "kickoff": "2026-12-18T02:00Z"
     }
    ]
   },
@@ -366,13 +391,13 @@
      "notes": [
       "LAC short week (4d)",
       "SF short week (4d)",
-      "weather: Mostly clear 68F",
+      "weather: Mostly clear 69F",
       "LAC injuries -1.0: Kimani Vidal RB, Isaiah World OT",
       "SF injuries -0.5: Isaac Guerendo RB"
      ],
      "model_home": 0.09,
-     "market_home": 0.14,
-     "edge_pts": 6,
+     "market_home": 0.16,
+     "edge_pts": 7,
      "side_full": "San Francisco 49ers",
      "home_short": "LAC",
      "away_short": "SF",
@@ -396,13 +421,13 @@
      "result": null,
      "notes": [
       "travel SEA: 3 time zones (-0.5)",
-      "weather: Intermittent clouds 39F",
-      "PHI injuries -0.7: Dallas Goedert TE, Tucker Large S",
-      "SEA injuries -0.9: Ty Okada S, Terrion Arnold CB"
+      "weather: Partly cloudy 39F",
+      "PHI injuries -0.4: Tucker Large S",
+      "SEA injuries -1.0: Ty Okada S, Terrion Arnold CB"
      ],
      "model_home": 0.12,
      "market_home": 0.16,
-     "edge_pts": 4,
+     "edge_pts": 3,
      "side_full": "Seattle Seahawks",
      "home_short": "PHI",
      "away_short": "SEA",
@@ -418,17 +443,17 @@
      "flag": false,
      "result": null,
      "notes": [
-      "weather: Cloudy 34F",
-      "BUF injuries -1.2: Dee Alford CB, Dorian Strong CB",
-      "CHI injuries -1.6: Cam Lewis CB, Stephen Carlson TE, Colston Loveland TE, Devin Bush LB"
+      "weather: Cloudy 31F (31F)",
+      "BUF injuries -0.6: Dorian Strong CB",
+      "CHI injuries -0.8: Colston Loveland TE, Cam Lewis CB"
      ],
      "model_home": 0.57,
-     "market_home": 0.56,
-     "edge_pts": 1,
-     "side_full": "Buffalo Bills",
+     "market_home": 0.6,
+     "edge_pts": 3,
+     "side_full": "Chicago Bears",
      "home_short": "BUF",
      "away_short": "CHI",
-     "side": "BUF",
+     "side": "CHI",
      "espn_id": "401873126",
      "kickoff": "2026-12-20T01:20Z"
     }
@@ -450,8 +475,8 @@
       "HOU injuries -0.3: E.J. Speed LB"
      ],
      "model_home": 0.37,
-     "market_home": 0.64,
-     "edge_pts": 26,
+     "market_home": 0.6,
+     "edge_pts": 23,
      "side_full": "Jacksonville Jaguars",
      "home_short": "HOU",
      "away_short": "JAX",
@@ -467,7 +492,7 @@
      "flag": true,
      "result": null,
      "notes": [
-      "weather: Intermittent clouds 58F",
+      "weather: Intermittent clouds 59F",
       "NO injuries -2.0: Barion Brown WR, Mason Tipton WR, Nick Saldiveri OT",
       "NO QB: Tyler Shough (out)"
      ],
@@ -489,12 +514,12 @@
      "flag": true,
      "result": null,
      "notes": [
-      "weather: Cloudy 43F",
+      "weather: Showers 43F (rain)",
       "PIT injuries -0.6: Donte Kent CB"
      ],
-     "model_home": 0.74,
+     "model_home": 0.73,
      "market_home": 0.57,
-     "edge_pts": 17,
+     "edge_pts": 15,
      "side_full": "Pittsburgh Steelers",
      "home_short": "PIT",
      "away_short": "BAL",
@@ -503,25 +528,48 @@
      "kickoff": "2026-12-20T18:00Z"
     },
     {
-     "away": "Cleveland Browns",
-     "home": "New York Giants",
-     "away_full": "Cleveland Browns",
-     "home_full": "New York Giants",
+     "away": "Miami Dolphins",
+     "home": "Green Bay Packers",
+     "away_full": "Miami Dolphins",
+     "home_full": "Green Bay Packers",
      "flag": true,
      "result": null,
      "notes": [
-      "weather: Intermittent clouds 45F",
-      "CLE injuries -0.8: Jeremiah Owusu-Koramoah LB, Joe Royer TE"
+      "weather: Intermittent clouds 40F",
+      "GB injuries -1.7: Brandon Cisse CB, Karl Brooks DT, Tucker Kraft TE, Luke Musgrave TE"
      ],
-     "model_home": 0.5,
-     "market_home": 0.59,
-     "edge_pts": 9,
-     "side_full": "Cleveland Browns",
-     "home_short": "NYG",
-     "away_short": "CLE",
-     "side": "CLE",
-     "espn_id": "401873130",
+     "model_home": 0.79,
+     "market_home": 0.88,
+     "edge_pts": 10,
+     "side_full": "Miami Dolphins",
+     "home_short": "GB",
+     "away_short": "MIA",
+     "side": "MIA",
+     "espn_id": "401873133",
      "kickoff": "2026-12-20T18:00Z"
+    },
+    {
+     "away": "New York Jets",
+     "home": "Arizona Cardinals",
+     "away_full": "New York Jets",
+     "home_full": "Arizona Cardinals",
+     "flag": true,
+     "result": null,
+     "notes": [
+      "ARI extra rest (14d)",
+      "travel NYJ: 2 time zones (-0.5)",
+      "ARI injuries -0.4: Tip Reiman TE",
+      "NYJ injuries -0.5: Tyler Baron DE"
+     ],
+     "model_home": 0.43,
+     "market_home": 0.34,
+     "edge_pts": 9,
+     "side_full": "Arizona Cardinals",
+     "home_short": "ARI",
+     "away_short": "NYJ",
+     "side": "ARI",
+     "espn_id": "401873135",
+     "kickoff": "2026-12-20T21:05Z"
     },
     {
      "away": "Dallas Cowboys",
@@ -533,12 +581,12 @@
      "notes": [
       "DAL extra rest (13d)",
       "travel DAL: 2 time zones (-0.5)",
-      "weather: Sunny 73F",
+      "weather: Intermittent clouds 72F",
       "LAR injuries -0.9: Omar Speights LB, Warren McClendon Jr. OT"
      ],
      "model_home": 0.72,
      "market_home": 0.64,
-     "edge_pts": 8,
+     "edge_pts": 9,
      "side_full": "Los Angeles Rams",
      "home_short": "LAR",
      "away_short": "DAL",
@@ -547,25 +595,24 @@
      "kickoff": "2026-12-20T21:25Z"
     },
     {
-     "away": "Miami Dolphins",
-     "home": "Green Bay Packers",
-     "away_full": "Miami Dolphins",
-     "home_full": "Green Bay Packers",
+     "away": "Cleveland Browns",
+     "home": "New York Giants",
+     "away_full": "Cleveland Browns",
+     "home_full": "New York Giants",
      "flag": true,
      "result": null,
      "notes": [
-      "weather: Mostly cloudy 41F",
-      "GB injuries -1.5: Karl Brooks DT, Tucker Kraft TE, Brandon Cisse CB, Luke Musgrave TE",
-      "MIA injuries -0.4: Ollie Gordon II RB"
+      "weather: Intermittent clouds 43F",
+      "CLE injuries -0.8: Jeremiah Owusu-Koramoah LB, Joe Royer TE"
      ],
-     "model_home": 0.8,
-     "market_home": 0.88,
+     "model_home": 0.5,
+     "market_home": 0.58,
      "edge_pts": 8,
-     "side_full": "Miami Dolphins",
-     "home_short": "GB",
-     "away_short": "MIA",
-     "side": "MIA",
-     "espn_id": "401873133",
+     "side_full": "Cleveland Browns",
+     "home_short": "NYG",
+     "away_short": "CLE",
+     "side": "CLE",
+     "espn_id": "401873130",
      "kickoff": "2026-12-20T18:00Z"
     },
     {
@@ -576,7 +623,7 @@
      "flag": false,
      "result": null,
      "notes": [
-      "weather: Sunny 52F",
+      "weather: Mostly sunny 52F",
       "CAR injuries -0.9: Devin Lloyd LB, Ikem Ekwonu OT"
      ],
      "model_home": 0.42,
@@ -590,72 +637,6 @@
      "kickoff": "2026-12-20T18:00Z"
     },
     {
-     "away": "New York Jets",
-     "home": "Arizona Cardinals",
-     "away_full": "New York Jets",
-     "home_full": "Arizona Cardinals",
-     "flag": false,
-     "result": null,
-     "notes": [
-      "ARI extra rest (14d)",
-      "travel NYJ: 2 time zones (-0.5)",
-      "ARI injuries -0.4: Tip Reiman TE",
-      "NYJ injuries -0.5: Tyler Baron DE"
-     ],
-     "model_home": 0.43,
-     "market_home": 0.38,
-     "edge_pts": 5,
-     "side_full": "Arizona Cardinals",
-     "home_short": "ARI",
-     "away_short": "NYJ",
-     "side": "ARI",
-     "espn_id": "401873135",
-     "kickoff": "2026-12-20T21:05Z"
-    },
-    {
-     "away": "Indianapolis Colts",
-     "home": "Tennessee Titans",
-     "away_full": "Indianapolis Colts",
-     "home_full": "Tennessee Titans",
-     "flag": false,
-     "result": null,
-     "notes": [
-      "weather: Mostly sunny 51F",
-      "IND injuries -0.6: Sauce Gardner CB"
-     ],
-     "model_home": 0.51,
-     "market_home": 0.5,
-     "edge_pts": 2,
-     "side_full": "Tennessee Titans",
-     "home_short": "TEN",
-     "away_short": "IND",
-     "side": "TEN",
-     "espn_id": "401873131",
-     "kickoff": "2026-12-20T18:00Z"
-    },
-    {
-     "away": "Detroit Lions",
-     "home": "Minnesota Vikings",
-     "away_full": "Detroit Lions",
-     "home_full": "Minnesota Vikings",
-     "flag": false,
-     "result": null,
-     "notes": [
-      "MIN extra rest (10d)",
-      "MIN injuries -0.8: Andrew Van Ginkel LB, Gavin Bartholomew TE",
-      "DET injuries -1.8: Devin Cochran OT, Blake Miller OT, Giovanni Manu OT"
-     ],
-     "model_home": 0.63,
-     "market_home": 0.64,
-     "edge_pts": 1,
-     "side_full": "Detroit Lions",
-     "home_short": "MIN",
-     "away_short": "DET",
-     "side": "DET",
-     "espn_id": "401873138",
-     "kickoff": "2026-12-21T01:20Z"
-    },
-    {
      "away": "Atlanta Falcons",
      "home": "Washington Commanders",
      "away_full": "Atlanta Falcons",
@@ -663,13 +644,13 @@
      "flag": false,
      "result": null,
      "notes": [
-      "weather: Intermittent clouds 50F",
+      "weather: Partly sunny 47F",
       "WSH injuries -0.7: Dyami Brown WR",
       "ATL injuries -1.4: Anterio Thompson DT, Storm Norton OT, DeAngelo Malone LB"
      ],
      "model_home": 0.71,
      "market_home": 0.7,
-     "edge_pts": 0,
+     "edge_pts": 1,
      "side_full": "Washington Commanders",
      "home_short": "WSH",
      "away_short": "ATL",
@@ -688,14 +669,55 @@
       "DEN injuries -0.4: Nick Gargiulo G"
      ],
      "model_home": 0.28,
-     "market_home": 0.28,
-     "edge_pts": 0,
+     "market_home": 0.26,
+     "edge_pts": 1,
      "side_full": "Las Vegas Raiders",
      "home_short": "LV",
      "away_short": "DEN",
      "side": "LV",
      "espn_id": "401873137",
      "kickoff": "2026-12-20T21:25Z"
+    },
+    {
+     "away": "Indianapolis Colts",
+     "home": "Tennessee Titans",
+     "away_full": "Indianapolis Colts",
+     "home_full": "Tennessee Titans",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "weather: Sunny 54F"
+     ],
+     "model_home": 0.49,
+     "market_home": 0.48,
+     "edge_pts": 1,
+     "side_full": "Tennessee Titans",
+     "home_short": "TEN",
+     "away_short": "IND",
+     "side": "TEN",
+     "espn_id": "401873131",
+     "kickoff": "2026-12-20T18:00Z"
+    },
+    {
+     "away": "Detroit Lions",
+     "home": "Minnesota Vikings",
+     "away_full": "Detroit Lions",
+     "home_full": "Minnesota Vikings",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "MIN extra rest (10d)",
+      "DET injuries -1.8: Devin Cochran OT, Blake Miller OT, Giovanni Manu OT"
+     ],
+     "model_home": 0.65,
+     "market_home": 0.66,
+     "edge_pts": 0,
+     "side_full": "Detroit Lions",
+     "home_short": "MIN",
+     "away_short": "DET",
+     "side": "DET",
+     "espn_id": "401873138",
+     "kickoff": "2026-12-21T01:20Z"
     }
    ]
   },
@@ -713,8 +735,8 @@
      "result": null,
      "notes": [
       "NE extra rest (11d)",
-      "weather: Intermittent clouds 50F",
-      "NE injuries -0.8: Caleb Lomu OT, Harold Landry III LB",
+      "weather: Intermittent clouds 55F",
+      "NE injuries -0.8: Harold Landry III LB, Caleb Lomu OT",
       "NE QB: Drake Maye (out)"
      ],
      "model_home": 0.81,

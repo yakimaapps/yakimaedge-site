@@ -1127,8 +1127,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-17T09:03:51-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 108,
+    "home": 111
+   },
+   "graded_at": "2026-12-18T17:04:06+00:00"
   },
   {
    "id": "nba-401910130",
@@ -1151,8 +1155,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-17T09:03:51-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 108,
+    "home": 100
+   },
+   "graded_at": "2026-12-18T17:04:06+00:00"
   },
   {
    "id": "nfl-401873124",
@@ -1175,8 +1183,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-17T09:03:51-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 31,
+    "home": 21
+   },
+   "graded_at": "2026-12-18T17:04:06+00:00"
   },
   {
    "id": "nba-401910139",
@@ -1189,16 +1201,16 @@
    "home_short": "TOR",
    "side": "TOR",
    "side_name": "Toronto Raptors",
-   "model_side": 0.66,
-   "market_side": 0.5,
-   "edge_pts": 15,
+   "model_side": 0.59,
+   "market_side": 0.44,
+   "edge_pts": 14,
    "notes": [
     "travel GS: 3 time zones (-0.5)",
-    "TOR injuries -5.4: Jamison Battle 10ppg/20m (day-to-day, -0.7)\u2026",
-    "GS injuries -10.0: De'Anthony Melton 10ppg/23m (day-to-day, -0.8)\u2026"
+    "TOR injuries -8.9: Collin Murray-Boyles 10ppg/24m (out, -2.4)\u2026",
+    "GS injuries -10.0: Draymond Green 4ppg/26m (day-to-day, -0.7)\u2026"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-17T09:03:51-08:00",
+   "logged_at": "2026-12-18T09:03:53-08:00",
    "result": null,
    "final": null
   },
@@ -1213,15 +1225,15 @@
    "home_short": "WSH",
    "side": "WSH",
    "side_name": "Washington Wizards",
-   "model_side": 0.38,
-   "market_side": 0.28,
-   "edge_pts": 10,
+   "model_side": 0.39,
+   "market_side": 0.3,
+   "edge_pts": 9,
    "notes": [
     "WSH injuries -3.1: Tristan Vukcevic 9ppg/14m (out, -1.3); Jamir Watkins 7ppg/21m (out, -1.9)",
-    "NY injuries -2.0: Jordan Clarkson 5ppg/10m (out, -0.5); Miles McBride 7ppg/18m (out, -1.5)"
+    "NY injuries -2.4: Mohamed Diawara 3ppg/11m (out, -0.4); Miles McBride 7ppg/18m (out, -1.5)\u2026"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-17T09:03:51-08:00",
+   "logged_at": "2026-12-18T09:03:53-08:00",
    "result": null,
    "final": null
   },
@@ -1236,15 +1248,15 @@
    "home_short": "BKN",
    "side": "BKN",
    "side_name": "Brooklyn Nets",
-   "model_side": 0.51,
-   "market_side": 0.42,
-   "edge_pts": 9,
+   "model_side": 0.52,
+   "market_side": 0.38,
+   "edge_pts": 15,
    "notes": [
-    "BKN injuries -4.3: Moritz Wagner 10ppg/17m (out, -1.7); Nolan Traore 13ppg/22m (out, -2.6)",
+    "BKN injuries -3.4: Egor Demin 11ppg/22m (day-to-day, -0.8); Nolan Traore 13ppg/22m (out, -2.6)",
     "ORL injuries -5.8: Noah Penda 4ppg/13m (out, -0.7); Franz Wagner 25ppg/36m (out, -5.2)"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-17T09:03:51-08:00",
+   "logged_at": "2026-12-18T09:03:53-08:00",
    "result": null,
    "final": null
   },
@@ -1263,11 +1275,11 @@
    "market_side": 0.18,
    "edge_pts": 15,
    "notes": [
-    "SA injuries -5.9: Luke Kornet 4ppg/15m (day-to-day, -0.3)\u2026",
+    "SA injuries -5.6: De'Aaron Fox 13ppg/30m (out, -3.3); Keldon Johnson 8ppg/23m (out, -2.2)",
     "CHI injuries -0.3: Noa Essengue 6ppg/14m (day-to-day, -0.3)"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-17T09:03:51-08:00",
+   "logged_at": "2026-12-18T09:03:53-08:00",
    "result": null,
    "final": null
   },
@@ -1318,6 +1330,102 @@
    "final": null
   },
   {
+   "id": "nba-401910142",
+   "espn_id": "401910142",
+   "sport": "NBA",
+   "kickoff": "2026-12-19T01:00Z",
+   "away": "Los Angeles Lakers",
+   "home": "Minnesota Timberwolves",
+   "away_short": "LAL",
+   "home_short": "MIN",
+   "side": "LAL",
+   "side_name": "Los Angeles Lakers",
+   "model_side": 0.55,
+   "market_side": 0.43,
+   "edge_pts": 12,
+   "notes": [
+    "travel LAL: 2 time zones (-0.5)",
+    "MIN injuries -9.7: Terrence Shannon Jr. 14ppg/25m (out, -2.9)\u2026",
+    "LAL injuries -2.1: Luka Doncic 36ppg/36m (day-to-day, -2.1)"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-18T09:03:53-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nba-401910145",
+   "espn_id": "401910145",
+   "sport": "NBA",
+   "kickoff": "2026-12-19T23:00Z",
+   "away": "Portland Trail Blazers",
+   "home": "Charlotte Hornets",
+   "away_short": "POR",
+   "home_short": "CHA",
+   "side": "CHA",
+   "side_name": "Charlotte Hornets",
+   "model_side": 0.54,
+   "market_side": 0.42,
+   "edge_pts": 12,
+   "notes": [
+    "travel POR: 3 time zones (-0.5)",
+    "CHA injuries -3.5: Coby White 18ppg/26m (out, -3.5)",
+    "POR injuries -10.0: Jrue Holiday 14ppg/28m (out, -3.3)\u2026"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-18T09:03:53-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nba-401910146",
+   "espn_id": "401910146",
+   "sport": "NBA",
+   "kickoff": "2026-12-20T00:00Z",
+   "away": "Orlando Magic",
+   "home": "Atlanta Hawks",
+   "away_short": "ORL",
+   "home_short": "ATL",
+   "side": "ORL",
+   "side_name": "Orlando Magic",
+   "model_side": 0.47,
+   "market_side": 0.36,
+   "edge_pts": 11,
+   "notes": [
+    "ORL rested (3.0d)",
+    "ATL injuries -9.6: Aaron Wiggins 14ppg/26m (day-to-day, -1.1)\u2026",
+    "ORL injuries -5.8: Noah Penda 4ppg/13m (out, -0.7); Franz Wagner 25ppg/36m (out, -5.2)"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-18T09:03:53-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nba-401910147",
+   "espn_id": "401910147",
+   "sport": "NBA",
+   "kickoff": "2026-12-20T01:00Z",
+   "away": "Chicago Bulls",
+   "home": "Dallas Mavericks",
+   "away_short": "CHI",
+   "home_short": "DAL",
+   "side": "CHI",
+   "side_name": "Chicago Bulls",
+   "model_side": 0.45,
+   "market_side": 0.3,
+   "edge_pts": 14,
+   "notes": [
+    "CHI rested (3.0d)",
+    "DAL injuries -5.0: Kyrie Irving 19ppg/31m (day-to-day, -1.4)\u2026",
+    "CHI injuries -0.3: Noa Essengue 6ppg/14m (day-to-day, -0.3)"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-18T09:03:53-08:00",
+   "result": null,
+   "final": null
+  },
+  {
    "id": "nfl-401873126",
    "espn_id": "401873126",
    "sport": "NFL",
@@ -1342,6 +1450,30 @@
    "final": null
   },
   {
+   "id": "nba-401910148",
+   "espn_id": "401910148",
+   "sport": "NBA",
+   "kickoff": "2026-12-20T02:00Z",
+   "away": "Los Angeles Lakers",
+   "home": "Denver Nuggets",
+   "away_short": "LAL",
+   "home_short": "DEN",
+   "side": "LAL",
+   "side_name": "Los Angeles Lakers",
+   "model_side": 0.59,
+   "market_side": 0.48,
+   "edge_pts": 10,
+   "notes": [
+    "altitude DEN (+1)",
+    "DEN injuries -4.1: Derrick Jones Jr. 11ppg/28m (day-to-day, -1.0)\u2026",
+    "LAL injuries -2.1: Luka Doncic 36ppg/36m (day-to-day, -2.1)"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-18T09:03:53-08:00",
+   "result": null,
+   "final": null
+  },
+  {
    "id": "nfl-401873128",
    "espn_id": "401873128",
    "sport": "NFL",
@@ -1353,14 +1485,14 @@
    "side": "PIT",
    "side_name": "Pittsburgh Steelers",
    "model_side": 0.74,
-   "market_side": 0.57,
-   "edge_pts": 17,
+   "market_side": 0.56,
+   "edge_pts": 18,
    "notes": [
-    "weather: Intermittent clouds 44F",
+    "weather: Mostly cloudy 44F",
     "PIT injuries -0.6: Donte Kent CB"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-17T09:03:51-08:00",
+   "logged_at": "2026-12-18T09:03:53-08:00",
    "result": null,
    "final": null
   },
@@ -1375,16 +1507,15 @@
    "home_short": "NYG",
    "side": "CLE",
    "side_name": "Cleveland Browns",
-   "model_side": 0.51,
-   "market_side": 0.4,
-   "edge_pts": 10,
+   "model_side": 0.5,
+   "market_side": 0.42,
+   "edge_pts": 8,
    "notes": [
-    "weather: Mostly sunny 44F",
-    "NYG injuries -0.3: Bryan Hudson C",
+    "weather: Partly sunny 43F",
     "CLE injuries -0.8: Jeremiah Owusu-Koramoah LB, Joe Royer TE"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-17T09:03:51-08:00",
+   "logged_at": "2026-12-18T09:03:53-08:00",
    "result": null,
    "final": null
   },
@@ -1399,14 +1530,15 @@
    "home_short": "HOU",
    "side": "JAX",
    "side_name": "Jacksonville Jaguars",
-   "model_side": 0.63,
-   "market_side": 0.43,
-   "edge_pts": 20,
+   "model_side": 0.51,
+   "market_side": 0.34,
+   "edge_pts": 16,
    "notes": [
-    "HOU injuries -0.3: E.J. Speed LB"
+    "HOU injuries -0.3: E.J. Speed LB",
+    "JAX QB: Trevor Lawrence (out)"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-17T09:03:51-08:00",
+   "logged_at": "2026-12-18T09:03:53-08:00",
    "result": null,
    "final": null
   },
@@ -1445,16 +1577,16 @@
    "home_short": "TB",
    "side": "TB",
    "side_name": "Tampa Bay Buccaneers",
-   "model_side": 0.9,
+   "model_side": 0.89,
    "market_side": 0.72,
-   "edge_pts": 18,
+   "edge_pts": 17,
    "notes": [
-    "weather: Intermittent clouds 63F",
-    "NO injuries -2.0: Barion Brown WR, Mason Tipton WR, Nick Saldiveri OT",
-    "NO QB: Tyler Shough (out)"
+    "weather: Partly sunny 63F",
+    "TB injuries -0.5: Bucky Irving RB",
+    "NO injuries -2.0: Barion Brown WR, Mason Tipton WR, Nick Saldiveri OT"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-17T09:03:51-08:00",
+   "logged_at": "2026-12-18T09:03:53-08:00",
    "result": null,
    "final": null
   },
@@ -1469,15 +1601,15 @@
    "home_short": "GB",
    "side": "MIA",
    "side_name": "Miami Dolphins",
-   "model_side": 0.2,
+   "model_side": 0.21,
    "market_side": 0.12,
    "edge_pts": 9,
    "notes": [
-    "weather: Mostly cloudy 40F",
-    "GB injuries -1.3: Brandon Cisse CB, Karl Brooks DT, Luke Musgrave TE"
+    "weather: Cloudy 39F",
+    "GB injuries -1.4: Karl Brooks DT, Brandon Cisse CB, Luke Musgrave TE"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-17T09:03:51-08:00",
+   "logged_at": "2026-12-18T09:03:53-08:00",
    "result": null,
    "final": null
   },
@@ -1494,14 +1626,14 @@
    "side_name": "Arizona Cardinals",
    "model_side": 0.43,
    "market_side": 0.32,
-   "edge_pts": 10,
+   "edge_pts": 11,
    "notes": [
     "ARI extra rest (14d)",
     "travel NYJ: 2 time zones (-0.5)",
     "ARI injuries -0.4: Tip Reiman TE"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-17T09:03:51-08:00",
+   "logged_at": "2026-12-18T09:03:53-08:00",
    "result": null,
    "final": null
   },
@@ -1541,15 +1673,15 @@
    "side": "LAR",
    "side_name": "Los Angeles Rams",
    "model_side": 0.74,
-   "market_side": 0.64,
-   "edge_pts": 9,
+   "market_side": 0.66,
+   "edge_pts": 8,
    "notes": [
     "DAL extra rest (13d)",
     "travel DAL: 2 time zones (-0.5)",
     "weather: Intermittent clouds 73F"
    ],
    "model": "robinhood v3",
-   "logged_at": "2026-12-17T09:03:51-08:00",
+   "logged_at": "2026-12-18T09:03:53-08:00",
    "result": null,
    "final": null
   },
@@ -1576,15 +1708,63 @@
    "logged_at": "2026-12-13T09:05:14-08:00",
    "result": null,
    "final": null
+  },
+  {
+   "id": "nfl-401873140",
+   "espn_id": "401873140",
+   "sport": "NFL",
+   "kickoff": "2026-12-25T01:15Z",
+   "away": "Houston Texans",
+   "home": "Philadelphia Eagles",
+   "away_short": "HOU",
+   "home_short": "PHI",
+   "side": "HOU",
+   "side_name": "Houston Texans",
+   "model_side": 0.81,
+   "market_side": 0.72,
+   "edge_pts": 9,
+   "notes": [
+    "PHI extra rest (11d)",
+    "HOU extra rest (11d)",
+    "weather: Cloudy 55F"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-18T09:03:53-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nfl-401873141",
+   "espn_id": "401873141",
+   "sport": "NFL",
+   "kickoff": "2026-12-25T18:00Z",
+   "away": "Green Bay Packers",
+   "home": "Chicago Bears",
+   "away_short": "GB",
+   "home_short": "CHI",
+   "side": "CHI",
+   "side_name": "Chicago Bears",
+   "model_side": 0.73,
+   "market_side": 0.66,
+   "edge_pts": 7,
+   "notes": [
+    "CHI extra rest (12d)",
+    "GB extra rest (12d)",
+    "weather: Intermittent clouds 28F (28F)"
+   ],
+   "model": "robinhood v3",
+   "logged_at": "2026-12-18T09:03:53-08:00",
+   "result": null,
+   "final": null
   }
  ],
  "record": {
-  "w": 20,
-  "l": 20,
-  "graded": 40,
-  "units": -0.12,
-  "pending": 20,
+  "w": 21,
+  "l": 22,
+  "graded": 43,
+  "units": -1.92,
+  "pending": 24,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-17T17:04:04+00:00"
+ "updated": "2026-12-18T17:04:06+00:00"
 }

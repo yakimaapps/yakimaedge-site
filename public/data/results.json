@@ -1211,8 +1211,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 112,
+    "home": 115
+   },
+   "graded_at": "2026-12-19T17:04:34+00:00"
   },
   {
    "id": "nba-401910135",
@@ -1261,8 +1265,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 101,
+    "home": 97
+   },
+   "graded_at": "2026-12-19T17:04:34+00:00"
   },
   {
    "id": "nba-401910144",
@@ -1284,8 +1292,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 111,
+    "home": 107
+   },
+   "graded_at": "2026-12-19T17:04:34+00:00"
   },
   {
    "id": "nba-401910143",
@@ -1308,8 +1320,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-17T09:03:51-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 123,
+    "home": 112
+   },
+   "graded_at": "2026-12-19T17:04:34+00:00"
   },
   {
    "id": "nba-401910140",
@@ -1330,8 +1346,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-17T09:03:51-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 131,
+    "home": 104
+   },
+   "graded_at": "2026-12-19T17:04:34+00:00"
   },
   {
    "id": "nba-401910142",
@@ -1354,8 +1374,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 131,
+    "home": 116
+   },
+   "graded_at": "2026-12-19T17:04:34+00:00"
   },
   {
    "id": "nba-401910145",
@@ -1590,7 +1614,7 @@
     "NO injuries -2.9: Martin Emerson Jr. CB, Pete Werner LB, Barion Brown WR, Mason Tipton WR ..."
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-18T18:39:42-08:00",
+   "logged_at": "2026-12-19T09:04:18-08:00",
    "result": null,
    "final": null
   },
@@ -1682,10 +1706,10 @@
    "notes": [
     "DAL extra rest (13d)",
     "travel DAL: 2 time zones (-0.5)",
-    "weather: Intermittent clouds 73F"
+    "weather: Mostly sunny 70F"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-18T18:39:42-08:00",
+   "logged_at": "2026-12-19T09:04:18-08:00",
    "result": null,
    "final": null
   },
@@ -1748,27 +1772,27 @@
    "home_short": "CHI",
    "side": "CHI",
    "side_name": "Chicago Bears",
-   "model_side": 0.73,
-   "market_side": 0.66,
-   "edge_pts": 7,
+   "model_side": 0.71,
+   "market_side": 0.67,
+   "edge_pts": 4,
    "notes": [
     "CHI extra rest (12d)",
     "GB extra rest (12d)",
-    "weather: Intermittent clouds 28F (28F)"
+    "weather: Intermittent clouds 30F (30F)"
    ],
-   "model": "robinhood v3",
-   "logged_at": "2026-12-18T09:03:53-08:00",
+   "model": "robinhood v4",
+   "logged_at": "2026-12-19T09:04:18-08:00",
    "result": null,
    "final": null
   }
  ],
  "record": {
-  "w": 22,
-  "l": 22,
-  "graded": 44,
-  "units": 0.41,
-  "pending": 23,
+  "w": 27,
+  "l": 23,
+  "graded": 50,
+  "units": 9.8,
+  "pending": 17,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-19T02:39:54+00:00"
+ "updated": "2026-12-19T17:04:34+00:00"
 }

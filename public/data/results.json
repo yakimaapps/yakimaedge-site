@@ -1234,8 +1234,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 105,
+    "home": 108
+   },
+   "graded_at": "2026-12-19T02:39:54+00:00"
   },
   {
    "id": "nba-401910137",
@@ -1577,16 +1581,16 @@
    "home_short": "TB",
    "side": "TB",
    "side_name": "Tampa Bay Buccaneers",
-   "model_side": 0.89,
+   "model_side": 0.79,
    "market_side": 0.72,
-   "edge_pts": 17,
+   "edge_pts": 8,
    "notes": [
     "weather: Partly sunny 63F",
-    "TB injuries -0.5: Bucky Irving RB",
-    "NO injuries -2.0: Barion Brown WR, Mason Tipton WR, Nick Saldiveri OT"
+    "TB injuries -1.5: Justin Skule OT, Antoine Winfield Jr. S, Bucky Irving RB",
+    "NO injuries -2.9: Martin Emerson Jr. CB, Pete Werner LB, Barion Brown WR, Mason Tipton WR ..."
    ],
-   "model": "robinhood v3",
-   "logged_at": "2026-12-18T09:03:53-08:00",
+   "model": "robinhood v4",
+   "logged_at": "2026-12-18T18:39:42-08:00",
    "result": null,
    "final": null
   },
@@ -1672,16 +1676,16 @@
    "home_short": "LAR",
    "side": "LAR",
    "side_name": "Los Angeles Rams",
-   "model_side": 0.74,
+   "model_side": 0.69,
    "market_side": 0.66,
-   "edge_pts": 8,
+   "edge_pts": 4,
    "notes": [
     "DAL extra rest (13d)",
     "travel DAL: 2 time zones (-0.5)",
     "weather: Intermittent clouds 73F"
    ],
-   "model": "robinhood v3",
-   "logged_at": "2026-12-18T09:03:53-08:00",
+   "model": "robinhood v4",
+   "logged_at": "2026-12-18T18:39:42-08:00",
    "result": null,
    "final": null
   },
@@ -1759,12 +1763,12 @@
   }
  ],
  "record": {
-  "w": 21,
+  "w": 22,
   "l": 22,
-  "graded": 43,
-  "units": -1.92,
-  "pending": 24,
+  "graded": 44,
+  "units": 0.41,
+  "pending": 23,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-18T17:04:06+00:00"
+ "updated": "2026-12-19T02:39:54+00:00"
 }

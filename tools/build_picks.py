@@ -7,12 +7,12 @@ old = {}
 try: old = json.load(open(OUT))
 except Exception: pass
 slates = []
-thr = 7
+thr = 3.5
 for arg in sys.argv[1:]:
     sport, label, ymd, path = arg.split(':', 3)
     txt = open(path).read()
-    m = re.search(r'flagging edges >= (\d+)', txt)
-    if m: thr = int(m.group(1))
+    m = re.search(r'flagging edges >= ([\d.]+)', txt)
+    if m: thr = float(m.group(1).rstrip('.'))
     games = []
     for block in re.split(r'\n\s*\n', txt):
         lines = [l.rstrip() for l in block.strip().splitlines()]
@@ -45,13 +45,13 @@ for arg in sys.argv[1:]:
             g['edge_pts'] = 0; g['market_home'] = None; g['side_full'] = home
         g.setdefault('home_short', g['home'][:3].upper()); g.setdefault('away_short', g['away'][:3].upper())
         g['side'] = g['home_short'] if g['side_full'] == home else g['away_short']
-        g['flag'] = g['flag'] and g['edge_pts'] >= thr
+        # v4: the scan's ⚑ marker already applies edge/50%/raw-gap rules; edge_pts is rounded so don't re-gate on it
         # short display names
         g['away'], g['home'] = away, home
         games.append(g)
     slates.append({'sport': sport, 'date': label, 'ymd': ymd.replace('-', ''), 'games': games})
 out = {'updated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
-       'model': 'robinhood v3', 'flag_threshold': thr,
+       'model': 'robinhood v4', 'flag_threshold': thr,
        'record': old.get('record', {'w': 0, 'l': 0, 'graded': 0, 'since': 'Dec 5, 2026'}),
        'slates': slates}
 json.dump(out, open(OUT, 'w'), indent=1)

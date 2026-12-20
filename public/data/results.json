@@ -1402,8 +1402,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 119,
+    "home": 108
+   },
+   "graded_at": "2026-12-20T17:04:59+00:00"
   },
   {
    "id": "nba-401910146",
@@ -1426,8 +1430,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 91,
+    "home": 99
+   },
+   "graded_at": "2026-12-20T17:04:59+00:00"
   },
   {
    "id": "nba-401910147",
@@ -1450,8 +1458,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 107,
+    "home": 128
+   },
+   "graded_at": "2026-12-20T17:04:59+00:00"
   },
   {
    "id": "nfl-401873126",
@@ -1474,8 +1486,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-13T09:05:14-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 28,
+    "home": 34
+   },
+   "graded_at": "2026-12-20T17:04:59+00:00"
   },
   {
    "id": "nba-401910148",
@@ -1498,8 +1514,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 114,
+    "home": 106
+   },
+   "graded_at": "2026-12-20T17:04:59+00:00"
   },
   {
    "id": "nfl-401873128",
@@ -1581,16 +1601,16 @@
    "home_short": "TEN",
    "side": "TEN",
    "side_name": "Tennessee Titans",
-   "model_side": 0.65,
-   "market_side": 0.56,
-   "edge_pts": 10,
+   "model_side": 0.59,
+   "market_side": 0.55,
+   "edge_pts": 4,
    "notes": [
-    "TEN extra rest (14d)",
-    "IND extra rest (21d)",
-    "weather: Mostly sunny 48F"
+    "weather: Sunny 55F",
+    "TEN injuries -2.2: Chandler Zavala G, Corey Thornton CB, Truman Jones DE, DeMonte Capehart D\u2026",
+    "IND injuries -2.9: Tim Smith DT, Wanya Morris OT, Drew Ogletree TE, Kenneth Harris CB ..."
    ],
-   "model": "robinhood v3",
-   "logged_at": "2026-12-13T09:05:14-08:00",
+   "model": "robinhood v4",
+   "logged_at": "2026-12-20T09:04:43-08:00",
    "result": null,
    "final": null
   },
@@ -1706,10 +1726,10 @@
    "notes": [
     "DAL extra rest (13d)",
     "travel DAL: 2 time zones (-0.5)",
-    "weather: Mostly sunny 70F"
+    "weather: Mostly sunny 69F"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-19T09:04:18-08:00",
+   "logged_at": "2026-12-20T09:04:43-08:00",
    "result": null,
    "final": null
   },
@@ -1748,16 +1768,16 @@
    "home_short": "PHI",
    "side": "HOU",
    "side_name": "Houston Texans",
-   "model_side": 0.81,
-   "market_side": 0.72,
-   "edge_pts": 9,
+   "model_side": 0.84,
+   "market_side": 0.78,
+   "edge_pts": 6,
    "notes": [
-    "PHI extra rest (11d)",
+    "PHI short week (5d)",
     "HOU extra rest (11d)",
-    "weather: Cloudy 55F"
+    "weather: Rain 62F (rain)"
    ],
-   "model": "robinhood v3",
-   "logged_at": "2026-12-18T09:03:53-08:00",
+   "model": "robinhood v4",
+   "logged_at": "2026-12-20T09:04:43-08:00",
    "result": null,
    "final": null
   },
@@ -1784,15 +1804,39 @@
    "logged_at": "2026-12-19T09:04:18-08:00",
    "result": null,
    "final": null
+  },
+  {
+   "id": "nfl-401873147",
+   "espn_id": "401873147",
+   "sport": "NFL",
+   "kickoff": "2026-12-27T01:00Z",
+   "away": "Washington Commanders",
+   "home": "Minnesota Vikings",
+   "away_short": "WSH",
+   "home_short": "MIN",
+   "side": "MIN",
+   "side_name": "Minnesota Vikings",
+   "model_side": 0.81,
+   "market_side": 0.73,
+   "edge_pts": 8,
+   "notes": [
+    "MIN extra rest (16d)",
+    "WSH extra rest (13d)",
+    "WSH injuries -2.6: Tanoa Togiai G, Charles Omenihu DE, Esa Pole OT, Fabian Moreau CB ..."
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-20T09:04:43-08:00",
+   "result": null,
+   "final": null
   }
  ],
  "record": {
-  "w": 27,
-  "l": 23,
-  "graded": 50,
-  "units": 9.8,
-  "pending": 17,
+  "w": 29,
+  "l": 26,
+  "graded": 55,
+  "units": 8.74,
+  "pending": 13,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-19T17:04:34+00:00"
+ "updated": "2026-12-20T17:04:59+00:00"
 }

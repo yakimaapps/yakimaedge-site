@@ -718,11 +718,55 @@
     $('updated').textContent = 'Flows as of ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   }
 
+  // River temperature: Hydromet ELNW (Yakima at Ellensburg) instant water temp, last 24h, SVG line chart
+  function loadRiverTemp() {
+    var box = $('tempChart');
+    if (!box) return;
+    fetchText('/api/usbr?pcode=WF&back=24&format=csv&station=ELNW', 20000).then(function (txt) {
+      var pts = txt.replace(/<[^>]*>/g, '').split(/\r?\n/).map(function (l) { return l.split(','); })
+        .filter(function (r) { return r.length >= 2 && /^\d{4}-/.test(r[0].trim()); })
+        .map(function (r) { return { t: pacificMs(r[0].trim()), v: parseFloat(r[1]) }; })
+        .filter(function (p) { return isFinite(p.t) && isFinite(p.v) && p.v > 25 && p.v < 90; });
+      if (pts.length < 2) throw new Error('no data');
+      var last = pts[pts.length - 1], first = pts[0];
+      if (Date.now() - last.t > STALE_MS) throw new Error('stale');
+      var vals = pts.map(function (p) { return p.v; });
+      var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+      var lo = Math.floor(mn - 0.3), hi = Math.ceil(mx + 0.3);
+      if (hi - lo < 2) { hi = lo + 2; }
+      var W = 600, H = 170, L = 38, R = 10, T = 10, B = 24;
+      var t0 = first.t, t1 = last.t;
+      function X(t) { return L + (t - t0) / (t1 - t0) * (W - L - R); }
+      function Y(v) { return T + (hi - v) / (hi - lo) * (H - T - B); }
+      var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p.v).toFixed(1); }).join(' ');
+      var area = d + ' L' + X(t1).toFixed(1) + ' ' + (H - B) + ' L' + X(t0).toFixed(1) + ' ' + (H - B) + ' Z';
+      var mid = (lo + hi) / 2, grid = '';
+      [hi, mid, lo].forEach(function (v) {
+        grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" class="gl"/>' +
+          '<text x="' + (L - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" class="ax">' + (Math.round(v * 10) / 10) + '°</text>';
+      });
+      function hm(t) { return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+      var xl = '<text x="' + L + '" y="' + (H - 6) + '" class="ax">' + hm(t0) + '</text>' +
+        '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" class="ax">' + hm((t0 + t1) / 2) + '</text>' +
+        '<text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end" class="ax">' + hm(t1) + '</text>';
+      var dv = last.v - first.v;
+      var chg = Math.abs(dv) < 0.1 ? 'steady vs 24h ago' : (dv > 0 ? '▲ ' : '▼ ') + Math.abs(dv).toFixed(1) + '° vs 24h ago';
+      box.innerHTML =
+        '<div class="tnow"><span class="tval">' + last.v.toFixed(1) + '<span class="unit">°F</span></span>' +
+        '<span class="tmeta">as of ' + hm(t1) + ' · ' + chg + ' · 24h range ' + mn.toFixed(1) + '–' + mx.toFixed(1) + '°F</span></div>' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Water temperature at Ellensburg, last 24 hours">' + grid +
+        '<path d="' + area + '" class="ta"/><path d="' + d + '" class="tl"/>' +
+        '<circle cx="' + X(t1).toFixed(1) + '" cy="' + Y(last.v).toFixed(1) + '" r="4" class="td"/>' + xl + '</svg>' +
+        '<p class="tsrc">Source: Bureau of Reclamation Hydromet, station ELNW</p>';
+    }).catch(function () { box.innerHTML = '<p class="empty">Water temperature unavailable right now.</p>'; });
+  }
+
   $('eddyClose').addEventListener('click', closeEddy);
   $('lightbox').addEventListener('click', closeLB);
 
   try { initMap(); } catch (e) {}
   loadFlows();
+  loadRiverTemp();
   loadBasin();
   loadConditions();
   loadWx();

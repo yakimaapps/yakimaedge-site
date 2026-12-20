@@ -180,3 +180,16 @@ h2,#conditions h2{font-family:"Lora",Georgia,serif;font-style:normal}
 #map.one-finger-scroll,#map.one-finger-scroll .leaflet-pane,#map.one-finger-scroll .leaflet-tile-container{touch-action:pan-x pan-y}
 .map-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(31,42,36,.42);color:#fff;font:600 1rem "Lora",Georgia,serif;letter-spacing:.02em;opacity:0;transition:opacity .25s;pointer-events:none;z-index:1000}
 .map-hint.show{opacity:1}
+
+/* River temperature (Ellensburg, 24h) */
+.tchart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tchart .tnow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.tchart .tval{font-size:2rem;font-weight:800;color:#1f5fa8;font-variant-numeric:tabular-nums}
+.tchart .tmeta{font-size:.85rem;color:var(--muted)}
+.tchart svg{display:block;width:100%;height:auto;margin-top:8px}
+.tchart .gl{stroke:var(--line);stroke-width:1}
+.tchart .ax{font-size:11px;fill:var(--muted);font-family:system-ui,sans-serif}
+.tchart .tl{fill:none;stroke:#1f5fa8;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.tchart .ta{fill:#1f5fa8;opacity:.08}
+.tchart .td{fill:#1f5fa8;stroke:#fff;stroke-width:2}
+.tchart .tsrc{margin:6px 0 0;font-size:.75rem;color:var(--muted)}

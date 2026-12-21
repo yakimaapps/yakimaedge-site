@@ -1541,8 +1541,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "P",
+   "final": {
+    "away": 13,
+    "home": 13
+   },
+   "graded_at": "2026-12-21T17:03:55+00:00"
   },
   {
    "id": "nfl-401873130",
@@ -1564,8 +1568,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 13,
+    "home": 21
+   },
+   "graded_at": "2026-12-21T17:03:55+00:00"
   },
   {
    "id": "nfl-401873132",
@@ -1587,8 +1595,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 16,
+    "home": 10
+   },
+   "graded_at": "2026-12-21T17:03:55+00:00"
   },
   {
    "id": "nfl-401873131",
@@ -1611,8 +1623,12 @@
    ],
    "model": "robinhood v4",
    "logged_at": "2026-12-20T09:04:43-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 14,
+    "home": 20
+   },
+   "graded_at": "2026-12-21T17:03:55+00:00"
   },
   {
    "id": "nfl-401873134",
@@ -1635,8 +1651,12 @@
    ],
    "model": "robinhood v4",
    "logged_at": "2026-12-19T09:04:18-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 32,
+    "home": 20
+   },
+   "graded_at": "2026-12-21T17:03:55+00:00"
   },
   {
    "id": "nfl-401873133",
@@ -1658,8 +1678,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 7,
+    "home": 28
+   },
+   "graded_at": "2026-12-21T17:03:55+00:00"
   },
   {
    "id": "nfl-401873135",
@@ -1682,8 +1706,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-18T09:03:53-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 35,
+    "home": 14
+   },
+   "graded_at": "2026-12-21T17:03:55+00:00"
   },
   {
    "id": "nfl-401873137",
@@ -1706,8 +1734,12 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-13T09:05:14-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 31,
+    "home": 30
+   },
+   "graded_at": "2026-12-21T17:03:55+00:00"
   },
   {
    "id": "nfl-401873136",
@@ -1730,8 +1762,12 @@
    ],
    "model": "robinhood v4",
    "logged_at": "2026-12-20T09:04:43-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 23,
+    "home": 30
+   },
+   "graded_at": "2026-12-21T17:03:55+00:00"
   },
   {
    "id": "nfl-401873138",
@@ -1754,6 +1790,34 @@
    ],
    "model": "robinhood v3",
    "logged_at": "2026-12-13T09:05:14-08:00",
+   "result": "W",
+   "final": {
+    "away": 27,
+    "home": 24
+   },
+   "graded_at": "2026-12-21T17:03:55+00:00"
+  },
+  {
+   "id": "nba-401910171",
+   "espn_id": "401910171",
+   "sport": "NBA",
+   "kickoff": "2026-12-23T03:30Z",
+   "away": "Dallas Mavericks",
+   "home": "Golden State Warriors",
+   "away_short": "DAL",
+   "home_short": "GS",
+   "side": "DAL",
+   "side_name": "Dallas Mavericks",
+   "model_side": 0.51,
+   "market_side": 0.44,
+   "edge_pts": 6,
+   "notes": [
+    "DAL rested (3.1d)",
+    "travel DAL: 2 time zones (-0.5)",
+    "GS injuries -10.0: Draymond Green 4ppg/26m (day-to-day, -0.7)\u2026"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-21T09:03:40-08:00",
    "result": null,
    "final": null
   },
@@ -1768,16 +1832,16 @@
    "home_short": "PHI",
    "side": "HOU",
    "side_name": "Houston Texans",
-   "model_side": 0.84,
-   "market_side": 0.78,
+   "model_side": 0.8,
+   "market_side": 0.74,
    "edge_pts": 6,
    "notes": [
     "PHI short week (5d)",
-    "HOU extra rest (11d)",
-    "weather: Rain 62F (rain)"
+    "HOU short week (4d)",
+    "weather: Cloudy 61F"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-20T09:04:43-08:00",
+   "logged_at": "2026-12-21T09:03:40-08:00",
    "result": null,
    "final": null
   },
@@ -1806,6 +1870,54 @@
    "final": null
   },
   {
+   "id": "nfl-401873142",
+   "espn_id": "401873142",
+   "sport": "NFL",
+   "kickoff": "2026-12-25T21:30Z",
+   "away": "Buffalo Bills",
+   "home": "Denver Broncos",
+   "away_short": "BUF",
+   "home_short": "DEN",
+   "side": "BUF",
+   "side_name": "Buffalo Bills",
+   "model_side": 0.68,
+   "market_side": 0.62,
+   "edge_pts": 7,
+   "notes": [
+    "DEN short week (5d)",
+    "travel BUF: 2 time zones (-0.5)",
+    "weather: Mostly sunny 50F"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-21T09:03:40-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nfl-401873143",
+   "espn_id": "401873143",
+   "sport": "NFL",
+   "kickoff": "2026-12-26T01:15Z",
+   "away": "Los Angeles Rams",
+   "home": "Seattle Seahawks",
+   "away_short": "LAR",
+   "home_short": "SEA",
+   "side": "SEA",
+   "side_name": "Seattle Seahawks",
+   "model_side": 0.69,
+   "market_side": 0.65,
+   "edge_pts": 4,
+   "notes": [
+    "LAR short week (5d)",
+    "weather: Mostly cloudy 45F",
+    "SEA injuries -3.5: Nehemiah Pritchett CB, DeMarcus Lawrence LB, Chase Lundt OT, Ty Okada S ..."
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-21T09:03:40-08:00",
+   "result": null,
+   "final": null
+  },
+  {
    "id": "nfl-401873147",
    "espn_id": "401873147",
    "sport": "NFL",
@@ -1816,27 +1928,27 @@
    "home_short": "MIN",
    "side": "MIN",
    "side_name": "Minnesota Vikings",
-   "model_side": 0.81,
+   "model_side": 0.77,
    "market_side": 0.73,
-   "edge_pts": 8,
+   "edge_pts": 4,
    "notes": [
-    "MIN extra rest (16d)",
-    "WSH extra rest (13d)",
-    "WSH injuries -2.6: Tanoa Togiai G, Charles Omenihu DE, Esa Pole OT, Fabian Moreau CB ..."
+    "MIN injuries -1.9: Josh Ross LB, Jakobe Thomas S, Jeshaun Jones WR, Keshawn Banks DE",
+    "WSH injuries -2.6: Tanoa Togiai G, Charles Omenihu DE, Esa Pole OT, Fabian Moreau CB ...",
+    "MIN QB: Max Brosmer (out), Carson Wentz (out)"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-20T09:04:43-08:00",
+   "logged_at": "2026-12-21T09:03:40-08:00",
    "result": null,
    "final": null
   }
  ],
  "record": {
-  "w": 29,
-  "l": 26,
-  "graded": 55,
-  "units": 8.74,
-  "pending": 13,
+  "w": 33,
+  "l": 31,
+  "graded": 64,
+  "units": 8.28,
+  "pending": 6,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-20T17:04:59+00:00"
+ "updated": "2026-12-21T17:03:55+00:00"
 }

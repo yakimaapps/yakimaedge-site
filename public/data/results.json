@@ -1833,15 +1833,15 @@
    "side": "HOU",
    "side_name": "Houston Texans",
    "model_side": 0.8,
-   "market_side": 0.74,
-   "edge_pts": 6,
+   "market_side": 0.76,
+   "edge_pts": 4,
    "notes": [
     "PHI short week (5d)",
     "HOU short week (4d)",
-    "weather: Cloudy 61F"
+    "weather: Rain 61F (rain)"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-21T09:03:40-08:00",
+   "logged_at": "2026-12-22T09:03:48-08:00",
    "result": null,
    "final": null
   },
@@ -1856,16 +1856,16 @@
    "home_short": "CHI",
    "side": "CHI",
    "side_name": "Chicago Bears",
-   "model_side": 0.71,
-   "market_side": 0.67,
+   "model_side": 0.68,
+   "market_side": 0.64,
    "edge_pts": 4,
    "notes": [
-    "CHI extra rest (12d)",
-    "GB extra rest (12d)",
-    "weather: Intermittent clouds 30F (30F)"
+    "GB short week (5d)",
+    "weather: Sunny 31F (31F)",
+    "CHI injuries -1.2: Cam Lewis CB, Kyler Gordon CB, Elijah Hicks S"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-19T09:04:18-08:00",
+   "logged_at": "2026-12-22T09:03:48-08:00",
    "result": null,
    "final": null
   },
@@ -1904,16 +1904,16 @@
    "home_short": "SEA",
    "side": "SEA",
    "side_name": "Seattle Seahawks",
-   "model_side": 0.69,
-   "market_side": 0.65,
+   "model_side": 0.7,
+   "market_side": 0.66,
    "edge_pts": 4,
    "notes": [
     "LAR short week (5d)",
-    "weather: Mostly cloudy 45F",
-    "SEA injuries -3.5: Nehemiah Pritchett CB, DeMarcus Lawrence LB, Chase Lundt OT, Ty Okada S ..."
+    "weather: Mostly cloudy 47F",
+    "SEA injuries -1.0: Ty Okada S, Terrion Arnold CB"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-21T09:03:40-08:00",
+   "logged_at": "2026-12-22T09:03:48-08:00",
    "result": null,
    "final": null
   },
@@ -1940,6 +1940,53 @@
    "logged_at": "2026-12-21T09:03:40-08:00",
    "result": null,
    "final": null
+  },
+  {
+   "id": "nfl-401873151",
+   "espn_id": "401873151",
+   "sport": "NFL",
+   "kickoff": "2026-12-27T18:00Z",
+   "away": "New England Patriots",
+   "home": "New York Jets",
+   "away_short": "NE",
+   "home_short": "NYJ",
+   "side": "NE",
+   "side_name": "New England Patriots",
+   "model_side": 0.51,
+   "market_side": 0.46,
+   "edge_pts": 4,
+   "notes": [
+    "weather: Mostly cloudy 48F",
+    "NYJ injuries -0.5: Tyler Baron DE",
+    "NE injuries -0.3: Harold Landry III LB"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-22T09:03:48-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nfl-401873154",
+   "espn_id": "401873154",
+   "sport": "NFL",
+   "kickoff": "2026-12-28T01:20Z",
+   "away": "Jacksonville Jaguars",
+   "home": "Dallas Cowboys",
+   "away_short": "JAX",
+   "home_short": "DAL",
+   "side": "JAX",
+   "side_name": "Jacksonville Jaguars",
+   "model_side": 0.71,
+   "market_side": 0.66,
+   "edge_pts": 5,
+   "notes": [
+    "JAX injuries -0.6: Cole Van Lanen OT",
+    "raw model Dallas Cowboys 24% (v4 blends with market)"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-22T09:03:48-08:00",
+   "result": null,
+   "final": null
   }
  ],
  "record": {
@@ -1947,8 +1994,8 @@
   "l": 31,
   "graded": 64,
   "units": 8.28,
-  "pending": 6,
+  "pending": 8,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-21T17:03:55+00:00"
+ "updated": "2026-12-22T17:04:01+00:00"
 }

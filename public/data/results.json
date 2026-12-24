@@ -1865,11 +1865,11 @@
    "edge_pts": 5,
    "notes": [
     "GB short week (5d)",
-    "weather: Mostly sunny 31F (31F)",
+    "weather: Mostly sunny 30F (30F)",
     "CHI injuries -0.8: Kyler Gordon CB, Elijah Hicks S"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-23T09:03:20-08:00",
+   "logged_at": "2026-12-24T09:03:29-08:00",
    "result": null,
    "final": null
   },
@@ -1898,6 +1898,30 @@
    "final": null
   },
   {
+   "id": "nba-401909099",
+   "espn_id": "401909099",
+   "sport": "NBA",
+   "kickoff": "2026-12-25T22:00Z",
+   "away": "Philadelphia 76ers",
+   "home": "Los Angeles Lakers",
+   "away_short": "PHI",
+   "home_short": "LAL",
+   "side": "LAL",
+   "side_name": "Los Angeles Lakers",
+   "model_side": 0.66,
+   "market_side": 0.6,
+   "edge_pts": 6,
+   "notes": [
+    "travel PHI: 3 time zones (-0.5)",
+    "LAL injuries -2.1: Luka Doncic 36ppg/36m (day-to-day, -2.1)",
+    "PHI injuries -8.5: LeBron James 18ppg/33m (out, -4.2); Joel Embiid 20ppg/32m (out, -4.3)"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-24T09:03:29-08:00",
+   "result": null,
+   "final": null
+  },
+  {
    "id": "nfl-401873143",
    "espn_id": "401873143",
    "sport": "NFL",
@@ -1910,14 +1934,14 @@
    "side_name": "Seattle Seahawks",
    "model_side": 0.69,
    "market_side": 0.64,
-   "edge_pts": 5,
+   "edge_pts": 4,
    "notes": [
     "LAR short week (5d)",
-    "weather: Mostly cloudy 46F",
+    "weather: Showers 46F (rain)",
     "SEA injuries -0.6: Terrion Arnold CB"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-23T09:03:20-08:00",
+   "logged_at": "2026-12-24T09:03:29-08:00",
    "result": null,
    "final": null
   },
@@ -1981,13 +2005,13 @@
    "side": "JAX",
    "side_name": "Jacksonville Jaguars",
    "model_side": 0.71,
-   "market_side": 0.66,
+   "market_side": 0.64,
    "edge_pts": 6,
    "notes": [
     "raw model Dallas Cowboys 23% (v4 blends with market)"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-23T09:03:20-08:00",
+   "logged_at": "2026-12-24T09:03:29-08:00",
    "result": null,
    "final": null
   }
@@ -1997,8 +2021,8 @@
   "l": 31,
   "graded": 65,
   "units": 9.56,
-  "pending": 7,
+  "pending": 8,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-23T17:03:33+00:00"
+ "updated": "2026-12-24T17:03:44+00:00"
 }

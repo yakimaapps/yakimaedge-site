@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-24T09:03:29-08:00",
+ "updated": "2026-12-25T09:03:26-08:00",
  "model": "robinhood v4",
  "flag_threshold": 3.5,
  "record": {
-  "w": 34,
+  "w": 35,
   "l": 31,
-  "graded": 65,
-  "units": 9.56,
-  "pending": 8,
+  "graded": 66,
+  "units": 9.87,
+  "pending": 7,
   "since": "Dec 7, 2026"
  },
  "slates": [
@@ -25,63 +25,19 @@
      "result": null,
      "notes": [
       "travel PHI: 3 time zones (-0.5)",
-      "LAL injuries -2.1: Luka Doncic 36ppg/36m (day-to-day, -2.1)",
-      "PHI injuries -8.5: LeBron James 18ppg/33m (out, -4.2); Joel Embiid 20ppg/32m (out, -4.3)",
-      "raw model Los Angeles Lakers 71% (v4 blends with market)"
+      "LAL injuries -6.0: Luka Doncic 36ppg/36m (out, -6.0)",
+      "PHI injuries -5.8: Joel Embiid 20ppg/32m (out, -4.3); LeBron James 18ppg/33m (day-to-day, -1.5)",
+      "raw model Los Angeles Lakers 66% (v4 blends with market)"
      ],
-     "model_home": 0.66,
-     "market_home": 0.6,
-     "edge_pts": 6,
+     "model_home": 0.59,
+     "market_home": 0.52,
+     "edge_pts": 7,
      "side_full": "Los Angeles Lakers",
      "home_short": "LAL",
      "away_short": "PHI",
      "side": "LAL",
      "espn_id": "401909099",
      "kickoff": "2026-12-25T22:00Z"
-    },
-    {
-     "away": "San Antonio Spurs",
-     "home": "New York Knicks",
-     "away_full": "San Antonio Spurs",
-     "home_full": "New York Knicks",
-     "flag": false,
-     "result": null,
-     "notes": [
-      "NY injuries -5.5: Miles McBride 7ppg/18m (out, -1.5); Landry Shamet 12ppg/28m (out, -3.1)\u2026",
-      "SA injuries -5.6: De'Aaron Fox 13ppg/30m (out, -3.3); Keldon Johnson 8ppg/23m (out, -2.2)",
-      "raw model New York Knicks 41% (v4 blends with market)"
-     ],
-     "model_home": 0.38,
-     "market_home": 0.36,
-     "edge_pts": 3,
-     "side_full": "New York Knicks",
-     "home_short": "NY",
-     "away_short": "SA",
-     "side": "NY",
-     "espn_id": "401909097",
-     "kickoff": "2026-12-25T17:00Z"
-    },
-    {
-     "away": "Oklahoma City Thunder",
-     "home": "Minnesota Timberwolves",
-     "away_full": "Oklahoma City Thunder",
-     "home_full": "Minnesota Timberwolves",
-     "flag": false,
-     "result": null,
-     "notes": [
-      "MIN injuries -4.2: Terrence Shannon Jr. 14ppg/25m (out, -2.9)\u2026",
-      "OKC injuries -6.9: Jaylin Williams 3ppg/17m (out, -1.0); Alex Caruso 9ppg/22m (out, -2.1)\u2026",
-      "raw model Minnesota Timberwolves 62% (v4 blends with market)"
-     ],
-     "model_home": 0.64,
-     "market_home": 0.66,
-     "edge_pts": 2,
-     "side_full": "Oklahoma City Thunder",
-     "home_short": "MIN",
-     "away_short": "OKC",
-     "side": "OKC",
-     "espn_id": "401909100",
-     "kickoff": "2026-12-26T01:00Z"
     },
     {
      "away": "Denver Nuggets",
@@ -92,18 +48,64 @@
      "result": null,
      "notes": [
       "GS injuries -10.0: De'Anthony Melton 10ppg/23m (out, -2.4)\u2026",
-      "DEN injuries -1.5: Trevon Brazile 6ppg/18m (out, -1.5)",
-      "raw model Golden State Warriors 43% (v4 blends with market)"
+      "DEN injuries -4.6: Spencer Jones 3ppg/17m (out, -1.0); Trevon Brazile 6ppg/18m (out, -1.5)\u2026",
+      "raw model Golden State Warriors 46% (v4 blends with market)",
+      "not flagged: underdog"
      ],
-     "model_home": 0.42,
-     "market_home": 0.4,
-     "edge_pts": 1,
+     "model_home": 0.41,
+     "market_home": 0.36,
+     "edge_pts": 5,
      "side_full": "Golden State Warriors",
      "home_short": "GS",
      "away_short": "DEN",
      "side": "GS",
      "espn_id": "401909101",
      "kickoff": "2026-12-26T03:30Z"
+    },
+    {
+     "away": "Oklahoma City Thunder",
+     "home": "Minnesota Timberwolves",
+     "away_full": "Oklahoma City Thunder",
+     "home_full": "Minnesota Timberwolves",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "MIN injuries -10.0: Donte DiVincenzo 12ppg/30m (out, -3.4)\u2026",
+      "OKC injuries -4.8: Jaylin Williams 3ppg/17m (out, -1.0); Ajay Mitchell 17ppg/29m (out, -3.7)",
+      "raw model Minnesota Timberwolves 55% (v4 blends with market)",
+      "not flagged: underdog"
+     ],
+     "model_home": 0.59,
+     "market_home": 0.62,
+     "edge_pts": 4,
+     "side_full": "Oklahoma City Thunder",
+     "home_short": "MIN",
+     "away_short": "OKC",
+     "side": "OKC",
+     "espn_id": "401909100",
+     "kickoff": "2026-12-26T01:00Z"
+    },
+    {
+     "away": "San Antonio Spurs",
+     "home": "New York Knicks",
+     "away_full": "San Antonio Spurs",
+     "home_full": "New York Knicks",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "NY injuries -5.0: Miles McBride 7ppg/18m (out, -1.5); Landry Shamet 12ppg/28m (out, -3.1)\u2026",
+      "SA injuries -5.6: De'Aaron Fox 13ppg/30m (out, -3.3); Keldon Johnson 8ppg/23m (out, -2.2)",
+      "raw model New York Knicks 41% (v4 blends with market)"
+     ],
+     "model_home": 0.39,
+     "market_home": 0.36,
+     "edge_pts": 2,
+     "side_full": "New York Knicks",
+     "home_short": "NY",
+     "away_short": "SA",
+     "side": "NY",
+     "espn_id": "401909097",
+     "kickoff": "2026-12-25T17:00Z"
     },
     {
      "away": "Miami Heat",
@@ -128,34 +130,195 @@
    ]
   },
   {
-   "sport": "NFL",
-   "date": "Thu Dec 24",
-   "ymd": "20261224",
+   "sport": "NBA",
+   "date": "Sat Dec 26",
+   "ymd": "20261226",
    "games": [
     {
-     "away": "Houston Texans",
-     "home": "Philadelphia Eagles",
-     "away_full": "Houston Texans",
-     "home_full": "Philadelphia Eagles",
+     "away": "Portland Trail Blazers",
+     "home": "Washington Wizards",
+     "away_full": "Portland Trail Blazers",
+     "home_full": "Washington Wizards",
      "flag": false,
      "result": null,
      "notes": [
-      "PHI short week (5d)",
-      "HOU short week (4d)",
-      "weather: Rain 58F (rain)",
-      "PHI injuries -2.2: Riq Woolen CB, Darius Cooper WR, Will Shipley RB, Tucker Large S",
-      "HOU injuries -1.9: Ed Ingram G, Tommy Togiai DT, Henry To'oTo'o LB, Marlin Klein TE ...",
-      "raw model Philadelphia Eagles 28% (v4 blends with market)"
+      "travel POR: 3 time zones (-0.5)",
+      "WSH injuries -4.9: Anthony Davis 24ppg/35m (day-to-day, -1.8)\u2026",
+      "POR injuries -9.7: Ja Morant 18ppg/30m (day-to-day, -1.4)\u2026",
+      "raw model Washington Wizards 48% (v4 blends with market)",
+      "not flagged: underdog"
      ],
-     "model_home": 0.28,
-     "market_home": 0.28,
+     "model_home": 0.43,
+     "market_home": 0.38,
+     "edge_pts": 5,
+     "side_full": "Washington Wizards",
+     "home_short": "WSH",
+     "away_short": "POR",
+     "side": "WSH",
+     "espn_id": "401910187",
+     "kickoff": "2026-12-26T18:00Z"
+    },
+    {
+     "away": "Charlotte Hornets",
+     "home": "Atlanta Hawks",
+     "away_full": "Charlotte Hornets",
+     "home_full": "Atlanta Hawks",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "ATL injuries -10.0: Aaron Wiggins 14ppg/26m (out, -3.0)\u2026",
+      "CHA injuries -3.4: Moussa Diabate 10ppg/30m (day-to-day, -1.1)\u2026",
+      "raw model Atlanta Hawks 59% (v4 blends with market)"
+     ],
+     "model_home": 0.62,
+     "market_home": 0.66,
+     "edge_pts": 3,
+     "side_full": "Charlotte Hornets",
+     "home_short": "ATL",
+     "away_short": "CHA",
+     "side": "CHA",
+     "espn_id": "401910188",
+     "kickoff": "2026-12-26T20:30Z"
+    },
+    {
+     "away": "New Orleans Pelicans",
+     "home": "Brooklyn Nets",
+     "away_full": "New Orleans Pelicans",
+     "home_full": "Brooklyn Nets",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "BKN injuries -2.6: Nolan Traore 13ppg/22m (out, -2.6)",
+      "NO injuries -3.8: Zion Williamson 22ppg/34m (day-to-day, -1.7)\u2026",
+      "raw model Brooklyn Nets 63% (v4 blends with market)"
+     ],
+     "model_home": 0.6,
+     "market_home": 0.56,
+     "edge_pts": 3,
+     "side_full": "Brooklyn Nets",
+     "home_short": "BKN",
+     "away_short": "NO",
+     "side": "BKN",
+     "espn_id": "401910190",
+     "kickoff": "2026-12-26T23:00Z"
+    },
+    {
+     "away": "Detroit Pistons",
+     "home": "Chicago Bulls",
+     "away_full": "Detroit Pistons",
+     "home_full": "Chicago Bulls",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "CHI rested (3.0d)",
+      "DET rested (3.0d)",
+      "CHI injuries -3.9: Noa Essengue 6ppg/14m (day-to-day, -0.3)\u2026",
+      "DET injuries -5.0: Cade Cunningham 24ppg/35m (out, -5.0)",
+      "raw model Chicago Bulls 49% (v4 blends with market)"
+     ],
+     "model_home": 0.46,
+     "market_home": 0.42,
+     "edge_pts": 3,
+     "side_full": "Chicago Bulls",
+     "home_short": "CHI",
+     "away_short": "DET",
+     "side": "CHI",
+     "espn_id": "401910192",
+     "kickoff": "2026-12-27T01:00Z"
+    },
+    {
+     "away": "Memphis Grizzlies",
+     "home": "LA Clippers",
+     "away_full": "Memphis Grizzlies",
+     "home_full": "LA Clippers",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "LAC rested (3.0d)",
+      "MEM rested (3.1d)",
+      "travel MEM: 2 time zones (-0.5)",
+      "LAC injuries -5.0: Isaiah Jackson 7ppg/16m (day-to-day, -0.5)\u2026",
+      "MEM injuries -4.6: Quinten Post 4ppg/10m (out, -0.4); Ty Jerome 22ppg/29m (out, -4.2)",
+      "raw model LA Clippers 35% (v4 blends with market)"
+     ],
+     "model_home": 0.33,
+     "market_home": 0.3,
+     "edge_pts": 2,
+     "side_full": "LA Clippers",
+     "home_short": "LAC",
+     "away_short": "MEM",
+     "side": "LAC",
+     "espn_id": "401910194",
+     "kickoff": "2026-12-27T03:30Z"
+    },
+    {
+     "away": "Indiana Pacers",
+     "home": "Utah Jazz",
+     "away_full": "Indiana Pacers",
+     "home_full": "Utah Jazz",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "travel IND: 2 time zones (-0.5)",
+      "altitude UTAH (+1)",
+      "UTAH injuries -5.2: Josh Green 4ppg/20m (out, -1.5); Darryn Peterson 16ppg/31m (out, -3.7)",
+      "IND injuries -2.1: Quenton Jackson 9ppg/21m (out, -2.1)",
+      "raw model Utah Jazz 43% (v4 blends with market)"
+     ],
+     "model_home": 0.42,
+     "market_home": 0.4,
+     "edge_pts": 1,
+     "side_full": "Utah Jazz",
+     "home_short": "UTAH",
+     "away_short": "IND",
+     "side": "UTAH",
+     "espn_id": "401910189",
+     "kickoff": "2026-12-26T22:00Z"
+    },
+    {
+     "away": "Toronto Raptors",
+     "home": "Orlando Magic",
+     "away_full": "Toronto Raptors",
+     "home_full": "Orlando Magic",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "ORL rested (3.0d)",
+      "ORL injuries -7.7: Jase Richardson 4ppg/15m (day-to-day, -0.3)\u2026",
+      "TOR injuries -9.2: Jamison Battle 10ppg/20m (day-to-day, -0.7)\u2026",
+      "raw model Orlando Magic 59% (v4 blends with market)"
+     ],
+     "model_home": 0.58,
+     "market_home": 0.57,
+     "edge_pts": 1,
+     "side_full": "Orlando Magic",
+     "home_short": "ORL",
+     "away_short": "TOR",
+     "side": "ORL",
+     "espn_id": "401910191",
+     "kickoff": "2026-12-27T00:00Z"
+    },
+    {
+     "away": "Phoenix Suns",
+     "home": "Dallas Mavericks",
+     "away_full": "Phoenix Suns",
+     "home_full": "Dallas Mavericks",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "DAL injuries -8.5: Naji Marshall 10ppg/23m (day-to-day, -0.8)\u2026",
+      "PHX injuries -9.0: Dillon Brooks 17ppg/29m (out, -3.7)\u2026",
+      "raw model Dallas Mavericks 61% (v4 blends with market)"
+     ],
+     "model_home": 0.61,
+     "market_home": 0.6,
      "edge_pts": 0,
-     "side_full": "Philadelphia Eagles",
-     "home_short": "PHI",
-     "away_short": "HOU",
-     "side": "PHI",
-     "espn_id": "401873140",
-     "kickoff": "2026-12-25T01:15Z"
+     "side_full": "Dallas Mavericks",
+     "home_short": "DAL",
+     "away_short": "PHX",
+     "side": "DAL",
+     "espn_id": "401910193",
+     "kickoff": "2026-12-27T01:00Z"
     }
    ]
   },
@@ -165,30 +328,6 @@
    "ymd": "20261225",
    "games": [
     {
-     "away": "Green Bay Packers",
-     "home": "Chicago Bears",
-     "away_full": "Green Bay Packers",
-     "home_full": "Chicago Bears",
-     "flag": true,
-     "result": null,
-     "notes": [
-      "GB short week (5d)",
-      "weather: Mostly sunny 30F (30F)",
-      "CHI injuries -0.8: Kyler Gordon CB, Elijah Hicks S",
-      "GB injuries -0.8: Brandon Cisse CB, Luke Musgrave TE",
-      "raw model Chicago Bears 73% (v4 blends with market)"
-     ],
-     "model_home": 0.68,
-     "market_home": 0.62,
-     "edge_pts": 5,
-     "side_full": "Chicago Bears",
-     "home_short": "CHI",
-     "away_short": "GB",
-     "side": "CHI",
-     "espn_id": "401873141",
-     "kickoff": "2026-12-25T18:00Z"
-    },
-    {
      "away": "Los Angeles Rams",
      "home": "Seattle Seahawks",
      "away_full": "Los Angeles Rams",
@@ -197,8 +336,8 @@
      "result": null,
      "notes": [
       "LAR short week (5d)",
-      "weather: Showers 46F (rain)",
-      "SEA injuries -0.6: Terrion Arnold CB",
+      "weather: Partly cloudy 45F",
+      "SEA injuries -1.7: Josh Jobe CB, Zach Charbonnet RB, Terrion Arnold CB",
       "LAR injuries -0.3: Omar Speights LB",
       "raw model Seattle Seahawks 73% (v4 blends with market)"
      ],
@@ -222,20 +361,45 @@
      "notes": [
       "DEN short week (5d)",
       "travel BUF: 2 time zones (-0.5)",
-      "weather: Partly sunny 53F",
-      "DEN injuries -0.4: Nick Gargiulo G",
-      "BUF injuries -0.6: Dorian Strong CB",
+      "weather: Partly sunny 51F",
+      "DEN injuries -1.1: Jonathon Cooper LB, Alex Singleton LB, Nick Gargiulo G",
+      "BUF injuries -1.5: Landon Jackson DE, Keleki Latu TE, Dorian Strong CB",
       "raw model Denver Broncos 37% (v4 blends with market)"
      ],
-     "model_home": 0.37,
+     "model_home": 0.38,
      "market_home": 0.38,
-     "edge_pts": 0,
+     "edge_pts": 1,
      "side_full": "Buffalo Bills",
      "home_short": "DEN",
      "away_short": "BUF",
      "side": "BUF",
      "espn_id": "401873142",
      "kickoff": "2026-12-25T21:30Z"
+    },
+    {
+     "away": "Green Bay Packers",
+     "home": "Chicago Bears",
+     "away_full": "Green Bay Packers",
+     "home_full": "Chicago Bears",
+     "flag": false,
+     "result": null,
+     "notes": [
+      "GB short week (5d)",
+      "weather: Mostly sunny 30F (30F)",
+      "CHI injuries -2.5: Salvon Ahmed RB, Jordan van den Berg DT, Buddy Johnson LB, Clark Phillips\u2026",
+      "GB injuries -3.5: Kaleb Johnson RB, Travis Glover OT, Donovan Jennings G, Jager Burton C ...",
+      "CHI QB: Case Keenum (out)",
+      "raw model Chicago Bears 62% (v4 blends with market)"
+     ],
+     "model_home": 0.62,
+     "market_home": 0.62,
+     "edge_pts": 0,
+     "side_full": "Chicago Bears",
+     "home_short": "CHI",
+     "away_short": "GB",
+     "side": "CHI",
+     "espn_id": "401873141",
+     "kickoff": "2026-12-25T18:00Z"
     }
    ]
   },
@@ -252,11 +416,12 @@
      "flag": false,
      "result": null,
      "notes": [
-      "CIN injuries -0.8: Cedric Johnson DE, Swayze Bozeman LB",
-      "raw model Indianapolis Colts 35% (v4 blends with market)",
+      "IND injuries -0.6: Justin Walley CB",
+      "CIN injuries -1.2: Kyle Dugger S, Cedric Johnson DE, Swayze Bozeman LB",
+      "raw model Indianapolis Colts 34% (v4 blends with market)",
       "not flagged: underdog"
      ],
-     "model_home": 0.29,
+     "model_home": 0.28,
      "market_home": 0.22,
      "edge_pts": 6,
      "side_full": "Indianapolis Colts",
@@ -275,7 +440,7 @@
      "result": null,
      "notes": [
       "MIN injuries -0.3: Kyle Van Noy LB",
-      "WSH injuries -0.8: Treylon Burks WR, Quan Martin S",
+      "WSH injuries -1.6: Quan Martin S, Charles Omenihu DE, Treylon Burks WR",
       "raw model Minnesota Vikings 81% (v4 blends with market)"
      ],
      "model_home": 0.78,
@@ -304,7 +469,7 @@
      "result": null,
      "notes": [
       "travel LAC: 3 time zones, west team, early ET kick (-1.5)",
-      "weather: Showers 77F (rain)",
+      "weather: Intermittent clouds 77F",
       "MIA injuries -0.5: Jalen Reagor WR",
       "LAC injuries -0.6: Isaiah World OT",
       "raw model Miami Dolphins 49% (v4 blends with market)",
@@ -335,7 +500,7 @@
       "not flagged: underdog"
      ],
      "model_home": 0.54,
-     "market_home": 0.6,
+     "market_home": 0.62,
      "edge_pts": 7,
      "side_full": "Cleveland Browns",
      "home_short": "BAL",
@@ -372,7 +537,7 @@
      "flag": false,
      "result": null,
      "notes": [
-      "weather: Cloudy 47F",
+      "weather: Cloudy 46F",
       "NYJ injuries -0.5: Tyler Baron DE",
       "NE injuries -0.5: Reggie Gilliam FB, Harold Landry III LB",
       "NE QB: Drake Maye (out)",
@@ -467,7 +632,7 @@
      "flag": false,
      "result": null,
      "notes": [
-      "weather: Showers 44F (rain)",
+      "weather: Showers 47F (rain)",
       "PIT injuries -0.6: Donte Kent CB",
       "CAR injuries -0.9: Devin Lloyd LB, Ikem Ekwonu OT",
       "PIT QB: Mason Rudolph (out)",
@@ -519,12 +684,12 @@
      "flag": false,
      "result": null,
      "notes": [
-      "DET injuries -1.8: Blake Miller OT, Devin Cochran OT, Giovanni Manu OT",
-      "raw model Detroit Lions 72% (v4 blends with market)"
+      "DET injuries -1.2: Blake Miller OT, Giovanni Manu OT",
+      "raw model Detroit Lions 73% (v4 blends with market)"
      ],
      "model_home": 0.72,
      "market_home": 0.72,
-     "edge_pts": 0,
+     "edge_pts": 1,
      "side_full": "Detroit Lions",
      "home_short": "DET",
      "away_short": "NYG",
@@ -549,13 +714,13 @@
      "notes": [
       "CIN extra rest (11d)",
       "BAL extra rest (11d)",
-      "weather: Clear 37F",
-      "CIN injuries -0.8: Cedric Johnson DE, Swayze Bozeman LB",
+      "weather: Intermittent clouds 35F",
+      "CIN injuries -1.2: Kyle Dugger S, Cedric Johnson DE, Swayze Bozeman LB",
       "BAL injuries -0.7: Rashod Bateman WR",
       "raw model Cincinnati Bengals 71% (v4 blends with market)"
      ],
      "model_home": 0.72,
-     "market_home": 0.72,
+     "market_home": 0.73,
      "edge_pts": 1,
      "side_full": "Baltimore Ravens",
      "home_short": "CIN",

@@ -1846,8 +1846,12 @@
    ],
    "model": "robinhood v4",
    "logged_at": "2026-12-23T09:03:20-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 17,
+    "home": 13
+   },
+   "graded_at": "2026-12-25T17:03:40+00:00"
   },
   {
    "id": "nfl-401873141",
@@ -1908,16 +1912,16 @@
    "home_short": "LAL",
    "side": "LAL",
    "side_name": "Los Angeles Lakers",
-   "model_side": 0.66,
-   "market_side": 0.6,
-   "edge_pts": 6,
+   "model_side": 0.59,
+   "market_side": 0.52,
+   "edge_pts": 7,
    "notes": [
     "travel PHI: 3 time zones (-0.5)",
-    "LAL injuries -2.1: Luka Doncic 36ppg/36m (day-to-day, -2.1)",
-    "PHI injuries -8.5: LeBron James 18ppg/33m (out, -4.2); Joel Embiid 20ppg/32m (out, -4.3)"
+    "LAL injuries -6.0: Luka Doncic 36ppg/36m (out, -6.0)",
+    "PHI injuries -5.8: Joel Embiid 20ppg/32m (out, -4.3); LeBron James 18ppg/33m (day-to-day, -1.5)"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-24T09:03:29-08:00",
+   "logged_at": "2026-12-25T09:03:26-08:00",
    "result": null,
    "final": null
   },
@@ -1937,11 +1941,11 @@
    "edge_pts": 4,
    "notes": [
     "LAR short week (5d)",
-    "weather: Showers 46F (rain)",
-    "SEA injuries -0.6: Terrion Arnold CB"
+    "weather: Partly cloudy 45F",
+    "SEA injuries -1.7: Josh Jobe CB, Zach Charbonnet RB, Terrion Arnold CB"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-24T09:03:29-08:00",
+   "logged_at": "2026-12-25T09:03:26-08:00",
    "result": null,
    "final": null
   },
@@ -2011,18 +2015,18 @@
     "raw model Dallas Cowboys 23% (v4 blends with market)"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-24T09:03:29-08:00",
+   "logged_at": "2026-12-25T09:03:26-08:00",
    "result": null,
    "final": null
   }
  ],
  "record": {
-  "w": 34,
+  "w": 35,
   "l": 31,
-  "graded": 65,
-  "units": 9.56,
-  "pending": 8,
+  "graded": 66,
+  "units": 9.87,
+  "pending": 7,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-24T17:03:44+00:00"
+ "updated": "2026-12-25T17:03:40+00:00"
 }

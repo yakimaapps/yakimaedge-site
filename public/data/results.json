@@ -1874,8 +1874,12 @@
    ],
    "model": "robinhood v4",
    "logged_at": "2026-12-24T09:03:29-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 19,
+    "home": 21
+   },
+   "graded_at": "2026-12-26T17:03:56+00:00"
   },
   {
    "id": "nfl-401873142",
@@ -1898,8 +1902,12 @@
    ],
    "model": "robinhood v4",
    "logged_at": "2026-12-21T09:03:40-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 24,
+    "home": 20
+   },
+   "graded_at": "2026-12-26T17:03:56+00:00"
   },
   {
    "id": "nba-401909099",
@@ -1922,8 +1930,12 @@
    ],
    "model": "robinhood v4",
    "logged_at": "2026-12-25T09:03:26-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 126,
+    "home": 104
+   },
+   "graded_at": "2026-12-26T17:03:56+00:00"
   },
   {
    "id": "nfl-401873143",
@@ -1946,8 +1958,12 @@
    ],
    "model": "robinhood v4",
    "logged_at": "2026-12-25T09:03:26-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 13,
+    "home": 20
+   },
+   "graded_at": "2026-12-26T17:03:56+00:00"
   },
   {
    "id": "nfl-401873147",
@@ -2009,24 +2025,50 @@
    "side": "JAX",
    "side_name": "Jacksonville Jaguars",
    "model_side": 0.71,
-   "market_side": 0.64,
+   "market_side": 0.66,
    "edge_pts": 6,
    "notes": [
+    "DAL injuries -0.7: Camden Brown WR",
+    "JAX injuries -0.5: LeQuint Allen Jr. RB",
     "raw model Dallas Cowboys 23% (v4 blends with market)"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-25T09:03:26-08:00",
+   "logged_at": "2026-12-26T09:03:42-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nfl-401873160",
+   "espn_id": "401873160",
+   "sport": "NFL",
+   "kickoff": "2027-01-02T21:30Z",
+   "away": "Washington Commanders",
+   "home": "Jacksonville Jaguars",
+   "away_short": "WSH",
+   "home_short": "JAX",
+   "side": "JAX",
+   "side_name": "Jacksonville Jaguars",
+   "model_side": 0.83,
+   "market_side": 0.78,
+   "edge_pts": 5,
+   "notes": [
+    "JAX extra rest (13d)",
+    "WSH extra rest (13d)",
+    "weather: Sunny 61F"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-26T09:03:42-08:00",
    "result": null,
    "final": null
   }
  ],
  "record": {
-  "w": 35,
-  "l": 31,
-  "graded": 66,
-  "units": 9.87,
-  "pending": 7,
+  "w": 38,
+  "l": 32,
+  "graded": 70,
+  "units": 10.66,
+  "pending": 4,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-25T17:03:40+00:00"
+ "updated": "2026-12-26T17:03:56+00:00"
 }

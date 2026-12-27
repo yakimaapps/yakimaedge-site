@@ -1986,8 +1986,12 @@
    ],
    "model": "robinhood v4",
    "logged_at": "2026-12-21T09:03:40-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 17,
+    "home": 10
+   },
+   "graded_at": "2026-12-27T16:04:35+00:00"
   },
   {
    "id": "nfl-401873151",
@@ -2024,16 +2028,15 @@
    "home_short": "DAL",
    "side": "JAX",
    "side_name": "Jacksonville Jaguars",
-   "model_side": 0.71,
-   "market_side": 0.66,
-   "edge_pts": 6,
+   "model_side": 0.69,
+   "market_side": 0.62,
+   "edge_pts": 7,
    "notes": [
-    "DAL injuries -0.7: Camden Brown WR",
     "JAX injuries -0.5: LeQuint Allen Jr. RB",
-    "raw model Dallas Cowboys 23% (v4 blends with market)"
+    "raw model Dallas Cowboys 24% (v4 blends with market)"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-26T09:03:42-08:00",
+   "logged_at": "2026-12-27T08:04:20-08:00",
    "result": null,
    "final": null
   },
@@ -2060,15 +2063,87 @@
    "logged_at": "2026-12-26T09:03:42-08:00",
    "result": null,
    "final": null
+  },
+  {
+   "id": "nfl-401873162",
+   "espn_id": "401873162",
+   "sport": "NFL",
+   "kickoff": "2027-01-03T18:00Z",
+   "away": "Indianapolis Colts",
+   "home": "Cleveland Browns",
+   "away_short": "IND",
+   "home_short": "CLE",
+   "side": "CLE",
+   "side_name": "Cleveland Browns",
+   "model_side": 0.8,
+   "market_side": 0.74,
+   "edge_pts": 7,
+   "notes": [
+    "CLE extra rest (14d)",
+    "weather: Sunny 41F",
+    "CLE injuries -1.8: Mike Hall Jr. DT, Tyson Campbell CB, Jeremiah Owusu-Koramoah LB, Joe Roye\u2026"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-27T08:04:20-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nfl-401873164",
+   "espn_id": "401873164",
+   "sport": "NFL",
+   "kickoff": "2027-01-03T18:00Z",
+   "away": "New Orleans Saints",
+   "home": "Atlanta Falcons",
+   "away_short": "NO",
+   "home_short": "ATL",
+   "side": "ATL",
+   "side_name": "Atlanta Falcons",
+   "model_side": 0.59,
+   "market_side": 0.52,
+   "edge_pts": 7,
+   "notes": [
+    "ATL extra rest (14d)",
+    "NO extra rest (14d)",
+    "ATL injuries -3.2: Billy Bowman Jr. CB, Bijan Robinson RB, Drake London WR, Anterio Thompson\u2026"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-27T08:04:20-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nfl-401873168",
+   "espn_id": "401873168",
+   "sport": "NFL",
+   "kickoff": "2027-01-03T21:05Z",
+   "away": "Las Vegas Raiders",
+   "home": "Arizona Cardinals",
+   "away_short": "LV",
+   "home_short": "ARI",
+   "side": "LV",
+   "side_name": "Las Vegas Raiders",
+   "model_side": 0.67,
+   "market_side": 0.64,
+   "edge_pts": 4,
+   "notes": [
+    "ARI extra rest (14d)",
+    "LV extra rest (14d)",
+    "ARI injuries -0.8: Karson Sharar LB, Tip Reiman TE"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-27T08:04:20-08:00",
+   "result": null,
+   "final": null
   }
  ],
  "record": {
   "w": 38,
-  "l": 32,
-  "graded": 70,
-  "units": 10.66,
-  "pending": 4,
+  "l": 33,
+  "graded": 71,
+  "units": 9.66,
+  "pending": 6,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-26T17:03:56+00:00"
+ "updated": "2026-12-27T16:04:35+00:00"
 }

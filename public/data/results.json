@@ -2014,8 +2014,12 @@
    ],
    "model": "robinhood v4",
    "logged_at": "2026-12-23T09:03:20-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 0,
+    "home": 34
+   },
+   "graded_at": "2026-12-28T16:04:07+00:00"
   },
   {
    "id": "nfl-401873154",
@@ -2037,6 +2041,34 @@
    ],
    "model": "robinhood v4",
    "logged_at": "2026-12-27T08:04:20-08:00",
+   "result": "W",
+   "final": {
+    "away": 30,
+    "home": 24
+   },
+   "graded_at": "2026-12-28T16:04:07+00:00"
+  },
+  {
+   "id": "nba-401910214",
+   "espn_id": "401910214",
+   "sport": "NBA",
+   "kickoff": "2026-12-30T01:00Z",
+   "away": "Miami Heat",
+   "home": "Dallas Mavericks",
+   "away_short": "MIA",
+   "home_short": "DAL",
+   "side": "DAL",
+   "side_name": "Dallas Mavericks",
+   "model_side": 0.53,
+   "market_side": 0.48,
+   "edge_pts": 4,
+   "notes": [
+    "DAL rested (3.0d)",
+    "DAL injuries -7.7: Kyrie Irving 19ppg/31m (out, -4.1); P.J. Washington 14ppg/30m (out, -3.6)",
+    "raw model Dallas Mavericks 57% (v4 blends with market)"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-28T08:03:52-08:00",
    "result": null,
    "final": null
   },
@@ -2138,12 +2170,12 @@
   }
  ],
  "record": {
-  "w": 38,
-  "l": 33,
-  "graded": 71,
-  "units": 9.66,
-  "pending": 6,
+  "w": 39,
+  "l": 34,
+  "graded": 73,
+  "units": 9.27,
+  "pending": 5,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-27T16:04:35+00:00"
+ "updated": "2026-12-28T16:04:07+00:00"
 }

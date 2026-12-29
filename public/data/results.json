@@ -2059,16 +2059,16 @@
    "home_short": "DAL",
    "side": "DAL",
    "side_name": "Dallas Mavericks",
-   "model_side": 0.53,
-   "market_side": 0.48,
-   "edge_pts": 4,
+   "model_side": 0.52,
+   "market_side": 0.46,
+   "edge_pts": 5,
    "notes": [
     "DAL rested (3.0d)",
-    "DAL injuries -7.7: Kyrie Irving 19ppg/31m (out, -4.1); P.J. Washington 14ppg/30m (out, -3.6)",
+    "DAL injuries -7.7: P.J. Washington 14ppg/30m (out, -3.6); Kyrie Irving 19ppg/31m (out, -4.1)",
     "raw model Dallas Mavericks 57% (v4 blends with market)"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-28T08:03:52-08:00",
+   "logged_at": "2026-12-29T08:03:16-08:00",
    "result": null,
    "final": null
   },
@@ -2083,16 +2083,16 @@
    "home_short": "JAX",
    "side": "JAX",
    "side_name": "Jacksonville Jaguars",
-   "model_side": 0.83,
-   "market_side": 0.78,
+   "model_side": 0.78,
+   "market_side": 0.74,
    "edge_pts": 5,
    "notes": [
-    "JAX extra rest (13d)",
-    "WSH extra rest (13d)",
-    "weather: Sunny 61F"
+    "weather: Sunny 67F",
+    "WSH injuries -0.3: Quan Martin S",
+    "raw model Jacksonville Jaguars 83% (v4 blends with market)"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-26T09:03:42-08:00",
+   "logged_at": "2026-12-29T08:03:16-08:00",
    "result": null,
    "final": null
   },
@@ -2177,5 +2177,5 @@
   "pending": 5,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-28T16:04:07+00:00"
+ "updated": "2026-12-29T16:03:29+00:00"
 }

@@ -2,6 +2,8 @@
 """Robinhood pick ledger.
   ledger.py ingest   -> add ESPN kickoff/id to picks.json games; upsert FLAGGED games
                         (pre-kickoff only) into results.json. Post-kickoff entries are locked.
+                        Pending entries whose game hasn't started and is NO LONGER flagged on the
+                        fresh board are removed (BC 2026-12-29), so results only lists live flags.
   ledger.py grade    -> grade pending ledger entries via ESPN final scores; write record
                         back into picks.json + results.json.
 results.json is the permanent history (git history = audit trail). Never edited by hand.
@@ -72,9 +74,26 @@ def ingest():
             elif old['result'] is None and g.get('kickoff') and iso(g['kickoff']) > now:
                 old.update({k: v for k, v in entry.items() if k not in ('result', 'final')}); updated += 1
             # else: locked (kickoff passed) - keep the pre-game snapshot
+    # Prune pending, not-yet-started entries that are no longer flagged on the current board.
+    # Guard: only when the board was rebuilt recently (a failed refresh leaves picks.json stale -> no prune).
+    removed = 0
+    flagged_now = {s['sport'].lower() + '-' + g['espn_id'] for s in picks.get('slates', []) for g in s.get('games', [])
+                   if g.get('flag') and g.get('espn_id')}
+    try: fresh = picks.get('updated') and (now - iso(picks['updated'])).total_seconds() < 3 * 3600
+    except Exception: fresh = False
+    if fresh:
+        keep = []
+        for e in led['entries']:
+            if e.get('result') is None and e.get('kickoff') and iso(e['kickoff']) > now and e['id'] not in flagged_now:
+                removed += 1; print('ingest: unflagged, removed', e['id'], e.get('away_short'), '@', e.get('home_short'))
+                continue
+            keep.append(e)
+        led['entries'] = keep
+    else:
+        print('ingest: board not fresh, skipping prune')
     led['entries'].sort(key=lambda e: e.get('kickoff') or '')
     save(PICKS, picks); finish(led, picks)
-    print('ingest: added', added, 'updated', updated)
+    print('ingest: added', added, 'updated', updated, 'removed', removed)
 
 def grade():
     led = load(LEDGER, {'entries': []}); picks = load(PICKS, {})

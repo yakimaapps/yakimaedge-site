@@ -2069,17 +2069,21 @@
    ],
    "model": "robinhood v4",
    "logged_at": "2026-12-29T13:36:16-08:00",
-   "result": null,
-   "final": null
+   "result": "W",
+   "final": {
+    "away": 99,
+    "home": 115
+   },
+   "graded_at": "2026-12-30T16:01:55+00:00"
   }
  ],
  "record": {
-  "w": 39,
+  "w": 40,
   "l": 34,
-  "graded": 73,
-  "units": 9.27,
-  "pending": 1,
+  "graded": 74,
+  "units": 10.45,
+  "pending": 0,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-29T21:36:23+00:00"
+ "updated": "2026-12-30T16:01:55+00:00"
 }

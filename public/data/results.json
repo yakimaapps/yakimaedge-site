@@ -2075,6 +2075,53 @@
     "home": 115
    },
    "graded_at": "2026-12-30T16:01:55+00:00"
+  },
+  {
+   "id": "nba-401910230",
+   "espn_id": "401910230",
+   "sport": "NBA",
+   "kickoff": "2026-12-31T21:00Z",
+   "away": "Denver Nuggets",
+   "home": "Minnesota Timberwolves",
+   "away_short": "DEN",
+   "home_short": "MIN",
+   "side": "MIN",
+   "side_name": "Minnesota Timberwolves",
+   "model_side": 0.51,
+   "market_side": 0.48,
+   "edge_pts": 4,
+   "notes": [
+    "MIN injuries -10.0: Jaylen Clark 4ppg/14m (out, -0.9); Bones Hyland 13ppg/18m (out, -2.1)\u2026",
+    "DEN injuries -8.7: Rui Hachimura 14ppg/30m (out, -3.5)\u2026",
+    "raw model Minnesota Timberwolves 55% (v4 blends with market)"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-31T08:02:11-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nfl-401873160",
+   "espn_id": "401873160",
+   "sport": "NFL",
+   "kickoff": "2027-01-02T21:30Z",
+   "away": "Washington Commanders",
+   "home": "Jacksonville Jaguars",
+   "away_short": "WSH",
+   "home_short": "JAX",
+   "side": "JAX",
+   "side_name": "Jacksonville Jaguars",
+   "model_side": 0.78,
+   "market_side": 0.74,
+   "edge_pts": 5,
+   "notes": [
+    "weather: Mostly sunny 66F",
+    "raw model Jacksonville Jaguars 83% (v4 blends with market)"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2026-12-31T08:02:11-08:00",
+   "result": null,
+   "final": null
   }
  ],
  "record": {
@@ -2082,8 +2129,8 @@
   "l": 34,
   "graded": 74,
   "units": 10.45,
-  "pending": 0,
+  "pending": 2,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-30T16:01:55+00:00"
+ "updated": "2026-12-31T16:02:21+00:00"
 }

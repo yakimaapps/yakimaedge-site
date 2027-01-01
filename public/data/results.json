@@ -2097,8 +2097,12 @@
    ],
    "model": "robinhood v4",
    "logged_at": "2026-12-31T08:02:11-08:00",
-   "result": null,
-   "final": null
+   "result": "L",
+   "final": {
+    "away": 123,
+    "home": 114
+   },
+   "graded_at": "2027-01-01T16:02:55+00:00"
   },
   {
    "id": "nfl-401873160",
@@ -2115,22 +2119,46 @@
    "market_side": 0.74,
    "edge_pts": 5,
    "notes": [
-    "weather: Mostly sunny 66F",
-    "raw model Jacksonville Jaguars 83% (v4 blends with market)"
+    "weather: Mostly sunny 64F",
+    "JAX injuries -1.1: Wyatt Milum G, Brian Thomas Jr. WR",
+    "WSH injuries -1.5: Treylon Burks WR, Quan Martin S, Percy Butler S"
    ],
    "model": "robinhood v4",
-   "logged_at": "2026-12-31T08:02:11-08:00",
+   "logged_at": "2027-01-01T08:02:46-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nfl-401873165",
+   "espn_id": "401873165",
+   "sport": "NFL",
+   "kickoff": "2027-01-03T18:00Z",
+   "away": "New York Giants",
+   "home": "Dallas Cowboys",
+   "away_short": "NYG",
+   "home_short": "DAL",
+   "side": "DAL",
+   "side_name": "Dallas Cowboys",
+   "model_side": 0.62,
+   "market_side": 0.58,
+   "edge_pts": 4,
+   "notes": [
+    "NYG QB: J.J. McCarthy (out)",
+    "raw model Dallas Cowboys 66% (v4 blends with market)"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2027-01-01T08:02:46-08:00",
    "result": null,
    "final": null
   }
  ],
  "record": {
   "w": 40,
-  "l": 34,
-  "graded": 74,
-  "units": 10.45,
+  "l": 35,
+  "graded": 75,
+  "units": 9.45,
   "pending": 2,
   "since": "Dec 7, 2026"
  },
- "updated": "2026-12-31T16:02:21+00:00"
+ "updated": "2027-01-01T16:02:55+00:00"
 }

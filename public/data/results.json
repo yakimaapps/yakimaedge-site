@@ -2105,6 +2105,30 @@
    "graded_at": "2027-01-01T16:02:55+00:00"
   },
   {
+   "id": "nba-401910241",
+   "espn_id": "401910241",
+   "sport": "NBA",
+   "kickoff": "2027-01-02T18:00Z",
+   "away": "Cleveland Cavaliers",
+   "home": "Charlotte Hornets",
+   "away_short": "CLE",
+   "home_short": "CHA",
+   "side": "CHA",
+   "side_name": "Charlotte Hornets",
+   "model_side": 0.51,
+   "market_side": 0.46,
+   "edge_pts": 4,
+   "notes": [
+    "CHA injuries -3.4: Coby White 18ppg/26m (out, -3.4)",
+    "CLE injuries -4.3: Jaylon Tyson 7ppg/23m (out, -2.0)\u2026",
+    "raw model Charlotte Hornets 55% (v4 blends with market)"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2027-01-02T08:03:12-08:00",
+   "result": null,
+   "final": null
+  },
+  {
    "id": "nfl-401873160",
    "espn_id": "401873160",
    "sport": "NFL",
@@ -2119,35 +2143,84 @@
    "market_side": 0.74,
    "edge_pts": 5,
    "notes": [
-    "weather: Mostly sunny 64F",
+    "weather: Mostly sunny 66F",
     "JAX injuries -1.1: Wyatt Milum G, Brian Thomas Jr. WR",
     "WSH injuries -1.5: Treylon Burks WR, Quan Martin S, Percy Butler S"
    ],
    "model": "robinhood v4",
-   "logged_at": "2027-01-01T08:02:46-08:00",
+   "logged_at": "2027-01-02T08:03:12-08:00",
    "result": null,
    "final": null
   },
   {
-   "id": "nfl-401873165",
-   "espn_id": "401873165",
+   "id": "nfl-401873168",
+   "espn_id": "401873168",
    "sport": "NFL",
-   "kickoff": "2027-01-03T18:00Z",
-   "away": "New York Giants",
-   "home": "Dallas Cowboys",
-   "away_short": "NYG",
-   "home_short": "DAL",
-   "side": "DAL",
-   "side_name": "Dallas Cowboys",
-   "model_side": 0.62,
+   "kickoff": "2027-01-03T21:05Z",
+   "away": "Las Vegas Raiders",
+   "home": "Arizona Cardinals",
+   "away_short": "LV",
+   "home_short": "ARI",
+   "side": "LV",
+   "side_name": "Las Vegas Raiders",
+   "model_side": 0.73,
+   "market_side": 0.68,
+   "edge_pts": 5,
+   "notes": [
+    "ARI injuries -1.6: Jedrick Wills Jr. OT, Denzel Burke CB, Tip Reiman TE",
+    "LV injuries -1.6: Dont'e Thornton Jr. WR, Mike Washington Jr. RB, Ian Thomas TE",
+    "ARI QB: Kedon Slovis (out)"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2027-01-02T08:03:12-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nba-401910253",
+   "espn_id": "401910253",
+   "sport": "NBA",
+   "kickoff": "2027-01-03T23:00Z",
+   "away": "Memphis Grizzlies",
+   "home": "Orlando Magic",
+   "away_short": "MEM",
+   "home_short": "ORL",
+   "side": "MEM",
+   "side_name": "Memphis Grizzlies",
+   "model_side": 0.54,
+   "market_side": 0.5,
+   "edge_pts": 4,
+   "notes": [
+    "MEM rested (4.9d)",
+    "ORL injuries -7.3: Franz Wagner 25ppg/36m (out, -5.2); Noah Penda 4ppg/13m (out, -0.7)\u2026",
+    "MEM injuries -5.1: Kris Murray 4ppg/20m (day-to-day, -0.5)\u2026"
+   ],
+   "model": "robinhood v4",
+   "logged_at": "2027-01-02T08:03:12-08:00",
+   "result": null,
+   "final": null
+  },
+  {
+   "id": "nfl-401873157",
+   "espn_id": "401873157",
+   "sport": "NFL",
+   "kickoff": "2027-01-04T01:20Z",
+   "away": "Denver Broncos",
+   "home": "New England Patriots",
+   "away_short": "DEN",
+   "home_short": "NE",
+   "side": "DEN",
+   "side_name": "Denver Broncos",
+   "model_side": 0.61,
    "market_side": 0.58,
    "edge_pts": 4,
    "notes": [
-    "NYG QB: J.J. McCarthy (out)",
-    "raw model Dallas Cowboys 66% (v4 blends with market)"
+    "travel DEN: 2 time zones, west team, early ET kick (-1.5)",
+    "weather: Clear 31F (31F)",
+    "NE injuries -1.1: Darius Muasau LB, Eric Gregory DT, Harold Landry III LB"
    ],
    "model": "robinhood v4",
-   "logged_at": "2027-01-01T08:02:46-08:00",
+   "logged_at": "2027-01-02T08:03:12-08:00",
    "result": null,
    "final": null
   }
@@ -2157,8 +2230,8 @@
   "l": 35,
   "graded": 75,
   "units": 9.45,
-  "pending": 2,
+  "pending": 5,
   "since": "Dec 7, 2026"
  },
- "updated": "2027-01-01T16:02:55+00:00"
+ "updated": "2027-01-02T16:03:22+00:00"
 }
